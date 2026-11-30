@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INGEST = "e442251a"; // ingestion Giguet d'origine (numérotation Giguet)
+const INGEST_SUS_BEL = "5c467938a"; // import Wikisource de Suzanne et Bel
 // Livres re-parsés avec le parser corrigé (chapitres monotones + prologue) : leur
 // ingestion consolidée vit dans data/lxx-giguet-ingest/<id>.json (déjà nettoyée),
 // ré-épinglée ici. Provenance + oldids Wikisource : data/lxx-giguet-fixes.json.
@@ -61,8 +62,8 @@ for (const b of list) {
     const p = path.join(repo, "data/lxx-giguet-ingest", `${id}.json`);
     raw = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
   } else {
-    // sus/bel n'existent pas à l'ingestion : on prend leur version HEAD (déjà propre).
-    const ref = id === "sus" || id === "bel" ? "HEAD" : INGEST;
+    // sus/bel n'existent pas à l'ingestion : on prend leur import d'origine (déjà propre).
+    const ref = id === "sus" || id === "bel" ? INGEST_SUS_BEL : INGEST;
     raw = fromGit(ref, `public/lxx/${id}/fr.json`);
   }
   if (!raw) continue;
