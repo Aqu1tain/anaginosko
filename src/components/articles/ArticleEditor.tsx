@@ -94,11 +94,11 @@ export default function ArticleEditor({ articleId, initialContent, editable, dar
   const handleConfirm = (props: VerseQuoteProps | ChapterRefProps) => {
     if (!picker) return;
     if (picker.mode === "verse") {
-      const vp = props as VerseQuoteProps;
+      const vp = { ...(props as VerseQuoteProps), chapter: String(props.chapter) };
       if (picker.editBlockId) editor.updateBlock(picker.editBlockId, { props: vp });
       else editor.insertBlocks([{ type: "verseQuote", props: vp }], editor.getTextCursorPosition().block, "after");
     } else {
-      editor.insertInlineContent([{ type: "chapterRef", props: props as ChapterRefProps }, " "]);
+      editor.insertInlineContent([{ type: "chapterRef", props: { ...(props as ChapterRefProps), chapter: String(props.chapter) } }, " "]);
     }
     setPicker(null);
   };

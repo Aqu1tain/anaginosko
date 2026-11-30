@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ChapterId } from "@/src/data/corpus";
 import { chapterHref, chapterRefLabel } from "@/src/data/refParse";
 
 // Renvoi inline vers un chapitre, forme courte (« Gen 1 ») ou longue (« Genèse 1 »).
@@ -11,7 +12,7 @@ export default function ChapterRefLink({
 }: {
   corpus: string;
   book: string;
-  chapter: number;
+  chapter: ChapterId;
   form: "short" | "long";
 }) {
   return (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { corpusById } from "@/src/data/corpus";
+import { corpusById, type ChapterId } from "@/src/data/corpus";
 import { verseHref, verseRefLabel } from "@/src/data/refParse";
 import type { VerseLine } from "./citationTypes";
 
@@ -18,7 +18,7 @@ export default function VerseQuoteView({
 }: {
   corpus: string;
   book: string;
-  chapter: number;
+  chapter: ChapterId;
   verseStart: number;
   verseEnd: number;
   showFrench: boolean;

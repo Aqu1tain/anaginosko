@@ -7,7 +7,7 @@ import EmbedView from "./EmbedView";
 import ExerciseView from "./ExerciseView";
 import { exerciseFromProps } from "@/src/lib/exercise";
 import { normalizeEmbedUrl } from "@/src/data/embed";
-import type { VerseLine, VerseQuoteProps, ChapterRefProps } from "./citationTypes";
+import { citedChapter, type VerseLine, type VerseQuoteProps, type ChapterRefProps } from "./citationTypes";
 
 // Rendu public d'un article : mappe le JSON BlockNote vers du JSX serveur, sans
 // dangerouslySetInnerHTML (XSS impossible par construction). N'embarque PAS l'éditeur.
@@ -54,7 +54,7 @@ function renderInline(content: unknown): ReactNode {
     }
     if (item.type === "chapterRef" && item.props) {
       const p = item.props;
-      return <ChapterRefLink key={i} corpus={p.corpus} book={p.book} chapter={p.chapter} form={p.form} />;
+      return <ChapterRefLink key={i} corpus={p.corpus} book={p.book} chapter={citedChapter(p.chapter)} form={p.form} />;
     }
     return null;
   });
@@ -143,8 +143,10 @@ function renderBlock(block: Block): ReactNode {
         </figure>
       );
     }
-    case "verseQuote":
-      return <VerseQuoteServer key={key} props={block.props as unknown as VerseQuoteProps} />;
+    case "verseQuote": {
+      const props = block.props as unknown as VerseQuoteProps;
+      return <VerseQuoteServer key={key} props={{ ...props, chapter: citedChapter(props.chapter) }} />;
+    }
     case "embed": {
       const src = normalizeEmbedUrl(String(block.props?.url ?? ""));
       return src ? <EmbedView key={key} src={src} title={block.props?.title ? String(block.props.title) : undefined} /> : null;

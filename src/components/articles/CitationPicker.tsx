@@ -29,7 +29,7 @@ export default function CitationPicker({
   const ref = useMemo(() => parseCitation(query), [query]);
   const suggestions = useMemo(() => (ref ? [] : matchBooks(query.replace(/\d.*$/, "").trim())), [ref, query]);
 
-  const chapterValid = ref != null && (maxChapter == null || ref.chapter <= maxChapter);
+  const chapterValid = ref != null && (typeof ref.chapter === "string" || maxChapter == null || ref.chapter <= maxChapter);
   const needsVerse = mode === "verse" && (!ref || ref.verseStart == null);
 
   useEffect(() => {

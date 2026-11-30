@@ -5,7 +5,7 @@ import { createReactBlockSpec } from "@blocknote/react";
 import VerseQuoteView from "../VerseQuoteView";
 import { useCitation } from "../citationContext";
 import { loadChapterVerses, sliceVerses } from "../citationText";
-import type { VerseLine, VerseQuoteProps } from "../citationTypes";
+import { citedChapter, type VerseLine, type VerseQuoteProps } from "../citationTypes";
 
 // Bloc de citation biblique. Props scalaires (contrainte BlockNote) ; le texte grec
 // et français est résolu en direct depuis les JSON publics, jamais figé dans le bloc.
@@ -15,7 +15,7 @@ export const verseQuoteBlock = createReactBlockSpec(
     propSchema: {
       corpus: { default: "nt" },
       book: { default: "" },
-      chapter: { default: 1 },
+      chapter: { default: "1" },
       verseStart: { default: 1 },
       verseEnd: { default: 1 },
       showFrench: { default: true },
@@ -24,7 +24,7 @@ export const verseQuoteBlock = createReactBlockSpec(
   },
   {
     render: ({ block, editor }) => {
-      const p = block.props as VerseQuoteProps;
+      const p: VerseQuoteProps = { ...block.props, chapter: citedChapter(block.props.chapter) };
       return (
         <VerseQuoteBlockView
           props={p}
