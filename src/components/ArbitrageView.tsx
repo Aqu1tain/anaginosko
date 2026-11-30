@@ -7,6 +7,8 @@ import { arb, arbErrors, BOOK, SinceLastVisit } from "./ArbitrageBiblion";
 import { ErrorMap, ChapterRealign, LogsSection } from "./ArbitrageRealign";
 import { ToTranslateList } from "./ArbitrageToTranslate";
 import { NtBrowse, NtChapterEditor } from "./ArbitrageNT";
+import { parseChapterId, type ChapterId } from "@/src/data/corpus";
+import { chapterRank } from "@/src/data/canon";
 
 // Atelier de traduction (réservé aux traducteurs). Septante : les liens grec↔Giguet se
 // recâblent dans un seul éditeur (ChapterRealign), atteignable depuis la carte des
@@ -16,7 +18,10 @@ import { NtBrowse, NtChapterEditor } from "./ArbitrageNT";
 
 type State = { scaled: boolean; state: "auto-resolved" | "not-converged" | "pending-scale"; pending: number };
 type Corpus = "lxx" | "nt";
-type Open = { corpus: Corpus; book: string; ch: number; focus?: string };
+type Open = { corpus: Corpus; book: string; ch: ChapterId; focus?: string };
+
+const ordered = (book: string, chs: Record<string, State> = {}): ChapterId[] =>
+  Object.keys(chs).flatMap((c) => parseChapterId(c) ?? []).sort((a, b) => chapterRank(book, a) - chapterRank(book, b));
 
 export default function ArbitrageView() {
   const { user, ready } = useAuth();
@@ -26,7 +31,7 @@ export default function ArbitrageView() {
   const [opened, setOpened] = useState<Open | null>(null);
   const [states, setStates] = useState<Record<string, Record<string, State>>>({});
   const [err, setErr] = useState<string | null>(null);
-  const open = (book: string, ch: number, focus?: string) => setOpened({ corpus: "lxx", book, ch, focus });
+  const open = (book: string, ch: ChapterId, focus?: string) => setOpened({ corpus: "lxx", book, ch, focus });
   const openNt = (book: string, ch: number) => setOpened({ corpus: "nt", book, ch });
 
   const reload = useCallback(async () => {
@@ -44,9 +49,9 @@ export default function ArbitrageView() {
     const sp = new URLSearchParams(window.location.search);
     const c: Corpus = sp.get("corpus") === "nt" ? "nt" : "lxx";
     const book = sp.get("book");
-    const ch = Number(sp.get("ch"));
+    const ch = parseChapterId(sp.get("ch") ?? "");
     setCorpus(c);
-    if (book && Number.isInteger(ch)) setOpened({ corpus: c, book, ch });
+    if (book && ch !== null) setOpened({ corpus: c, book, ch });
   }, [editor]);
 
   // L'URL suit le corpus et le chapitre ouverts : un rechargement ou un lien partagé y revient.
@@ -98,10 +103,10 @@ export default function ArbitrageView() {
       {corpus === "nt" && <NtBrowse onOpen={openNt} />}
 
       {opened?.corpus === "nt" && (
-        <NtChapterEditor key={`nt:${opened.book}:${opened.ch}`} book={opened.book} ch={opened.ch} onNavigate={(ch) => openNt(opened.book, ch)} onClose={close} />
+        <NtChapterEditor key={`nt:${opened.book}:${opened.ch}`} book={opened.book} ch={Number(opened.ch)} onNavigate={(ch) => openNt(opened.book, ch)} onClose={close} />
       )}
       {opened?.corpus === "lxx" && (() => {
-        const chs = Object.keys(states[opened.book] || {}).map(Number).filter((c) => states[opened.book][c].scaled).sort((a, b) => a - b);
+        const chs = ordered(opened.book, states[opened.book]).filter((c) => states[opened.book][c].scaled);
         const at = chs.indexOf(opened.ch);
         return (
           <ChapterRealign key={`${opened.book}:${opened.ch}`} book={opened.book} ch={opened.ch} focusRef={opened.focus}
@@ -116,13 +121,13 @@ export default function ArbitrageView() {
 
 // Parcours de TOUS les chapitres arbitrables (scaled), pour ouvrir l'éditeur même sur un
 // chapitre qui ne lève aucune erreur. Ouvre le même éditeur que Corriger.
-function BrowseList({ states, onOpen }: { states: Record<string, Record<string, State>>; onOpen: (b: string, c: number) => void }) {
+function BrowseList({ states, onOpen }: { states: Record<string, Record<string, State>>; onOpen: (b: string, c: ChapterId) => void }) {
   const books = Object.keys(states).sort();
   if (!books.length) return <p className="mt-6 text-sm text-base-content/70">Aucun chapitre.</p>;
   return (
     <div className="mt-4 grid gap-4">
       {books.map((book) => {
-        const chs = Object.keys(states[book]).map(Number).sort((a, b) => a - b);
+        const chs = ordered(book, states[book]);
         const visible = chs.filter((c) => states[book][c].scaled);
         if (!visible.length) return null;
         const locked = chs.length - visible.length;

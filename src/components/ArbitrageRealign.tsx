@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { arb, arbErrors, BOOK } from "./ArbitrageBiblion";
 import Chevron from "@/src/components/Chevron";
+import { parseChapterId, type ChapterId } from "@/src/data/corpus";
 
 // Refonte : carte des erreurs (où corriger) + réalignement DEUX COLONNES d'un chapitre.
 // Le grec est fixe (gauche) ; le français Giguet est une bande glissable (droite) qui
@@ -12,8 +13,8 @@ import Chevron from "@/src/components/Chevron";
 type Src = [number, number] | [number, number, number, number];
 type Grec = { v: number; greek: string; ref: string; source: Src[]; giguet: { ch: number; v: number } | null; french: string | null; auto: Src[] | null; autoText: string | null; maison: string | null; by: string | null; overridden: boolean; flagged: boolean; validated: boolean };
 type Band = { ch: number; v: number; text: string };
-type RealignData = { book: string; ch: number; grec: Grec[]; band: Band[]; chapterFirstIndex: number; errorRefs: string[] };
-type Overview = { books: { book: string; label: string; total: number; chapters: { ch: number; count: number }[] }[]; grandTotal: number };
+type RealignData = { book: string; ch: ChapterId; giguetChs: number[]; grec: Grec[]; band: Band[]; chapterFirstIndex: number; errorRefs: string[] };
+type Overview = { books: { book: string; label: string; total: number; chapters: { ch: ChapterId; count: number }[] }[]; grandTotal: number };
 
 // Affectation de travail d'un verset grec : indice dans la bande, orphelin, maison, ou
 // "garder" (source complexe d'origine : extrait/multi, qu'on ne touche pas au glissement).
@@ -29,7 +30,7 @@ type Assign = { kind: "band"; index: number } | { kind: "pick"; ch: number; v: n
 const closeMenus = () => (document.activeElement as HTMLElement | null)?.blur();
 
 // ───────────────────────── Carte des erreurs (accueil) ─────────────────────────
-export function ErrorMap({ onOpen }: { onOpen: (book: string, ch: number) => void }) {
+export function ErrorMap({ onOpen }: { onOpen: (book: string, ch: ChapterId) => void }) {
   const [data, setData] = useState<Overview | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [openBook, setOpenBook] = useState<string | null>(null);
@@ -64,7 +65,7 @@ export function ErrorMap({ onOpen }: { onOpen: (book: string, ch: number) => voi
 }
 
 // ───────────────────────── Réalignement deux colonnes ─────────────────────────
-export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate, onClose }: { book: string; ch: number; focusRef?: string; prevCh?: number | null; nextCh?: number | null; onNavigate?: (ch: number) => void; onClose: () => void }) {
+export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate, onClose }: { book: string; ch: ChapterId; focusRef?: string; prevCh?: ChapterId | null; nextCh?: ChapterId | null; onNavigate?: (ch: ChapterId) => void; onClose: () => void }) {
   const [data, setData] = useState<RealignData | null>(null);
   const [assign, setAssign] = useState<Assign[]>([]);
   const [orig, setOrig] = useState<Assign[]>([]);
@@ -93,13 +94,15 @@ export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate,
   const [range, setRange] = useState<{ lo: number; hi: number }>({ lo: 0, hi: 0 });
   const chBounds = useMemo(() => {
     if (!data) return { lo: 0, hi: 0 };
-    const idx = data.band.map((b, i) => (b.ch === data.ch ? i : -1)).filter((i) => i >= 0);
+    const idx = data.band.map((b, i) => (data.giguetChs.includes(b.ch) ? i : -1)).filter((i) => i >= 0);
     return { lo: idx[0] ?? 0, hi: idx[idx.length - 1] ?? (data.band.length - 1) };
   }, [data]);
+  const firstG = data ? Math.min(...data.giguetChs) : 0;
+  const lastG = data ? Math.max(...data.giguetChs) : 0;
   const hasCh = (c: number) => !!data?.band.some((b) => b.ch === c);
   const extend = (dir: -1 | 1) => {
     if (!data) return;
-    const c = data.ch + dir;
+    const c = dir === 1 ? lastG + 1 : firstG - 1;
     const idx = data.band.map((b, i) => (b.ch === c ? i : -1)).filter((i) => i >= 0);
     if (!idx.length) return;
     setRange((r) => (dir === 1 ? { ...r, hi: idx[idx.length - 1] } : { ...r, lo: idx[0] }));
@@ -130,7 +133,7 @@ export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate,
     });
     setAssign(a); setOrig(a.map((x) => ({ ...x })));
     setValid(new Set(d.grec.filter((g) => g.validated).map((g) => g.ref)));
-    const idx = d.band.map((b, i) => (b.ch === ch ? i : -1)).filter((i) => i >= 0);
+    const idx = d.band.map((b, i) => (d.giguetChs.includes(b.ch) ? i : -1)).filter((i) => i >= 0);
     setRange({ lo: idx[0] ?? 0, hi: idx[idx.length - 1] ?? d.band.length - 1 });
   }, [book, ch]);
   useEffect(() => { load(); }, [load]);
@@ -236,7 +239,7 @@ export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate,
   // panneau, un changement de chapitre ou la fermeture de l'onglet.
   const confirmLeave = () => !dirty || window.confirm(`Abandonner ${dirty} modification(s) non enregistrée(s) ?`);
   const tryClose = () => { if (confirmLeave()) onClose(); };
-  const tryNavigate = (target: number) => { if (confirmLeave()) onNavigate?.(target); };
+  const tryNavigate = (target: ChapterId) => { if (confirmLeave()) onNavigate?.(target); };
 
   const save = async () => {
     setBusy(true); setErr(null); setNotice(null);
@@ -290,8 +293,8 @@ export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate,
             <span className="ml-auto flex flex-wrap items-center gap-2">
               {range.lo > chBounds.lo || range.hi < chBounds.hi ? null : (
                 <span className="join">
-                  {hasCh(ch - 1) && <button className="btn btn-xs join-item" title="Le bon français vient du chapitre précédent" onClick={() => extend(-1)}><Chevron to="left" /> Inclure ch. {ch - 1}</button>}
-                  {hasCh(ch + 1) && <button className="btn btn-xs join-item" title="Le bon français vient du chapitre suivant" onClick={() => extend(1)}>Inclure ch. {ch + 1} <Chevron to="right" /></button>}
+                  {hasCh(firstG - 1) && <button className="btn btn-xs join-item" title="Le bon français vient du chapitre précédent" onClick={() => extend(-1)}><Chevron to="left" /> Inclure ch. {firstG - 1}</button>}
+                  {hasCh(lastG + 1) && <button className="btn btn-xs join-item" title="Le bon français vient du chapitre suivant" onClick={() => extend(1)}>Inclure ch. {lastG + 1} <Chevron to="right" /></button>}
                 </span>
               )}
               {(range.lo < chBounds.lo || range.hi > chBounds.hi) && <span className="badge badge-info badge-sm" title="La bande déborde sur un chapitre voisin">Bande étendue</span>}
@@ -353,7 +356,7 @@ export function ChapterRealign({ book, ch, focusRef, prevCh, nextCh, onNavigate,
                       </p>
                     </div>
                   ) : pickMode === i ? (
-                    <CherryPick book={book} current={assignedV(i)} defaultCh={ch} onPick={(pch, pv, ptext) => { setRow(i, { kind: "pick", ch: pch, v: pv, text: ptext }); setPickMode(null); }} onCancel={() => setPickMode(null)} />
+                    <CherryPick book={book} current={assignedV(i)} defaultCh={firstG} onPick={(pch, pv, ptext) => { setRow(i, { kind: "pick", ch: pch, v: pv, text: ptext }); setPickMode(null); }} onCancel={() => setPickMode(null)} />
                   ) : (
                     <>
                       <p className={`mt-0.5 text-sm leading-relaxed ${!fr.text ? "italic text-base-content/70" : ""}`}>{fr.text || "Sans traduction française"}</p>
@@ -392,7 +395,7 @@ const KIND_CLASS: Record<string, string> = { lien: "badge-primary", maison: "bad
 const who = (by: string) => (by === "Βιβλίον" ? "Biblion" : by);
 const when = (iso: string) => { const d = new Date(iso); return isNaN(d.getTime()) ? iso : d.toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); };
 
-export function LogsSection({ onOpen }: { onOpen?: (book: string, ch: number) => void }) {
+export function LogsSection({ onOpen }: { onOpen?: (book: string, ch: ChapterId) => void }) {
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
   useEffect(() => { arb<{ entries: LogEntry[] }>("/logs").then((d) => setEntries(d.entries || [])).catch(() => setEntries([])); }, []);
   if (!entries) return <p className="mt-6 text-sm text-base-content/70">Chargement…</p>;
@@ -401,10 +404,10 @@ export function LogsSection({ onOpen }: { onOpen?: (book: string, ch: number) =>
     <div className="mt-4">
       <div className="grid gap-1">
         {entries.map((e, i) => {
-          const ch = Number(e.ref.split(":")[0]);
+          const ch = parseChapterId(e.ref.split(":")[0]);
           return (
-            <button key={i} type="button" disabled={!onOpen || !Number.isInteger(ch)}
-              onClick={() => onOpen?.(e.book, ch)}
+            <button key={i} type="button" disabled={!onOpen || ch === null}
+              onClick={() => ch !== null && onOpen?.(e.book, ch)}
               className="flex flex-wrap items-center gap-2 rounded-box border border-base-300 bg-base-100 px-3 py-2 text-left text-sm enabled:hover:border-primary/40 enabled:cursor-pointer">
               <span className={`badge badge-xs ${KIND_CLASS[e.kind] || "badge-ghost"}`}>{KIND_LABEL[e.kind] || e.kind}</span>
               <span className="font-medium">{who(e.by)}</span>

@@ -112,11 +112,10 @@ for (const b of list) {
   chapterState[id] = {};
   const greekChs = fs
     .readdirSync(path.join(LXX, id))
-    .filter((f) => /^\d+\.json$/.test(f))
-    .map((f) => Number(f.slice(0, -5)))
-    .sort((a, b) => a - b);
+    .filter((f) => /^(\d+|[A-F])\.json$/.test(f))
+    .map((f) => f.slice(0, -5));
   for (const ch of greekChs) {
-    const scaled = !blocks.has(ch);
+    const scaled = !blocks.has(Number(ch));
     chapterState[id][ch] = { scaled, state: scaled ? "auto-resolved" : "pending-scale", pending: 0 };
   }
 }

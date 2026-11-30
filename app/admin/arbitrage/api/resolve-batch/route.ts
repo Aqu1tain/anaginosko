@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { requireEditor, states, checkBatch, saveOverride, revokeOverride, applyToReader, type Source } from "@/lib/arbitration";
+import { requireEditor, states, checkBatch, saveOverride, revokeOverride, applyToReader, GREEK_REF, type Source } from "@/lib/arbitration";
 
 export const dynamic = "force-dynamic";
 
@@ -22,8 +22,8 @@ export async function POST(req: Request) {
   // Tous les versets doivent être dans des chapitres scaled.
   const parsed: { ref: string; sources: Source[]; maison?: string; revoke?: boolean }[] = [];
   for (const c of changes) {
-    if (!c.ref || !/^\d+:\d+$/.test(c.ref)) return NextResponse.json({ ok: false, errors: [`Ref invalide : ${c.ref}`] }, { status: 400 });
-    const st = states()[book]?.[Number(c.ref.split(":")[0])];
+    if (!c.ref || !GREEK_REF.test(c.ref)) return NextResponse.json({ ok: false, errors: [`Ref invalide : ${c.ref}`] }, { status: 400 });
+    const st = states()[book]?.[c.ref.split(":")[0]];
     if (!st?.scaled) return NextResponse.json({ ok: false, errors: [`Chapitre non scaled : ${c.ref}`] }, { status: 403 });
     if (c.revoke) { parsed.push({ ref: c.ref, sources: [], revoke: true }); continue; }
     const maison = typeof c.maison === "string" ? c.maison.trim() : undefined;

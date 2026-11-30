@@ -1,5 +1,5 @@
 import type { ChapterId } from "./corpus";
-import { estherAddition, estherReadAfter, rahlfsLabel, type EstherAddition } from "../../lib/esther-additions.mjs";
+import { ESTHER_CHAPTER_ORDER, estherAddition, estherReadAfter, rahlfsLabel, type EstherAddition } from "../../lib/esther-additions.mjs";
 
 // Matière deutérocanonique logée dans un livre protocanonique : un chapitre entier
 // (additions d'Esther) ou une plage de versets (Daniel 3).
@@ -19,6 +19,10 @@ export function canonPassage(book: string, chapter: ChapterId): CanonPassage | n
 
 export const inCanonPassage = (p: CanonPassage | null, v: number): boolean =>
   p?.from != null && p.to != null && v >= p.from && v <= p.to;
+
+// Rang de lecture d'un chapitre : Esther intercale ses additions A-F entre les chapitres.
+export const chapterRank = (book: string, chapter: ChapterId): number =>
+  book === "est" ? ESTHER_CHAPTER_ORDER.indexOf(chapter) : Number(chapter);
 
 export const additionsReadAfter = (book: string, chapter: ChapterId): Map<number, EstherAddition> =>
   book === "est" ? estherReadAfter(chapter) : new Map();

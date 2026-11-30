@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireEditor, coverageGaps, biblionQueue, overrides, states, validatedSet } from "@/lib/arbitration";
+import { requireEditor, coverageGaps, biblionQueue, overrides, states, validatedSet, GREEK_REF } from "@/lib/arbitration";
+import { parseChapterId } from "@/src/data/corpus";
+import { chapterRank } from "@/src/data/canon";
 
 export const dynamic = "force-dynamic";
 
@@ -26,11 +28,11 @@ export async function GET(req: Request) {
   // book -> ch -> Set(ref) des versets à revoir (dédupliqués), hors ceux déjà tranchés ou validés.
   const map: Record<string, Record<string, Set<string>>> = {};
   const add = (book: string, ref?: string) => {
-    if (!ref || !/^\d+:\d+$/.test(ref)) return;
+    if (!ref || !GREEK_REF.test(ref)) return;
     if (ov[book]?.[ref]) return; // déjà tranché par Biblion -> pas re-signalé
     if (validated.has(`${book}:${ref}`)) return; // vérifié à la main « c'est bon » -> pas re-signalé
     const ch = ref.split(":")[0];
-    if (!st[book]?.[Number(ch)]?.scaled) return; // chapitre verrouillé : hors périmètre
+    if (!st[book]?.[ch]?.scaled) return; // chapitre verrouillé : hors périmètre
     ((map[book] = map[book] || {})[ch] = map[book][ch] || new Set()).add(ref);
   };
   for (const b of Object.keys(gaps.greekSansEtat || {})) for (const e of gaps.greekSansEtat![b]) add(b, e.ref);
@@ -38,7 +40,7 @@ export async function GET(req: Request) {
   for (const c of biblionQueue()) if (c.grec) add(c.book, c.grec);
 
   const books = Object.keys(map).map((book) => {
-    const chapters = Object.keys(map[book]).map((ch) => ({ ch: Number(ch), count: map[book][ch].size })).sort((a, b) => a.ch - b.ch);
+    const chapters = Object.keys(map[book]).map((ch) => ({ ch: parseChapterId(ch)!, count: map[book][ch].size })).sort((a, b) => chapterRank(book, a.ch) - chapterRank(book, b.ch));
     return { book, label: BOOK[book] ?? book, total: chapters.reduce((s, c) => s + c.count, 0), chapters };
   }).sort((a, b) => b.total - a.total);
 

@@ -20,7 +20,7 @@ export async function GET(req: Request) {
   const add = (book: string, ref: string, kind: Item["kind"], reason: string) => {
     const key = `${book}:${ref}`;
     if (seen.has(key) || ov[book]?.[ref]?.maison || validated.has(key)) return;
-    if (!st[book]?.[Number(ref.split(":")[0])]?.scaled) return;
+    if (!st[book]?.[ref.split(":")[0]]?.scaled) return;
     seen.add(key);
     items.push({ book, label: LXX_BOOK_NAMES[book] ?? book, ref, kind, reason });
   };

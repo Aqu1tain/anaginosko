@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const ref = body?.ref as string;
   if (!book || !ref) return NextResponse.json({ error: "book et ref requis." }, { status: 400 });
 
-  const st = states()[book]?.[Number(ref.split(":")[0])];
+  const st = states()[book]?.[ref.split(":")[0]];
   if (!st?.scaled) return NextResponse.json({ error: "Chapitre non scaled : verrouillé." }, { status: 403 });
 
   // Révocation : retour à l'auto (l'humain corrige l'humain).

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireEditor, states, effectiveSources, servedText, greekVerses, overrides, giguet, links, materialize, biblionQueue, validatedSet, coverageGaps, type Source } from "@/lib/arbitration";
+import { requireEditor, states, effectiveSources, servedText, greekVerses, overrides, giguet, links, materialize, biblionQueue, validatedSet, coverageGaps, GREEK_REF, type Source } from "@/lib/arbitration";
+import { parseChapterId } from "@/src/data/corpus";
+import { estherAddition } from "@/lib/esther-additions.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -16,9 +18,9 @@ export async function GET(req: Request) {
   if (!auth.ok) return NextResponse.json({ error: "Réservé aux contributeurs." }, { status: 401 });
   const url = new URL(req.url);
   const book = url.searchParams.get("book") || "";
-  const ch = Number(url.searchParams.get("ch"));
-  const st = states()[book]?.[ch];
-  if (!st) return NextResponse.json({ error: "Chapitre inconnu." }, { status: 404 });
+  const ch = parseChapterId(url.searchParams.get("ch") ?? "");
+  const st = ch === null ? null : states()[book]?.[ch];
+  if (ch === null || !st) return NextResponse.json({ error: "Chapitre inconnu." }, { status: 404 });
   if (!st.scaled) return NextResponse.json({ error: "Chapitre non scaled : verrouillé." }, { status: 403 });
   const gv = greekVerses(book, ch);
   if (!gv) return NextResponse.json({ error: "Chapitre grec introuvable." }, { status: 404 });
@@ -48,9 +50,14 @@ export async function GET(req: Request) {
     };
   });
 
-  // Bande Giguet : chapitres ch-1..ch+2, en ordre (ch puis v).
+  // Chapitres Giguet propres au chapitre grec : lui-même, ou pour une addition
+  // d'Esther ceux que ses liens auto visent (à défaut, celui où elle s'insère).
+  const autoChs = [...new Set(grec.flatMap((g) => g.auto ?? []).map((s) => s[0]))].sort((a, b) => a - b);
+  const giguetChs = typeof ch === "number" ? [ch] : autoChs.length ? autoChs : [Number(estherAddition(ch)?.units[0].split(":")[0])];
+
+  // Bande Giguet : chapitres propres -1..+2, en ordre (ch puis v).
   const band: { ch: number; v: number; text: string }[] = [];
-  for (let c = Math.max(0, ch - 1); c <= ch + 2; c++) {
+  for (let c = Math.max(0, giguetChs[0] - 1); c <= giguetChs[giguetChs.length - 1] + 2; c++) {
     const g = giguet()[book]?.[String(c)];
     if (!g) continue;
     for (const v of Object.keys(g).map(Number).sort((a, b) => a - b)) band.push({ ch: c, v, text: g[String(v)] });
@@ -60,10 +67,10 @@ export async function GET(req: Request) {
   // hors résolues/validées : sert le bouton « tout ce chapitre est bon » et le compteur.
   const gaps = coverageGaps();
   const errorSet = new Set<string>();
-  const addErr = (r?: string) => { if (r && /^\d+:\d+$/.test(r) && r.split(":")[0] === String(ch) && !ov[r] && !validated.has(`${book}:${r}`)) errorSet.add(r); };
+  const addErr = (r?: string) => { if (r && GREEK_REF.test(r) && r.split(":")[0] === String(ch) && !ov[r] && !validated.has(`${book}:${r}`)) errorSet.add(r); };
   for (const e of gaps.greekSansEtat?.[book] || []) addErr(e.ref);
   for (const e of gaps.trous?.[book] || []) addErr(e.ref);
   for (const c of biblionQueue()) if (c.book === book) addErr(c.grec);
 
-  return NextResponse.json({ book, ch, grec, band, chapterFirstIndex: band.findIndex((b) => b.ch === ch), errorRefs: [...errorSet] });
+  return NextResponse.json({ book, ch, giguetChs, grec, band, chapterFirstIndex: band.findIndex((b) => b.ch === giguetChs[0]), errorRefs: [...errorSet] });
 }

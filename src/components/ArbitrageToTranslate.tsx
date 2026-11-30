@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { arb, arbErrors } from "./ArbitrageBiblion";
+import { parseChapterId, type ChapterId } from "@/src/data/corpus";
 
 type Item = { book: string; label: string; ref: string; kind: "prouvé" | "probable"; reason: string };
 
 // Onglet « À traduire » : les versets qui appellent une traduction maison. Un clic
 // ouvre le chapitre centré sur le verset.
-export function ToTranslateList({ onOpen }: { onOpen: (book: string, ch: number, focus: string) => void }) {
+export function ToTranslateList({ onOpen }: { onOpen: (book: string, ch: ChapterId, focus: string) => void }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { arb<{ items: Item[] }>("/a-traduire").then((d) => setItems(d.items)).catch((e) => setErr(arbErrors(e).join(" "))); }, []);
@@ -22,7 +23,7 @@ export function ToTranslateList({ onOpen }: { onOpen: (book: string, ch: number,
       </p>
       <div className="mt-3 grid gap-1">
         {items.map((i) => (
-          <button key={`${i.book}:${i.ref}`} type="button" onClick={() => onOpen(i.book, Number(i.ref.split(":")[0]), i.ref)}
+          <button key={`${i.book}:${i.ref}`} type="button" onClick={() => onOpen(i.book, parseChapterId(i.ref.split(":")[0])!, i.ref)}
             className="flex flex-wrap items-center gap-2 rounded-box border border-base-300 bg-base-100 px-3 py-2 text-left text-sm hover:border-primary/40">
             <span className={`badge badge-xs ${i.kind === "prouvé" ? "badge-error" : "badge-warning"}`}>{i.kind}</span>
             <span className="font-medium">{i.label} {i.ref}</span>

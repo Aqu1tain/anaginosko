@@ -2,6 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import { materializeSources, materializeEntry, giguetWords as giguetWordsOf } from "./lxx-materialize.mjs";
+import { CHAPTER_ID, type ChapterId } from "../src/data/corpus";
 
 // Cœur serveur de l'arbitrage. Modèle de LIENS : un verset grec (Rahlfs, autorité)
 // -> suite ordonnée de versets Giguet source (0 = orphelin, 1 = paire, 2+ = scission ;
@@ -17,6 +18,8 @@ export type Source = [number, number] | [number, number, number, number];
 // `maison` : traduction propre en texte LIBRE (suscription de psaume que Giguet omet,
 // verset grec-seul traduit maison KAN-67). Servie telle quelle ; sources alors = [].
 export type Override = { sources: Source[]; by: string; at: string; note?: string; maison?: string; provenance?: string };
+// Ref grec « <ch>:<v> », chapitre numéroté ou addition d'Esther (« C:10 »).
+export const GREEK_REF = new RegExp(`^(${CHAPTER_ID}):\\d+$`);
 export type ChapterState = { scaled: boolean; state: "auto-resolved" | "not-converged" | "pending-scale"; pending: number };
 export type QueueItem = {
   book: string; ref: string; kind: string; grain: string; priority: number; reason?: string;
@@ -156,7 +159,7 @@ const OV_PATH = path.join(ARB_DIR, "lxx-arbitration.json");
 const LXX_DIR = process.env.LXX_DATA_DIR || path.join(process.cwd(), "public/lxx");
 
 // Versets grecs d'un chapitre (colonne autoritaire, ordre fixe).
-export function greekVerses(book: string, ch: number): { v: number; greek: string }[] | null {
+export function greekVerses(book: string, ch: ChapterId): { v: number; greek: string }[] | null {
   const p = path.join(LXX_DIR, book, `${ch}.json`);
   if (!fs.existsSync(p)) return null;
   const mots = JSON.parse(fs.readFileSync(p, "utf8")).mots || [];
@@ -262,7 +265,7 @@ type Claims = Map<string, { ref: string; span: [number, number] }[]>;
 export function checkOverride(book: string, ref: string, sources: Source[], maison?: string, claims?: Claims): { ok: boolean; errors: string[] } {
   const errors: string[] = [];
   // Round-trip : la ref grec doit parser (grec = colonne fixe, jamais renumérotée).
-  if (!/^\d+:\d+$/.test(ref)) errors.push(`Ref grec invalide : ${ref}`);
+  if (!GREEK_REF.test(ref)) errors.push(`Ref grec invalide : ${ref}`);
   // Entrée MAISON (texte libre) : ne pointe aucun mot Giguet, donc sources vide.
   // On ne vérifie ni existence ni zéro-perte (elle ne revendique rien).
   if (maison && maison.trim()) {
