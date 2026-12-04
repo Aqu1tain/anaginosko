@@ -4,9 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const WIDE = "(min-width: 75rem)";
 
-// Panneau d'étude. Grand écran : colonne fixe à droite, le texte se décale pour
-// rester entièrement visible (html[data-study-panel], voir globals.css) et l'on
-// passe d'un mot à l'autre sans le refermer. Mobile : tiroir en bas, agrandissable,
+// Panneau d'étude. Grand écran : colonne fixe à droite, posée au-dessus du texte,
+// et l'on passe d'un mot à l'autre sans le refermer. Mobile : tiroir en bas, agrandissable,
 // refermé par un toucher hors du tiroir.
 export default function StudyPanel({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
   const boxRef = useRef<HTMLElement>(null);
@@ -45,7 +44,7 @@ export default function StudyPanel({ label, onClose, children }: { label: string
       aria-modal="false"
       data-study-panel-box=""
       aria-label={label}
-      className={`animate-study fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-3xl border-t border-base-300 bg-base-100 shadow-[0_-24px_48px_-24px_rgb(13_59_102/0.35)] transition-[max-height] duration-300 ${expanded ? "max-h-[88dvh]" : "max-h-[58dvh]"} wide:inset-x-auto wide:right-0 wide:top-[calc(3.5rem+1px+env(safe-area-inset-top))] wide:z-40 wide:max-h-none wide:w-[26rem] wide:rounded-none wide:border-t-0 wide:border-l wide:shadow-[-24px_0_48px_-32px_rgb(13_59_102/0.3)]`}
+      className={`animate-study fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-3xl border-t border-base-300 bg-base-100 shadow-[0_-24px_48px_-24px_rgb(13_59_102/0.35)] transition-[max-height] duration-300 ${expanded ? "max-h-[88dvh]" : "max-h-[58dvh]"} wide:inset-x-auto wide:right-0 wide:top-[calc(3.5rem+1px+env(safe-area-inset-top)+var(--banner-h,0px))] wide:z-40 wide:max-h-none wide:w-[26rem] wide:rounded-none wide:border-t-0 wide:border-l wide:shadow-[-16px_0_40px_-12px_rgb(13_59_102/0.28)]`}
     >
       <button
         type="button"

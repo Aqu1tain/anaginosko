@@ -366,26 +366,17 @@ body {
 }
 
 /* Panneau d'étude (mot, lettre) : tiroir montant sur mobile, colonne entrant par la
-   droite en grand écran. Ouvert, il pose html[data-study-panel] : le contenu et les
-   contrôles fixés à droite se décalent de sa largeur pour ne rien recouvrir. */
+   droite en grand écran, posée au-dessus du contenu. Ouvert, il pose
+   html[data-study-panel] : seuls les contrôles fixés à droite se décalent. */
 :root {
   --study-panel-w: 0rem;
 }
 .animate-study {
   animation: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.study-shift {
-  transition:
-    margin-right 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
 @media (min-width: 75rem) {
   html[data-study-panel] {
     --study-panel-w: 26rem;
-  }
-  html[data-study-panel] .study-shift {
-    width: calc(100% - var(--study-panel-w));
-    margin-right: var(--study-panel-w);
   }
   .animate-study {
     animation: sheet-in-right 0.26s cubic-bezier(0.22, 1, 0.36, 1);
