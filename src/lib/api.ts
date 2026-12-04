@@ -431,3 +431,49 @@ export const updateReportStatus = (id: number, status: ReportStatus) =>
     method: "PATCH",
     body: JSON.stringify({ status }),
   });
+
+// --- Messagerie : lettre aux abonnés et boîte de réception (permission « messages ») ---
+export type NewsletterIssue = {
+  id: number;
+  subject: string;
+  status: "sending" | "sent" | "failed";
+  recipients: number;
+  sent: number;
+  failed: number;
+  error: string | null;
+  sentAt: string | null;
+  sentBy: string | null;
+};
+export type Newsletter = { subscribers: number; replyTo: string | null; production: boolean; running: boolean; issues: NewsletterIssue[] };
+
+export const fetchNewsletter = () => apiFetch<Newsletter>("/messages/newsletter");
+export const previewNewsletter = (subject: string, markdown: string) =>
+  apiFetch<{ html: string }>("/messages/newsletter/preview", { method: "POST", body: JSON.stringify({ subject, markdown }) }).then((d) => d.html);
+// Avec `only` : envoi de test ({ ok: true }) ; sans : état de la lettre (202).
+export const sendNewsletter = (subject: string, markdown: string, only?: string) =>
+  apiFetch<Newsletter | { ok: true }>("/messages/newsletter/send", { method: "POST", body: JSON.stringify({ subject, markdown, ...(only ? { only } : {}) }) });
+
+export type InboxItem = {
+  id: number;
+  fromEmail: string;
+  fromName: string | null;
+  subject: string;
+  receivedAt: string;
+  readAt: string | null;
+  repliedAt: string | null;
+  preview: string;
+};
+export type InboxMessage = Omit<InboxItem, "preview"> & {
+  to: string | null;
+  text: string | null;
+  html: string | null;
+  error: string | null;
+  replies: { markdown: string; sentAt: string; by: string | null }[];
+};
+
+export const fetchInbox = () => apiFetch<{ unread: number; messages: InboxItem[] }>("/messages/inbox");
+export const fetchInboxMessage = (id: number) => apiFetch<InboxMessage>(`/messages/inbox/${id}`);
+export const replyToMessage = (id: number, markdown: string) =>
+  apiFetch<InboxMessage>(`/messages/inbox/${id}/reply`, { method: "POST", body: JSON.stringify({ markdown }) });
+export const setMessageRead = (id: number, read: boolean) =>
+  apiFetch<InboxMessage>(`/messages/inbox/${id}`, { method: "PATCH", body: JSON.stringify({ read }) });

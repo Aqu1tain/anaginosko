@@ -13,6 +13,7 @@ export const PERMISSIONS = [
   "reports",
   "accounts",
   "courses",
+  "messages",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -29,6 +30,7 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   reports: "Signalements",
   accounts: "Comptes",
   courses: "Cours",
+  messages: "Messagerie",
 };
 
 export const PERMISSION_HINT: Record<Permission, string> = {
@@ -43,13 +45,14 @@ export const PERMISSION_HINT: Record<Permission, string> = {
   reports: "Traiter les signalements des lecteurs",
   accounts: "Gérer les comptes, titres et permissions",
   courses: "Modifier les cours : structure, leçons, publication",
+  messages: "Envoyer la lettre, lire et répondre aux messages",
 };
 
 // Regroupement pour l'affichage (fiche d'un compte, édition d'un rôle).
 export const PERMISSION_GROUPS: { title: string; permissions: Permission[] }[] = [
   { title: "Articles et cours", permissions: ["articles", "review", "publish", "courses"] },
   { title: "Texte biblique", permissions: ["annotations", "moderate", "arbitrage", "ai"] },
-  { title: "Administration", permissions: ["dashboard", "reports", "accounts"] },
+  { title: "Administration", permissions: ["dashboard", "reports", "messages", "accounts"] },
 ];
 
 // Couleur stable d'un rôle, d'après son identifiant.
