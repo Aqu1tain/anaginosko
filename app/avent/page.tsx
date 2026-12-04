@@ -4,7 +4,6 @@ import { ADVENT_DAYS, adventDateLabel, adventReference, isAdventSeason, openedCo
 import { todayInParis } from "@/lib/lectionnaire";
 import { pageMetadata } from "@/lib/seo";
 import AdventSubscribe from "@/src/components/avent/AdventSubscribe";
-import AdventWreath, { litCandles } from "@/src/components/avent/AdventWreath";
 import AdventInviteAdmin from "@/src/components/avent/AdventInviteAdmin";
 import Chevron from "@/src/components/Chevron";
 
@@ -46,12 +45,9 @@ export default function Page() {
     <div className="pb-12 pt-6">
       <header className="relative overflow-hidden rounded-box bg-advent px-6 py-8 text-advent-content wide:px-10 wide:py-10">
         <div className="flex flex-col gap-8 wide:flex-row wide:items-center wide:justify-between wide:gap-12">
-          <div className="flex items-center gap-6">
-            <AdventWreath lit={litCandles(today)} />
-            <div>
-              <h1 className="font-greek text-3xl font-bold leading-tight wide:text-5xl">Calendrier de l’Avent</h1>
-              <p className="mt-2 text-advent-content/80">Une lecture en grec chaque matin jusqu’à Noël</p>
-            </div>
+          <div>
+            <h1 className="font-greek text-3xl font-bold leading-tight wide:text-5xl">Calendrier de l’Avent</h1>
+            <p className="mt-2 text-advent-content/80">Une lecture en grec chaque matin jusqu’à Noël</p>
           </div>
           <AdventSubscribe className="text-base-content wide:w-[30rem] wide:shrink-0" />
         </div>
@@ -80,8 +76,8 @@ export default function Page() {
                 href={`/avent/${d.day}`}
                 aria-current={isToday ? "date" : undefined}
                 aria-label={`${date} : ${d.title}`}
-                className={`${cell} group h-full border-t-4 bg-base-100 shadow-sm transition-shadow hover:shadow-md ${
-                  isToday ? "border-advent-gold ring-2 ring-advent-gold" : d.day === 13 ? "border-advent-rose" : "border-advent-soft"
+                className={`${cell} group h-full border bg-base-100 transition-colors ${
+                  isToday ? "border-advent-gold ring-1 ring-advent-gold" : "border-base-300 hover:border-advent-ink"
                 }`}
               >
                 <span className="flex items-baseline justify-between gap-2">
