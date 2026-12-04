@@ -6,6 +6,7 @@ import TopBar from "./_components/TopBar";
 import TabBar from "./_components/TabBar";
 import SideNav from "./_components/SideNav";
 import SiteFooter from "./_components/SiteFooter";
+import AdventBanner from "./_components/AdventBanner";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -33,6 +34,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-base-100 text-base-content">
+      {!pathname?.startsWith("/avent") && !pathname?.startsWith("/admin") && <AdventBanner />}
       <TopBar dark={dark ?? false} onToggleTheme={() => setDark((d) => !d)} />
       <SideNav />
       <div className="wide:pl-[5.5rem]">
