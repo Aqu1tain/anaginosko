@@ -92,21 +92,21 @@
      d'un portable courant (1280/1366). À 1200px le popup à droite ne chevauche pas
      encore la colonne de texte (672px) calée à gauche. */
   --breakpoint-wide: 75rem;
-  /* Calendrier de l'Avent : violet liturgique, rose de Gaudete, or de Noël. */
-  --color-advent: #3a2159;
-  --color-advent-soft: #563485;
-  --color-advent-content: #f6f1e7;
+  /* Calendrier de l'Avent : vert sapin, rouge de Gaudete, or de Noël. */
+  --color-advent: #1d4632;
+  --color-advent-soft: #2c6247;
+  --color-advent-content: #f5f0e3;
   --color-advent-gold: #e2b04a;
-  --color-advent-rose: #c25f8a;
-  --color-advent-ink: #563485;
+  --color-advent-rose: #a8453f;
+  --color-advent-ink: #2c6247;
 }
 
 [data-theme="anaginosko-dark"] {
-  --color-advent: #251a35;
-  --color-advent-soft: #2f2342;
+  --color-advent: #142a1f;
+  --color-advent-soft: #1b382a;
   --color-advent-content: #ece4d6;
   --color-advent-gold: #d3a54a;
-  --color-advent-rose: #5e3349;
+  --color-advent-rose: #5b2a27;
   --color-advent-ink: #d3a54a;
 }
 

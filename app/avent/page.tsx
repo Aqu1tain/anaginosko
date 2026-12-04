@@ -18,8 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 const cell = "relative flex flex-col rounded-box p-4 sm:min-h-32";
 
-// Portes fermées aux couleurs du temps liturgique : violet, rose le dimanche de
-// Gaudete (13), or pour Noël.
+// Portes fermées : vert sapin, rouge le dimanche de Gaudete (13), or pour Noël.
 const doorTone = (day: number) =>
   day === 25
     ? "bg-advent-gold text-advent"
