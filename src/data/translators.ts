@@ -4,3 +4,5 @@
 export const ANAGINOSKO_TRANSLATORS = new Set(["corentin-renard", "Admin", "Βιβλίον"]);
 
 export const creditName = (by: string) => (ANAGINOSKO_TRANSLATORS.has(by) ? "Anaginosko" : by);
+
+export const BASE_TRANSLATOR = { nt: "Sainte Bible néo-Crampon Libre", lxx: "Pierre Giguet" };

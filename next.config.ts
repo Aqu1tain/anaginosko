@@ -74,6 +74,7 @@ const nextConfig: NextConfig = {
     "/nt/[book]/[chapter]/opengraph-image": ["./app/_og/*.ttf"],
     "/lxx/[book]/[chapter]/opengraph-image": ["./app/_og/*.ttf"],
     "/articles/[slug]/opengraph-image": ["./app/_og/*.ttf"],
+    "/avent/[jour]/opengraph-image": ["./app/_og/*.ttf"],
     "/text/[id]/opengraph-image": ["./app/_og/*.ttf"],
     "/concordance/[lemma]/opengraph-image": ["./app/_og/*.ttf"],
     "/lxx/concordance/[lemma]/opengraph-image": ["./app/_og/*.ttf"],

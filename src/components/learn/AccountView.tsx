@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { can, deleteMe, fetchMe, isLearner, updateMe } from "../../lib/api";
+import { can, deleteMe, fetchMe, isLearner, setAdvent, updateMe } from "../../lib/api";
 import AssistantSettings from "../workshop/assistant/AssistantSettings";
 import { useProgress } from "../../hooks/useProgress";
 
@@ -17,6 +17,7 @@ export default function AccountView() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [newsletter, setNewsletter] = useState(false);
+  const [advent, setAdventState] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,6 +28,7 @@ export default function AccountView() {
       .then((me) => {
         setEmail(me.email ?? "");
         setNewsletter(!!me.newsletter);
+        setAdventState(!!me.advent);
       })
       .catch(() => {});
   }, [user]);
@@ -58,6 +60,17 @@ export default function AccountView() {
       setNewsletter(value);
     } catch (err) {
       setError((err as Error).message);
+    }
+  };
+
+  const toggleAdvent = async (value: boolean) => {
+    setError(null);
+    try {
+      const on = await setAdvent(value);
+      setAdventState(on);
+      signIn({ ...user, advent: on });
+    } catch {
+      setError("Réglage non enregistré. Réessayez plus tard.");
     }
   };
 
@@ -131,6 +144,10 @@ export default function AccountView() {
             <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
               <input type="checkbox" className="toggle toggle-sm toggle-primary mt-0.5" checked={newsletter} onChange={(e) => toggleNewsletter(e.target.checked)} />
               <span>Recevoir les nouveautés par e-mail</span>
+            </label>
+            <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm">
+              <input type="checkbox" className="toggle toggle-sm toggle-primary mt-0.5" checked={advent} onChange={(e) => toggleAdvent(e.target.checked)} />
+              <span>Calendrier de l’Avent</span>
             </label>
           </section>
 

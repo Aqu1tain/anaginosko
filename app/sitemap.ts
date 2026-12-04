@@ -5,6 +5,7 @@ import { listPublished } from "@/lib/articles";
 import { listProfiles } from "@/lib/profiles";
 import { RITES } from "@/lib/lectionnaire";
 import { lessonPath, publishedCourses } from "@/lib/learn";
+import { ADVENT_DAYS, openedCount } from "@/lib/avent";
 
 const BASE = "https://anaginosko.fr";
 
@@ -54,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]),
     url("/lectures"),
     ...RITES.map((r) => url(`/lectures/${r.slug}`)),
+    url("/avent"),
+    ...ADVENT_DAYS.slice(0, openedCount()).map((d) => url(`/avent/${d.day}`)),
     url("/alphabet"),
     url("/prononciation"),
     url("/contributeurs"),

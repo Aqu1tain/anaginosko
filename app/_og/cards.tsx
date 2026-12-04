@@ -126,3 +126,16 @@ export function lemmaCard(opts: { lemma: string; translit: string | null; gloss:
     </Frame>,
   );
 }
+
+export function adventCard(opts: { date: string; title: string; reference: string; greek: string | null }) {
+  return respond(
+    <Frame badge={<Badge text={`Avent · ${opts.date}`} color="#e2a04a" />} footerRight={opts.reference}>
+      <div style={{ fontSize: 72, fontWeight: 600, lineHeight: 1.1, letterSpacing: -1 }}>{truncate(opts.title, 60)}</div>
+      {opts.greek ? (
+        <div style={{ fontFamily: "Gentium", fontSize: 42, lineHeight: 1.4, marginTop: 30, color: "#cbd5e1" }}>
+          {truncate(opts.greek, 120)}
+        </div>
+      ) : null}
+    </Frame>,
+  );
+}

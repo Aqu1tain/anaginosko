@@ -17,6 +17,7 @@ export type AuthUser = {
   isRoot: boolean;
   email?: string;
   newsletter?: boolean;
+  advent?: boolean;
 };
 
 // Un compte a-t-il une permission ? Les comptes racine les ont toutes.
@@ -139,6 +140,16 @@ export async function deleteMe(): Promise<void> {
 // Désinscription en un clic depuis un e-mail (lien porteur d'un jeton).
 export const unsubscribe = (token: string) =>
   apiFetch<{ ok: boolean }>("/newsletter/unsubscribe", { method: "POST", body: JSON.stringify({ token }) });
+
+// Calendrier de l'Avent : inscription par e-mail (confirmée par lien) ou depuis un compte.
+export const joinAdvent = (email: string) =>
+  apiFetch<{ ok: boolean }>("/avent/join", { method: "POST", body: JSON.stringify({ email }) });
+export const confirmAdvent = (token: string) =>
+  apiFetch<{ ok: boolean }>("/avent/confirm", { method: "POST", body: JSON.stringify({ token }) });
+export const unsubscribeAdvent = (token: string) =>
+  apiFetch<{ ok: boolean }>("/avent/unsubscribe", { method: "POST", body: JSON.stringify({ token }) });
+export const setAdvent = (on: boolean) =>
+  apiFetch<{ advent: boolean }>("/avent/subscribe", { method: on ? "POST" : "DELETE" }).then((d) => d.advent);
 
 // Progression dans les cours.
 export type LessonProgress = { courseId: string; lessonId: string; completedAt: string };

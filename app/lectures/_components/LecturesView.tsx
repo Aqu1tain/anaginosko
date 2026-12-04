@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { creditName } from "@/src/data/translators";
+import { BASE_TRANSLATOR, creditName } from "@/src/data/translators";
 import {
   RITES,
   addDays,
@@ -20,6 +20,8 @@ import Choice from "./Choice";
 import DateJump from "./DateJump";
 import ReportButton from "@/src/components/ReportButton";
 import PassageGreek from "./PassageGreek";
+import Chevron from "@/src/components/Chevron";
+import { isAdventSeason } from "@/lib/avent";
 
 const COLORS: Record<string, string> = {
   vert: "#3a7d44",
@@ -30,8 +32,6 @@ const COLORS: Record<string, string> = {
   noir: "#1f1f1f",
   or: "#c9a227",
 };
-
-const BASE_TRANSLATOR = { nt: "Sainte Bible néo-Crampon Libre", lxx: "Pierre Giguet" };
 
 const shortDay = new Intl.DateTimeFormat("fr-FR", { weekday: "short", timeZone: "UTC" });
 const dayNumber = (iso: string) => Number(iso.slice(8));
@@ -221,6 +221,12 @@ export default async function LecturesView({ rite, iso }: { rite: Rite; iso: str
               </span>
               {day.detail && <span className="text-base-content/80">{day.detail}</span>}
             </p>
+          )}
+          {isAdventSeason() && (
+            <Link href="/avent" className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary hover:underline">
+              Calendrier de l’Avent
+              <Chevron to="right" />
+            </Link>
           )}
         </div>
 
