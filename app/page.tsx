@@ -14,8 +14,7 @@ import BibleNavigator, { type NavCorpus } from "../src/components/BibleNavigator
 import { loadBibleNav } from "../lib/bibleNav";
 import { SITE_PITCH } from "../lib/seo";
 import { loadSiteFacts } from "../lib/siteFacts";
-import { isAdventSeason } from "../lib/avent";
-import Chevron from "../src/components/Chevron";
+import AdventPromo from "@/src/components/avent/AdventPromo";
 
 export const metadata: Metadata = {
   description: `${SITE_PITCH} Sans publicité ni inscription.`,
@@ -40,7 +39,7 @@ const SHORTCUTS = [
 const chip = "inline-flex min-h-11 items-center rounded-full bg-base-300 px-4 text-[0.95rem] transition-colors hover:text-accent";
 const sectionTitle = "font-greek text-3xl font-bold leading-tight wide:text-4xl";
 
-function Hero({ verse, french, word, start, advent }: { verse: Text; french: string | null; word: HeroWord | null; start: string; advent: boolean }) {
+function Hero({ verse, french, word, start }: { verse: Text; french: string | null; word: HeroWord | null; start: string }) {
   return (
     <section className="grid gap-10 pt-8 wide:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] wide:items-center wide:gap-14 wide:pt-16">
       <div>
@@ -58,12 +57,7 @@ function Hero({ verse, french, word, start, advent }: { verse: Text; french: str
             Explorer la concordance
           </Link>
         </div>
-        {advent && (
-          <Link href="/avent" className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary hover:underline">
-            Calendrier de l’Avent
-            <Chevron to="right" />
-          </Link>
-        )}
+        <AdventPromo className="mt-8" />
       </div>
       <HeroVerse text={verse} french={french} word={word} />
     </section>
@@ -199,7 +193,7 @@ export default async function Home() {
 
   return (
     <div>
-      <Hero verse={verse} french={jn1.francais?.["1"] ?? null} word={word} start="/nt/jn/1" advent={isAdventSeason()} />
+      <Hero verse={verse} french={jn1.francais?.["1"] ?? null} word={word} start="/nt/jn/1" />
       <Jump books={allBooks} />
       <Browse corpora={bibleNav} />
       <Figures
