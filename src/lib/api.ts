@@ -146,8 +146,19 @@ export const joinAdvent = (email: string, newsletter: boolean) =>
   apiFetch<{ ok: boolean }>("/avent/join", { method: "POST", body: JSON.stringify({ email, newsletter }) });
 export const confirmAdvent = (token: string, newsletter: boolean) =>
   apiFetch<{ ok: boolean }>("/avent/confirm", { method: "POST", body: JSON.stringify({ token, newsletter }) });
-export type AdventInvitation = { running: boolean; pending: number; invited: number; subscribed: number; production: boolean };
+type AdventReport = { total: number; sent: number; failed: number; error?: string; at: string };
+export type AdventInvitation = {
+  running: boolean;
+  pending: number;
+  invited: number;
+  subscribed: number;
+  production: boolean;
+  lastInvite: (AdventReport & { only?: string }) | null;
+  daily: { enabled: boolean; day: number | null; sentToday: number; lastRun: { at: string; day: number; report?: AdventReport; error?: string } | null };
+};
 export const fetchAdventInvitation = () => apiFetch<AdventInvitation>("/avent/invitation");
+export const sendAdventDay = (only?: string) =>
+  apiFetch<AdventInvitation>("/avent/send", { method: "POST", body: JSON.stringify(only ? { only } : {}) });
 export const startAdventInvitation = (only?: string) =>
   apiFetch<AdventInvitation>("/avent/invitation", { method: "POST", body: JSON.stringify(only ? { only } : {}) });
 export const unsubscribeAdvent = (token: string) =>

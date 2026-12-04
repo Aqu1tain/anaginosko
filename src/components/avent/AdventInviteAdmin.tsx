@@ -2,16 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { can, fetchAdventInvitation, startAdventInvitation, type AdventInvitation } from "../../lib/api";
+import { can, fetchAdventInvitation, sendAdventDay, startAdventInvitation, type AdventInvitation } from "../../lib/api";
 
-// Invitation des comptes existants, réservée à la permission « Comptes ». Hors
-// production, l'API n'accepte qu'une adresse de test.
+type Action = "invite" | "day";
+
+const time = (iso: string) => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+// Invitation des comptes et envoi de la lecture du jour, réservés à la permission
+// « Comptes ». Hors production, l'API n'accepte qu'une adresse de test.
 export default function AdventInviteAdmin() {
   const { user } = useAuth();
   const allowed = can(user, "accounts");
   const [info, setInfo] = useState<AdventInvitation | null>(null);
   const [only, setOnly] = useState("");
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, setConfirming] = useState<Action | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -24,23 +28,59 @@ export default function AdventInviteAdmin() {
 
   if (!allowed || !info) return null;
 
-  const send = async () => {
-    setConfirming(false);
+  const target = only.trim();
+  const run = async (action: Action) => {
+    setConfirming(null);
     setError("");
     try {
-      setInfo(await startAdventInvitation(only.trim() || undefined));
+      setInfo(await (action === "invite" ? startAdventInvitation(target || undefined) : sendAdventDay(target || undefined)));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Envoi impossible.");
     }
   };
 
+  const invite = info.lastInvite;
+  const daily = info.daily;
+  const question =
+    confirming === "invite"
+      ? target
+        ? `Envoyer l’invitation à ${target} ?`
+        : `Envoyer l’invitation à ${info.pending} comptes ?`
+      : target
+        ? `Envoyer la lecture du jour à ${target} ?`
+        : "Envoyer la lecture du jour aux inscrits qui ne l’ont pas reçue ?";
+
   return (
     <section className="mt-10 rounded-box border border-base-300 p-5">
-      <h2 className="font-semibold">Invitation des comptes</h2>
-      <p className="mt-1 text-sm tabular-nums text-base-content/80">
-        {info.pending} à inviter · {info.invited} invités · {info.subscribed} inscrits
-        {info.running && " · envoi en cours"}
-      </p>
+      <h2 className="font-semibold">Envois</h2>
+      <ul className="mt-2 space-y-1 text-sm tabular-nums text-base-content/80">
+        <li>
+          Invitation : {info.pending} à inviter · {info.invited} invités · {info.subscribed} inscrits
+          {info.running && " · envoi en cours"}
+        </li>
+        {invite && (
+          <li>
+            Dernière invitation ({time(invite.at)}
+            {invite.only ? `, test à ${invite.only}` : ""}) : {invite.total === 0 ? "aucun compte visé" : `${invite.sent} envoyée${invite.sent > 1 ? "s" : ""}, ${invite.failed} échec${invite.failed > 1 ? "s" : ""}`}
+            {invite.error && <span className="text-error"> · {invite.error}</span>}
+          </li>
+        )}
+        <li>
+          Lecture du jour : envoi automatique {daily.enabled ? "actif" : "inactif"}
+          {daily.day ? ` · case ${daily.day} reçue par ${daily.sentToday}` : ""}
+        </li>
+        {daily.lastRun && (
+          <li>
+            Dernier envoi ({time(daily.lastRun.at)}) :{" "}
+            {daily.lastRun.error ? (
+              <span className="text-error">{daily.lastRun.error}</span>
+            ) : (
+              `${daily.lastRun.report?.sent ?? 0} envoyée(s), ${daily.lastRun.report?.failed ?? 0} échec(s)`
+            )}
+            {daily.lastRun.report?.error && <span className="text-error"> · {daily.lastRun.report.error}</span>}
+          </li>
+        )}
+      </ul>
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-56">
           <span className="text-sm font-medium">{info.production ? "Adresse de test (facultatif)" : "Adresse de test"}</span>
@@ -48,11 +88,19 @@ export default function AdventInviteAdmin() {
         </label>
         <button
           type="button"
-          disabled={info.running || (!info.production && !only.trim()) || (!only.trim() && !info.pending)}
-          onClick={() => setConfirming(true)}
+          disabled={info.running || (!info.production && !target) || (!target && !info.pending)}
+          onClick={() => setConfirming("invite")}
           className="btn btn-primary min-h-11 rounded-full px-5"
         >
-          {only.trim() ? "Envoyer le test" : "Inviter les comptes"}
+          {target ? "Tester l’invitation" : "Inviter les comptes"}
+        </button>
+        <button
+          type="button"
+          disabled={!daily.day || (!info.production && !target)}
+          onClick={() => setConfirming("day")}
+          className="btn btn-outline min-h-11 rounded-full px-5"
+        >
+          {target ? "Tester la lecture du jour" : "Envoyer la lecture du jour"}
         </button>
       </div>
       {error && (
@@ -63,14 +111,12 @@ export default function AdventInviteAdmin() {
       {confirming && (
         <dialog open className="modal modal-open">
           <div className="modal-box max-w-md">
-            <h3 className="text-lg font-semibold">
-              {only.trim() ? `Envoyer l’invitation à ${only.trim()} ?` : `Envoyer l’invitation à ${info.pending} comptes ?`}
-            </h3>
+            <h3 className="text-lg font-semibold">{question}</h3>
             <div className="modal-action">
-              <button type="button" className="btn btn-ghost min-h-11" onClick={() => setConfirming(false)}>
+              <button type="button" className="btn btn-ghost min-h-11" onClick={() => setConfirming(null)}>
                 Annuler
               </button>
-              <button type="button" className="btn btn-primary min-h-11" onClick={send}>
+              <button type="button" className="btn btn-primary min-h-11" onClick={() => run(confirming)}>
                 Envoyer
               </button>
             </div>
