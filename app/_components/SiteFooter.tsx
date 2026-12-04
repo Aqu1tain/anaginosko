@@ -24,7 +24,6 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["Articles", "/articles"],
       ["À propos", "/a-propos"],
       ["Contributeurs", "/contributeurs"],
-      ["Contact", "mailto:team@anaginosko.fr"],
     ],
   },
 ];
@@ -44,11 +43,14 @@ export default function SiteFooter() {
             Anaginosko
           </Link>
           <p className="mt-1 text-base-content/80">La Bible en grec, mot à mot.</p>
+          <a href="mailto:team@anaginosko.fr" className="mt-1 inline-flex min-h-11 items-center text-base-content/80 hover:text-base-content hover:underline">
+            team@anaginosko.fr
+          </a>
           <a
             href="https://fr.tipeee.com/anaginosko"
             target="_blank"
             rel="noreferrer noopener"
-            className="btn btn-outline btn-sm mt-4"
+            className="btn btn-outline btn-sm mt-3 flex w-fit"
           >
             Soutenir
           </a>
