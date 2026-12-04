@@ -136,11 +136,16 @@ async function ReadingGroup({ group }: { group: Reading[] }) {
 }
 
 function MassReadings({ mass }: { mass: Mass }) {
+  const groups = groupReadings(mass.readings);
   return (
-    <div className="mt-8 flex flex-col gap-12">
-      {groupReadings(mass.readings).map((group, idx) => (
-        <ReadingGroup key={idx} group={group} />
-      ))}
+    <div className="mt-8">
+      <Choice label="Lectures" options={groups.map((g) => g[0].label)} steps>
+        {groups.map((group, idx) => (
+          <div key={idx} className="mt-6">
+            <ReadingGroup group={group} />
+          </div>
+        ))}
+      </Choice>
     </div>
   );
 }
