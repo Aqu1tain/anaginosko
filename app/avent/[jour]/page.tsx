@@ -59,10 +59,13 @@ export default async function Page({ params }: Props) {
         Calendrier de l’Avent
       </Link>
 
-      <header className="mt-4">
-        <p className="text-base-content/70">{adventDateLabel(d.day)}</p>
-        <h1 className="mt-1 font-greek text-3xl font-bold leading-tight wide:text-5xl">{d.title}</h1>
-        <p className="mt-2 text-lg text-base-content/80">{d.reference}</p>
+      <header className="mt-4 rounded-box bg-advent px-6 py-7 text-advent-content wide:px-10 wide:py-9">
+        <p className="inline-flex items-center gap-2 font-medium text-advent-gold">
+          <span className="font-greek text-2xl font-bold leading-none tabular-nums">{d.day}</span>
+          {adventDateLabel(d.day)}
+        </p>
+        <h1 className="mt-2 font-greek text-3xl font-bold leading-tight wide:text-5xl">{d.title}</h1>
+        <p className="mt-2 text-lg text-advent-content/80">{d.reference}</p>
       </header>
 
       <div className="mt-8 grid gap-10 wide:grid-cols-[minmax(0,1fr)_22rem] wide:gap-14">
@@ -76,13 +79,20 @@ export default async function Page({ params }: Props) {
           )}
           <PassageGreek text={d.text} verses={d.verses} french={french} />
           {d.credit && <p className="mt-3 text-xs text-base-content/70">Traduction : {d.credit}</p>}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-box border-l-4 border-advent-gold bg-base-200 px-5 py-4">
+            <p className="font-medium">Tout le chapitre, mot à mot, dans le lecteur</p>
+            <Link href={d.readHref} className="btn min-h-11 gap-1.5 rounded-full border-0 bg-advent px-5 text-advent-content hover:bg-advent-soft">
+              Lire le passage en entier
+              <Chevron to="right" />
+            </Link>
+          </div>
         </div>
 
         <aside className="flex flex-col gap-8">
           {d.word && (
-            <section className="rounded-box border border-base-300 p-5">
+            <section className="rounded-box border-t-4 border-advent-gold bg-base-100 p-5 shadow-sm">
               <h2 className="text-sm font-semibold text-base-content/70">Mot du jour</h2>
-              <p lang="grc" className="mt-2 font-greek text-4xl leading-tight">{d.word.grec}</p>
+              <p lang="grc" className="mt-2 font-greek text-4xl leading-tight text-advent-ink">{d.word.grec}</p>
               {d.word.lemme !== d.word.grec && (
                 <p lang="grc" className="mt-1 font-greek text-lg text-base-content/80">{d.word.lemme}</p>
               )}
@@ -107,16 +117,11 @@ export default async function Page({ params }: Props) {
             <p className="mt-2 max-w-[60ch] leading-relaxed text-base-content/85">{d.context}</p>
           </section>
 
-          <div className="flex flex-wrap gap-3">
-            <Link href={d.readHref} className="btn btn-primary min-h-11 rounded-full px-5">
-              Lire le chapitre
+          {d.word && (
+            <Link href={d.word.href} className="btn btn-outline min-h-11 self-start rounded-full px-5">
+              Voir le mot dans le texte
             </Link>
-            {d.word && (
-              <Link href={d.word.href} className="btn btn-outline btn-primary min-h-11 rounded-full px-5">
-                Ouvrir le mot
-              </Link>
-            )}
-          </div>
+          )}
         </aside>
       </div>
 
