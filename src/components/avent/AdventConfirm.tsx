@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { confirmAdvent } from "../../lib/api";
 
-export default function AdventConfirm({ token }: { token: string }) {
+export default function AdventConfirm({ token, newsletter }: { token: string; newsletter: boolean }) {
   const [state, setState] = useState<"pending" | "done" | "error">(token ? "pending" : "error");
 
   const sent = useRef(false);
@@ -12,10 +12,10 @@ export default function AdventConfirm({ token }: { token: string }) {
   useEffect(() => {
     if (!token || sent.current) return;
     sent.current = true;
-    confirmAdvent(token)
+    confirmAdvent(token, newsletter)
       .then(() => setState("done"))
       .catch(() => setState("error"));
-  }, [token]);
+  }, [token, newsletter]);
 
   return (
     <div className="mx-auto max-w-sm pb-12 pt-12 text-center">

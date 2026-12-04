@@ -9,6 +9,7 @@ type Status = "idle" | "busy" | "sent" | "error";
 export default function AdventSubscribe({ className = "" }: { className?: string }) {
   const { user, ready, signIn } = useAuth();
   const [email, setEmail] = useState("");
+  const [newsletter, setNewsletter] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
 
   const run = async (task: () => Promise<Status>) => {
@@ -29,7 +30,7 @@ export default function AdventSubscribe({ className = "" }: { className?: string
   const join = (e: React.FormEvent) => {
     e.preventDefault();
     run(async () => {
-      await joinAdvent(email.trim());
+      await joinAdvent(email.trim(), newsletter);
       return "sent";
     });
   };
@@ -62,8 +63,8 @@ export default function AdventSubscribe({ className = "" }: { className?: string
         </p>
       );
     return (
-      <form onSubmit={join} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label className="min-w-0 flex-1">
+      <form onSubmit={join} className="flex flex-wrap gap-3 sm:items-end">
+        <label className="min-w-0 flex-1 basis-56">
           <span className="text-sm font-medium">La case du jour par e-mail</span>
           <input
             type="email"
@@ -78,6 +79,10 @@ export default function AdventSubscribe({ className = "" }: { className?: string
         <button type="submit" disabled={busy} className="btn btn-primary min-h-11 rounded-full px-5">
           Recevoir le calendrier
         </button>
+        <label className="flex min-h-11 w-full cursor-pointer items-center gap-2 text-sm">
+          <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="checkbox checkbox-sm" />
+          Recevoir aussi les nouveaux articles et cours
+        </label>
       </form>
     );
   };

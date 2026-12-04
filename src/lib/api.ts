@@ -142,10 +142,14 @@ export const unsubscribe = (token: string) =>
   apiFetch<{ ok: boolean }>("/newsletter/unsubscribe", { method: "POST", body: JSON.stringify({ token }) });
 
 // Calendrier de l'Avent : inscription par e-mail (confirmée par lien) ou depuis un compte.
-export const joinAdvent = (email: string) =>
-  apiFetch<{ ok: boolean }>("/avent/join", { method: "POST", body: JSON.stringify({ email }) });
-export const confirmAdvent = (token: string) =>
-  apiFetch<{ ok: boolean }>("/avent/confirm", { method: "POST", body: JSON.stringify({ token }) });
+export const joinAdvent = (email: string, newsletter: boolean) =>
+  apiFetch<{ ok: boolean }>("/avent/join", { method: "POST", body: JSON.stringify({ email, newsletter }) });
+export const confirmAdvent = (token: string, newsletter: boolean) =>
+  apiFetch<{ ok: boolean }>("/avent/confirm", { method: "POST", body: JSON.stringify({ token, newsletter }) });
+export type AdventInvitation = { running: boolean; pending: number; invited: number; subscribed: number; production: boolean };
+export const fetchAdventInvitation = () => apiFetch<AdventInvitation>("/avent/invitation");
+export const startAdventInvitation = (only?: string) =>
+  apiFetch<AdventInvitation>("/avent/invitation", { method: "POST", body: JSON.stringify(only ? { only } : {}) });
 export const unsubscribeAdvent = (token: string) =>
   apiFetch<{ ok: boolean }>("/avent/unsubscribe", { method: "POST", body: JSON.stringify({ token }) });
 export const setAdvent = (on: boolean) =>
