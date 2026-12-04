@@ -147,6 +147,7 @@ export default function Reader({ text }: { text: Text }) {
   // Traduction affichée par défaut, en colonnes si l'écran le permet
   // (effectiveTranslation retombe sur « verses » sur mobile).
   const [manuscript, setManuscript] = usePersistentState<boolean>("anaginosko:manuscript", false);
+  const [boldVerbs, setBoldVerbs] = usePersistentState<boolean>("anaginosko:bold-verbs", false);
   const [mode, setMode] = usePersistentState<TranslitMode>("anaginosko:translit", "off");
   const [translation, setTranslation] = usePersistentState<"off" | "verses" | "columns">("anaginosko:translation", "columns");
   const [showAnnotations, setShowAnnotations] = usePersistentState<boolean>("anaginosko:annotations", true);
@@ -478,6 +479,7 @@ export default function Reader({ text }: { text: Text }) {
   }, [transMode]);
 
   const greekProps = {
+    boldVerbs,
     spanWords: maps?.spanWords,
     charSpots: maps?.charSpots,
     markers: maps?.markers,
@@ -566,6 +568,17 @@ export default function Reader({ text }: { text: Text }) {
             </Seg>
             <Seg active={manuscript} onClick={() => setManuscript(true)}>
               Manuscrit
+            </Seg>
+          </div>
+        </Field>
+
+        <Field label="Verbes">
+          <div className="join w-full">
+            <Seg active={!boldVerbs} onClick={() => setBoldVerbs(false)}>
+              Normaux
+            </Seg>
+            <Seg active={boldVerbs} onClick={() => setBoldVerbs(true)}>
+              En gras
             </Seg>
           </div>
         </Field>

@@ -19,6 +19,7 @@ function GreekText({
   scale = 1,
   translit = "off",
   manuscript = false,
+  boldVerbs = false,
   verseOnly = null,
   verseLabel,
   highlightWord = null,
@@ -40,6 +41,8 @@ function GreekText({
   scale?: number;
   translit?: TranslitMode;
   manuscript?: boolean;
+  /** Verbes en gras, pour repérer la structure de la phrase. */
+  boldVerbs?: boolean;
   /** Ne rendre que les mots de ce verset (mode étude). */
   verseOnly?: number | null;
   /** Numéro affiché d'un verset quand il diffère du numéro interne (additions d'Esther). */
@@ -296,7 +299,8 @@ function GreekText({
           letterLevel || !token.word.context ? renderGlyphs(token.word.graphemes, w) : renderWord(token.word.graphemes, w);
         const annoCls = spanWords?.has(w) ? " word-annotated" : "";
         const selCls = wordSelected(w) ? " word-selected" : "";
-        const wordCls = `word whitespace-nowrap${w === activeWord ? " word-active" : ""}${w === flashW ? " word-flash" : ""}${annoCls}${selCls}`;
+        const verbCls = boldVerbs && token.word.context?.nature === "Verbe" ? " verb-bold" : "";
+        const wordCls = `word whitespace-nowrap${w === activeWord ? " word-active" : ""}${w === flashW ? " word-flash" : ""}${annoCls}${selCls}${verbCls}`;
 
         if (!interlinear) {
           return (

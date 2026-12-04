@@ -129,6 +129,11 @@ body {
   font-family: var(--font-greek);
 }
 
+.verb-bold {
+  font-family: var(--font-gentium-accents), var(--font-greek);
+  font-weight: 700;
+}
+
 /* Bascule jour/nuit animée : le soleil se réduit, ses rayons se rétractent et
    tournent, un croissant se creuse via le masque. */
 .theme-icon {
