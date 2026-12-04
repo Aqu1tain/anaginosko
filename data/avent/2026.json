@@ -1,55 +1,345 @@
 {
   "year": 2026,
   "days": [
-    { "day": 1, "corpus": "lxx", "book": "isa", "chapter": 40, "from": 1, "to": 5, "lemma": "παρακαλέω", "title": "Consolez mon peuple",
-      "context": "Le livre d’Isaïe s’ouvre ici sur une parole de consolation adressée à Jérusalem après l’exil. Une voix crie de préparer dans le désert le chemin du Seigneur : les évangiles reprendront ce verset pour présenter Jean le Baptiste." },
-    { "day": 2, "corpus": "lxx", "book": "isa", "chapter": 7, "from": 14, "to": 14, "lemma": "παρθένος", "title": "Le signe de l’Emmanuel",
-      "context": "Isaïe annonce au roi Achaz un signe : une naissance et un nom, Emmanuel, « Dieu avec nous ». La Septante traduit l’hébreu par παρθένος, « la vierge » ; c’est sous cette forme que Matthieu cite le verset." },
-    { "day": 3, "corpus": "lxx", "book": "isa", "chapter": 9, "from": 1, "to": 1, "lemma": "φῶς", "title": "Une grande lumière",
-      "context": "Au peuple qui marche dans les ténèbres, une lumière se lève. Dans la Septante, ce verset ouvre le chapitre 9 ; les bibles traduites de l’hébreu le numérotent 9:2." },
-    { "day": 4, "corpus": "lxx", "book": "isa", "chapter": 9, "from": 5, "to": 5, "lemma": "παιδίον", "title": "Un enfant nous est né",
-      "context": "La promesse prend la forme d’un enfant qui reçoit le pouvoir. La Septante l’appelle « messager du grand conseil », là où le texte hébreu aligne d’autres titres." },
-    { "day": 5, "corpus": "lxx", "book": "isa", "chapter": 11, "from": 1, "to": 3, "lemma": "ῥάβδος", "title": "Un rameau de Jessé",
-      "context": "De la souche de Jessé, le père de David, sort un rameau sur lequel repose l’esprit de Dieu. La tradition chrétienne y a lu l’annonce du Messie, fils de David." },
-    { "day": 6, "corpus": "lxx", "book": "isa", "chapter": 35, "from": 1, "to": 6, "lemma": "ἀγαλλιάω", "title": "Le désert fleurira",
-      "context": "Le désert se réjouit et fleurit, les mains fatiguées se raffermissent. Jésus reprendra les signes de ce passage (aveugles qui voient, boiteux qui marchent) pour répondre aux disciples de Jean." },
-    { "day": 7, "corpus": "lxx", "book": "isa", "chapter": 52, "from": 7, "to": 10, "lemma": "εὐαγγελίζω", "title": "Les pieds du messager",
-      "context": "Le messager court sur les montagnes pour annoncer la paix et la bonne nouvelle. Le verbe grec εὐαγγελίζω, « annoncer une bonne nouvelle », a donné le mot évangile." },
-    { "day": 8, "corpus": "lxx", "book": "isa", "chapter": 60, "from": 1, "to": 3, "lemma": "φωτίζω", "title": "Lève-toi, sois illuminée",
-      "context": "Jérusalem est appelée à se lever dans la lumière qui vient sur elle, et les nations marchent vers cette clarté. La liturgie lit ce texte à l’Épiphanie, avec la venue des mages." },
-    { "day": 9, "corpus": "lxx", "book": "num", "chapter": 24, "from": 17, "to": 17, "lemma": "ἄστρον", "title": "Une étoile se lève",
-      "context": "Le devin Balaam, appelé pour maudire Israël, prononce au contraire une bénédiction : une étoile se lève de Jacob. L’étoile des mages chez Matthieu fait écho à cet oracle." },
-    { "day": 10, "corpus": "lxx", "book": "2sa", "chapter": 7, "from": 12, "to": 16, "lemma": "βασιλεία", "title": "La promesse à David",
-      "context": "Par le prophète Nathan, Dieu promet à David une descendance et un règne sans fin. La Septante range ce livre parmi les « Règnes » ; l’ange Gabriel reprendra cette promesse auprès de Marie." },
-    { "day": 11, "corpus": "lxx", "book": "mic", "chapter": 5, "from": 1, "to": 3, "lemma": "Βηθλεεμ", "title": "Toi, Bethléem",
-      "context": "Michée annonce qu’un chef sortira de Bethléem, le petit village de David. Les scribes consultés par Hérode citent ce passage pour indiquer aux mages où chercher." },
-    { "day": 12, "corpus": "lxx", "book": "zep", "chapter": 3, "from": 14, "to": 17, "lemma": "χαίρω", "title": "Réjouis-toi, fille de Sion",
-      "context": "Sophonie invite Jérusalem à la joie : le Seigneur est au milieu d’elle. Le premier mot, χαῖρε, est celui par lequel l’ange saluera Marie." },
-    { "day": 13, "corpus": "lxx", "book": "bar", "chapter": 5, "from": 1, "to": 5, "lemma": "εἰρήνη", "title": "Quitte ta robe de deuil",
-      "context": "Le livre de Baruch, conservé en grec, invite Jérusalem à quitter le deuil et à revêtir la gloire. Elle reçoit un nom nouveau : « Paix de la justice »." },
-    { "day": 14, "corpus": "lxx", "book": "mal", "chapter": 3, "from": 1, "to": 1, "lemma": "ἄγγελος", "title": "J’envoie mon messager",
-      "context": "Dans la plupart de nos bibles, Malachie ferme l’Ancien Testament en annonçant un messager qui prépare le chemin. Le grec ἄγγελος veut dire messager avant de désigner un ange." },
-    { "day": 15, "corpus": "lxx", "book": "psa", "chapter": 23, "from": 7, "to": 10, "lemma": "πύλη", "title": "Portes, élevez-vous",
-      "context": "Le psaume invite les portes à s’ouvrir devant le roi de gloire qui entre. Il porte le numéro 23 dans la Septante, 24 dans les bibles traduites de l’hébreu." },
-    { "day": 16, "corpus": "nt", "book": "lk", "chapter": 1, "from": 13, "to": 17, "lemma": "ἐπιστρέφω", "title": "L’annonce à Zacharie",
-      "context": "Dans le Temple, l’ange annonce au prêtre Zacharie la naissance de Jean. Il ramènera beaucoup de fils d’Israël vers le Seigneur, dans l’esprit d’Élie." },
-    { "day": 17, "corpus": "nt", "book": "lk", "chapter": 1, "from": 26, "to": 33, "lemma": "χαριτόω", "title": "L’Annonciation",
-      "context": "À Nazareth, l’ange Gabriel salue Marie : κεχαριτωμένη, « toi qui as reçu la grâce ». Il annonce un fils qui recevra le trône de David." },
-    { "day": 18, "corpus": "nt", "book": "lk", "chapter": 1, "from": 34, "to": 38, "lemma": "δούλη", "title": "Voici la servante",
-      "context": "Marie demande comment cela se fera, puis répond : « Voici la servante du Seigneur. » Le mot δούλη désigne une servante, au sens fort d’esclave." },
-    { "day": 19, "corpus": "nt", "book": "mt", "chapter": 1, "from": 18, "to": 21, "lemma": "σῴζω", "title": "Le songe de Joseph",
-      "context": "Joseph voulait renvoyer Marie en secret ; un ange lui parle en songe. Le nom Jésus est expliqué par le verbe σῴζω : il sauvera son peuple." },
-    { "day": 20, "corpus": "nt", "book": "mt", "chapter": 1, "from": 22, "to": 25, "lemma": "Ἐμμανουήλ", "title": "Dieu avec nous",
-      "context": "Matthieu cite Isaïe 7:14 sous une forme proche de la Septante, celle de notre deuxième case. Il traduit lui-même le nom hébreu pour ses lecteurs : « Dieu avec nous »." },
-    { "day": 21, "corpus": "nt", "book": "lk", "chapter": 1, "from": 39, "to": 45, "lemma": "εὐλογέω", "title": "La Visitation",
-      "context": "Marie rejoint sa parente Élisabeth, enceinte de Jean. L’enfant tressaille et Élisabeth la bénit : « Tu es bénie entre les femmes »." },
-    { "day": 22, "corpus": "nt", "book": "lk", "chapter": 1, "from": 46, "to": 50, "lemma": "μεγαλύνω", "title": "Le Magnificat",
-      "context": "Marie répond par un cantique tissé de souvenirs bibliques, proche du chant d’Anne dans le premier livre des Règnes. Son premier verbe, μεγαλύνει, lui a donné son nom latin." },
-    { "day": 23, "corpus": "nt", "book": "lk", "chapter": 1, "from": 76, "to": 79, "lemma": "ἀνατολή", "title": "Le soleil levant",
-      "context": "À la naissance de Jean, Zacharie retrouve la parole et chante. Le mot ἀνατολή, le lever du soleil, désigne aussi dans la Septante le « germe » promis à David." },
-    { "day": 24, "corpus": "nt", "book": "lk", "chapter": 2, "from": 1, "to": 7, "lemma": "φάτνη", "title": "La nuit de Bethléem",
-      "context": "Un recensement conduit Joseph et Marie à Bethléem. L’enfant est couché dans une φάτνη, une mangeoire, faute de place dans la salle commune." },
-    { "day": 25, "corpus": "nt", "book": "jn", "chapter": 1, "from": 9, "to": 14, "lemma": "σκηνόω", "title": "Le Verbe s’est fait chair",
-      "context": "Le prologue de Jean dit Noël sans crèche : le Verbe est venu dans le monde. Le verbe σκηνόω, « dresser sa tente », rappelle la tente de la rencontre au désert." }
+    {
+      "day": 1,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 40,
+      "from": 1,
+      "to": 5,
+      "lemma": "παρακαλέω",
+      "title": "Consolez mon peuple",
+      "context": "Le livre d’Isaïe s’ouvre ici sur une parole de consolation adressée à Jérusalem après l’exil. Une voix crie de préparer dans le désert le chemin du Seigneur : les évangiles reprendront ce verset pour présenter Jean le Baptiste.",
+      "image": {
+        "src": "/avent/2026/01.jpg",
+        "alt": "Jean-Baptiste prêche dans le désert devant une foule.",
+        "credit": "Gustave Doré, Saint Jean-Baptiste prêchant dans le désert, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 2,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 7,
+      "from": 14,
+      "to": 14,
+      "lemma": "παρθένος",
+      "title": "Le signe de l’Emmanuel",
+      "context": "Isaïe annonce au roi Achaz un signe : une naissance et un nom, Emmanuel, « Dieu avec nous ». La Septante traduit l’hébreu par παρθένος, « la vierge » ; c’est sous cette forme que Matthieu cite le verset.",
+      "image": {
+        "src": "/avent/2026/02.jpg",
+        "alt": "Le prophète Isaïe, seul sur un rocher.",
+        "credit": "Gustave Doré, Le Prophète Isaïe, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 3,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 9,
+      "from": 1,
+      "to": 1,
+      "lemma": "φῶς",
+      "title": "Une grande lumière",
+      "context": "Au peuple qui marche dans les ténèbres, une lumière se lève. Dans la Septante, ce verset ouvre le chapitre 9 ; les bibles traduites de l’hébreu le numérotent 9:2."
+    },
+    {
+      "day": 4,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 9,
+      "from": 5,
+      "to": 5,
+      "lemma": "παιδίον",
+      "title": "Un enfant nous est né",
+      "context": "La promesse prend la forme d’un enfant qui reçoit le pouvoir. La Septante l’appelle « messager du grand conseil », là où le texte hébreu aligne d’autres titres."
+    },
+    {
+      "day": 5,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 11,
+      "from": 1,
+      "to": 3,
+      "lemma": "ῥάβδος",
+      "title": "Un rameau de Jessé",
+      "context": "De la souche de Jessé, le père de David, sort un rameau sur lequel repose l’esprit de Dieu. La tradition chrétienne y a lu l’annonce du Messie, fils de David."
+    },
+    {
+      "day": 6,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 35,
+      "from": 1,
+      "to": 6,
+      "lemma": "ἀγαλλιάω",
+      "title": "Le désert fleurira",
+      "context": "Le désert se réjouit et fleurit, les mains fatiguées se raffermissent. Jésus reprendra les signes de ce passage (aveugles qui voient, boiteux qui marchent) pour répondre aux disciples de Jean."
+    },
+    {
+      "day": 7,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 52,
+      "from": 7,
+      "to": 10,
+      "lemma": "εὐαγγελίζω",
+      "title": "Les pieds du messager",
+      "context": "Le messager court sur les montagnes pour annoncer la paix et la bonne nouvelle. Le verbe grec εὐαγγελίζω, « annoncer une bonne nouvelle », a donné le mot évangile."
+    },
+    {
+      "day": 8,
+      "corpus": "lxx",
+      "book": "isa",
+      "chapter": 60,
+      "from": 1,
+      "to": 3,
+      "lemma": "φωτίζω",
+      "title": "Lève-toi, sois illuminée",
+      "context": "Jérusalem est appelée à se lever dans la lumière qui vient sur elle, et les nations marchent vers cette clarté. La liturgie lit ce texte à l’Épiphanie, avec la venue des mages."
+    },
+    {
+      "day": 9,
+      "corpus": "lxx",
+      "book": "num",
+      "chapter": 24,
+      "from": 17,
+      "to": 17,
+      "lemma": "ἄστρον",
+      "title": "Une étoile se lève",
+      "context": "Le devin Balaam, appelé pour maudire Israël, prononce au contraire une bénédiction : une étoile se lève de Jacob. L’étoile des mages chez Matthieu fait écho à cet oracle.",
+      "image": {
+        "src": "/avent/2026/09.jpg",
+        "alt": "Un ange armé d’une épée barre la route de Balaam et de son ânesse.",
+        "credit": "Gustave Doré, Un ange apparaît à Balaam, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 10,
+      "corpus": "lxx",
+      "book": "2sa",
+      "chapter": 7,
+      "from": 12,
+      "to": 16,
+      "lemma": "βασιλεία",
+      "title": "La promesse à David",
+      "context": "Par le prophète Nathan, Dieu promet à David une descendance et un règne sans fin. La Septante range ce livre parmi les « Règnes » ; l’ange Gabriel reprendra cette promesse auprès de Marie."
+    },
+    {
+      "day": 11,
+      "corpus": "lxx",
+      "book": "mic",
+      "chapter": 5,
+      "from": 1,
+      "to": 3,
+      "lemma": "Βηθλεεμ",
+      "title": "Toi, Bethléem",
+      "context": "Michée annonce qu’un chef sortira de Bethléem, le petit village de David. Les scribes consultés par Hérode citent ce passage pour indiquer aux mages où chercher.",
+      "image": {
+        "src": "/avent/2026/11.jpg",
+        "alt": "Le prophète Michée harangue le peuple.",
+        "credit": "Gustave Doré, Michée exhorte les Israélites au repentir, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 12,
+      "corpus": "lxx",
+      "book": "zep",
+      "chapter": 3,
+      "from": 14,
+      "to": 17,
+      "lemma": "χαίρω",
+      "title": "Réjouis-toi, fille de Sion",
+      "context": "Sophonie invite Jérusalem à la joie : le Seigneur est au milieu d’elle. Le premier mot, χαῖρε, est celui par lequel l’ange saluera Marie."
+    },
+    {
+      "day": 13,
+      "corpus": "lxx",
+      "book": "bar",
+      "chapter": 5,
+      "from": 1,
+      "to": 5,
+      "lemma": "εἰρήνη",
+      "title": "Quitte ta robe de deuil",
+      "context": "Le livre de Baruch, conservé en grec, invite Jérusalem à quitter le deuil et à revêtir la gloire. Elle reçoit un nom nouveau : « Paix de la justice ».",
+      "image": {
+        "src": "/avent/2026/13.jpg",
+        "alt": "Baruch écrit sous la dictée de Jérémie.",
+        "credit": "Gustave Doré, Baruch écrit les prophéties de Jérémie, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 14,
+      "corpus": "lxx",
+      "book": "mal",
+      "chapter": 3,
+      "from": 1,
+      "to": 1,
+      "lemma": "ἄγγελος",
+      "title": "J’envoie mon messager",
+      "context": "Dans la plupart de nos bibles, Malachie ferme l’Ancien Testament en annonçant un messager qui prépare le chemin. Le grec ἄγγελος veut dire messager avant de désigner un ange."
+    },
+    {
+      "day": 15,
+      "corpus": "lxx",
+      "book": "psa",
+      "chapter": 23,
+      "from": 7,
+      "to": 10,
+      "lemma": "πύλη",
+      "title": "Portes, élevez-vous",
+      "context": "Le psaume invite les portes à s’ouvrir devant le roi de gloire qui entre. Il porte le numéro 23 dans la Septante, 24 dans les bibles traduites de l’hébreu."
+    },
+    {
+      "day": 16,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 1,
+      "from": 13,
+      "to": 17,
+      "lemma": "ἐπιστρέφω",
+      "title": "L’annonce à Zacharie",
+      "context": "Dans le Temple, l’ange annonce au prêtre Zacharie la naissance de Jean. Il ramènera beaucoup de fils d’Israël vers le Seigneur, dans l’esprit d’Élie.",
+      "image": {
+        "src": "/avent/2026/16.jpg",
+        "alt": "Dans le Temple, l’ange apparaît au prêtre Zacharie devant l’autel.",
+        "credit": "Domenico Ghirlandaio, L’Ange apparaît à Zacharie (détail), vers 1486-1490, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 17,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 1,
+      "from": 26,
+      "to": 33,
+      "lemma": "χαριτόω",
+      "title": "L’Annonciation",
+      "context": "À Nazareth, l’ange Gabriel salue Marie : κεχαριτωμένη, « toi qui as reçu la grâce ». Il annonce un fils qui recevra le trône de David.",
+      "image": {
+        "src": "/avent/2026/17.jpg",
+        "alt": "Sous un portique, l’ange Gabriel s’incline devant Marie.",
+        "credit": "Fra Angelico, L’Annonciation de Cortone, vers 1433-1434, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 18,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 1,
+      "from": 34,
+      "to": 38,
+      "lemma": "δούλη",
+      "title": "Voici la servante",
+      "context": "Marie demande comment cela se fera, puis répond : « Voici la servante du Seigneur. » Le mot δούλη désigne une servante, au sens fort d’esclave.",
+      "image": {
+        "src": "/avent/2026/18.jpg",
+        "alt": "Marie, saisie, devant l’ange qui entre dans la pièce.",
+        "credit": "Gustave Doré, L’Annonciation, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 19,
+      "corpus": "nt",
+      "book": "mt",
+      "chapter": 1,
+      "from": 18,
+      "to": 21,
+      "lemma": "σῴζω",
+      "title": "Le songe de Joseph",
+      "context": "Joseph voulait renvoyer Marie en secret ; un ange lui parle en songe. Le nom Jésus est expliqué par le verbe σῴζω : il sauvera son peuple."
+    },
+    {
+      "day": 20,
+      "corpus": "nt",
+      "book": "mt",
+      "chapter": 1,
+      "from": 22,
+      "to": 25,
+      "lemma": "Ἐμμανουήλ",
+      "title": "Dieu avec nous",
+      "context": "Matthieu cite Isaïe 7:14 sous une forme proche de la Septante, celle de notre deuxième case. Il traduit lui-même le nom hébreu pour ses lecteurs : « Dieu avec nous »."
+    },
+    {
+      "day": 21,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 1,
+      "from": 39,
+      "to": 45,
+      "lemma": "εὐλογέω",
+      "title": "La Visitation",
+      "context": "Marie rejoint sa parente Élisabeth, enceinte de Jean. L’enfant tressaille et Élisabeth la bénit : « Tu es bénie entre les femmes ».",
+      "image": {
+        "src": "/avent/2026/21.jpg",
+        "alt": "Marie et Élisabeth s’embrassent devant une maison.",
+        "credit": "Giotto, La Visitation, chapelle des Scrovegni, 1306, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 22,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 1,
+      "from": 46,
+      "to": 50,
+      "lemma": "μεγαλύνω",
+      "title": "Le Magnificat",
+      "context": "Marie répond par un cantique tissé de souvenirs bibliques, proche du chant d’Anne dans le premier livre des Règnes. Son premier verbe, μεγαλύνει, lui a donné son nom latin.",
+      "image": {
+        "src": "/avent/2026/22.jpg",
+        "alt": "Marie écrit le Magnificat, l’enfant sur ses genoux, entourée d’anges.",
+        "credit": "Sandro Botticelli, La Vierge du Magnificat, vers 1483, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 23,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 1,
+      "from": 76,
+      "to": 79,
+      "lemma": "ἀνατολή",
+      "title": "Le soleil levant",
+      "context": "À la naissance de Jean, Zacharie retrouve la parole et chante. Le mot ἀνατολή, le lever du soleil, désigne aussi dans la Septante le « germe » promis à David.",
+      "image": {
+        "src": "/avent/2026/23.jpg",
+        "alt": "Zacharie écrit le nom de l’enfant pendant qu’Élisabeth se repose.",
+        "credit": "Sano di Pietro, Naissance et imposition du nom de saint Jean-Baptiste, vers 1450-1460, CC0, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "day": 24,
+      "corpus": "nt",
+      "book": "lk",
+      "chapter": 2,
+      "from": 1,
+      "to": 7,
+      "lemma": "φάτνη",
+      "title": "La nuit de Bethléem",
+      "context": "Un recensement conduit Joseph et Marie à Bethléem. L’enfant est couché dans une φάτνη, une mangeoire, faute de place dans la salle commune.",
+      "image": {
+        "src": "/avent/2026/24.jpg",
+        "alt": "Les bergers entourent l’enfant couché dans la crèche.",
+        "credit": "Gustave Doré, La Nativité, 1866, domaine public, via Wikimedia Commons"
+      }
+    },
+    {
+      "day": 25,
+      "corpus": "nt",
+      "book": "jn",
+      "chapter": 1,
+      "from": 9,
+      "to": 14,
+      "lemma": "σκηνόω",
+      "title": "Le Verbe s’est fait chair",
+      "context": "Le prologue de Jean dit Noël sans crèche : le Verbe est venu dans le monde. Le verbe σκηνόω, « dresser sa tente », rappelle la tente de la rencontre au désert.",
+      "image": {
+        "src": "/avent/2026/25.jpg",
+        "alt": "L’enfant dans la crèche, Marie, Joseph, les anges et les bergers.",
+        "credit": "Giotto, La Nativité, chapelle des Scrovegni, 1306, domaine public, via Wikimedia Commons"
+      }
+    }
   ]
 }

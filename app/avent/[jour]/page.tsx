@@ -73,7 +73,7 @@ export default async function Page({ params }: Props) {
           {d.image && (
             <figure className="mb-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={d.image.src} alt={d.image.alt} className="max-h-[28rem] w-full rounded-box object-cover" />
+              <img src={d.image.src} alt={d.image.alt} className="max-h-[32rem] w-auto max-w-full rounded-box" />
               <figcaption className="mt-2 text-xs text-base-content/70">{d.image.credit}</figcaption>
             </figure>
           )}
