@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/src/hooks/useAuth";
 import { can, fetchNewsletter, previewNewsletter, sendNewsletter, type Newsletter, type NewsletterIssue } from "@/src/lib/api";
+import dynamic from "next/dynamic";
 import { count, longDate } from "./format";
+
+const MarkdownEditor = dynamic(() => import("./MarkdownEditor"), { ssr: false });
 
 const SUBJECT_MAX = 150;
 const DRAFT_KEY = "anaginosko:lettre";
@@ -62,7 +65,7 @@ export default function NewsletterView() {
   const [loadError, setLoadError] = useState("");
   const [draft, setDraft] = useState<Draft>({ subject: "", markdown: "" });
   const [restored, setRestored] = useState(false);
-  const [mono, setMono] = useState(false);
+  const [editorKey, setEditorKey] = useState(0);
   const [html, setHtml] = useState("");
   const [previewing, setPreviewing] = useState(false);
   const [previewError, setPreviewError] = useState("");
@@ -156,6 +159,7 @@ export default function NewsletterView() {
       if (kind === "test") return setNotice(`Test envoyé à ${to}.`);
       if ("issues" in res) setInfo(res);
       setDraft({ subject: "", markdown: "" });
+      setEditorKey((k) => k + 1);
       setNotice("Envoi lancé.");
     } catch (e) {
       setError(message(e));
@@ -200,24 +204,14 @@ export default function NewsletterView() {
 
           <div>
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="lettre-texte" className="text-sm font-medium">
-                Texte
-              </label>
+              <span className="text-sm font-medium">Texte</span>
               <div className="flex items-center gap-4 text-sm text-base-content/70">
                 <span className="tabular-nums">{count(draft.markdown.length, "caractère")}</span>
-                <label className="flex min-h-11 cursor-pointer items-center gap-2">
-                  <input type="checkbox" checked={mono} onChange={(e) => setMono(e.target.checked)} className="toggle toggle-sm" />
-                  Chasse fixe
-                </label>
               </div>
             </div>
-            <textarea
-              id="lettre-texte"
-              value={draft.markdown}
-              onChange={(e) => set({ markdown: e.target.value })}
-              spellCheck
-              className={`textarea textarea-bordered mt-1 min-h-[24rem] w-full resize-y text-base leading-relaxed wide:min-h-[32rem] ${mono ? "font-mono text-sm" : ""}`}
-            />
+            <div id="lettre-texte" className="mt-1">
+              {restored && <MarkdownEditor key={editorKey} initial={draft.markdown} onChange={(markdown) => set({ markdown })} tall />}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-end gap-3">

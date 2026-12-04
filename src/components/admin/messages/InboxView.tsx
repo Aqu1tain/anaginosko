@@ -7,7 +7,10 @@ import Markdown from "@/src/components/ai/Markdown";
 import { can, fetchInbox, fetchInboxMessage, replyToMessage, setMessageRead, type InboxItem, type InboxMessage } from "@/src/lib/api";
 import { INBOX_CHANGED } from "../AdminFrame";
 import { ICON } from "../icons";
+import dynamic from "next/dynamic";
 import { longDate, shortDate } from "./format";
+
+const MarkdownEditor = dynamic(() => import("./MarkdownEditor"), { ssr: false });
 
 const REPLIED = "M9 17l-5-5 5-5M20 18v-2a4 4 0 00-4-4H4";
 
@@ -67,6 +70,7 @@ function Reader({ id, reply, setReply, onBack, onRead, onUnread }: ReaderProps) 
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [replyError, setReplyError] = useState("");
+  const [editorKey, setEditorKey] = useState(0);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -91,6 +95,7 @@ function Reader({ id, reply, setReply, onBack, onRead, onUnread }: ReaderProps) 
     try {
       setMsg(await replyToMessage(id, reply));
       setReply("");
+      setEditorKey((k) => k + 1);
       setNotice("Réponse envoyée.");
       changed();
     } catch (err) {
@@ -150,15 +155,10 @@ function Reader({ id, reply, setReply, onBack, onRead, onUnread }: ReaderProps) 
           )}
 
           <form onSubmit={send} className="mt-8 border-t border-base-300 pt-6">
-            <label htmlFor="message-reponse" className="text-sm font-medium">
-              Répondre
-            </label>
-            <textarea
-              id="message-reponse"
-              value={reply}
-              onChange={(e) => setReply(e.target.value)}
-              className="textarea textarea-bordered mt-1.5 min-h-44 w-full resize-y text-base leading-relaxed"
-            />
+            <p className="text-sm font-medium">Répondre</p>
+            <div className="mt-1.5">
+              <MarkdownEditor key={`${id}-${editorKey}`} initial={reply} onChange={setReply} />
+            </div>
             <div className="mt-3 flex flex-wrap items-center justify-end gap-3">
               {replyError && (
                 <p role="alert" className="mr-auto text-sm text-error">
