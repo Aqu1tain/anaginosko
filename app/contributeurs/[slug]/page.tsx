@@ -5,6 +5,8 @@ import { getProfileBySlug } from "@/lib/profiles";
 import { listPublished } from "@/lib/articles";
 import { CATEGORY_LABEL } from "@/src/components/articles/labels";
 import Avatar from "@/src/components/profile/Avatar";
+import SocialIcon from "@/src/components/profile/SocialIcon";
+import { socialNetwork } from "@/src/components/profile/socialNetworks";
 import JsonLd from "@/app/_components/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -55,14 +57,24 @@ export default async function ContributorPage({ params }: { params: Promise<{ sl
         )}
         {p.bio && <p className="mt-3 max-w-prose whitespace-pre-wrap text-base-content/80">{p.bio}</p>}
         {p.links.length > 0 && (
-          <ul className="mt-4 flex flex-wrap justify-center gap-2">
-            {p.links.map((l, i) => (
-              <li key={i}>
-                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-outline btn-sm">
-                  {l.label}
-                </a>
-              </li>
-            ))}
+          <ul className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {p.links.map((l, i) => {
+              const network = socialNetwork(l.url);
+              return (
+                <li key={i}>
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    aria-label={network?.name}
+                    title={network?.name}
+                    className={network ? "btn btn-outline btn-circle h-11 w-11" : "btn btn-outline btn-sm"}
+                  >
+                    {network ? <SocialIcon network={network} /> : l.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         )}
       </header>

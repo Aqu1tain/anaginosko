@@ -7,6 +7,8 @@ import { fetchMe, updateMe } from "@/src/lib/api";
 import { fetchMyProfile, saveMyProfile, uploadProfilePhoto } from "@/src/lib/profileApi";
 import { compressImage } from "@/src/components/articles/compressImage";
 import Avatar from "./Avatar";
+import SocialIcon from "./SocialIcon";
+import { socialNetwork } from "./socialNetworks";
 import type { Profile, ProfileLink } from "@/lib/profiles";
 
 function Section({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
@@ -172,29 +174,39 @@ export default function ProfileEditor() {
           </Field>
           <Field label="Liens">
             <div className="space-y-2">
-              {profile.links.map((l, i) => (
-                <div key={i} className="flex gap-2">
-                  <input
-                    value={l.label}
-                    onChange={(e) => updateLink(i, { label: e.target.value })}
-                    placeholder="Intitulé"
-                    className="input input-bordered input-sm w-1/3"
-                  />
-                  <input
-                    value={l.url}
-                    onChange={(e) => updateLink(i, { url: e.target.value })}
-                    placeholder="https://…"
-                    className="input input-bordered input-sm w-full"
-                  />
-                  <button
-                    className="btn btn-ghost btn-sm"
-                    aria-label="Supprimer ce lien"
-                    onClick={() => set({ links: profile.links.filter((_, j) => j !== i) })}
-                  >
-                    ✕
-                  </button>
-                </div>
-              ))}
+              {profile.links.map((l, i) => {
+                const network = socialNetwork(l.url);
+                return (
+                  <div key={i} className="flex gap-2">
+                    {network ? (
+                      <span className="flex w-1/3 items-center gap-2 rounded-field bg-base-200 px-3 text-sm">
+                        <SocialIcon network={network} size={16} />
+                        <span className="truncate">{network.name}</span>
+                      </span>
+                    ) : (
+                      <input
+                        value={l.label}
+                        onChange={(e) => updateLink(i, { label: e.target.value })}
+                        placeholder="Intitulé"
+                        className="input input-bordered input-sm w-1/3"
+                      />
+                    )}
+                    <input
+                      value={l.url}
+                      onChange={(e) => updateLink(i, { url: e.target.value })}
+                      placeholder="https://…"
+                      className="input input-bordered input-sm w-full"
+                    />
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      aria-label="Supprimer ce lien"
+                      onClick={() => set({ links: profile.links.filter((_, j) => j !== i) })}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                );
+              })}
               {profile.links.length < 8 && (
                 <button className="btn btn-ghost btn-sm" onClick={() => set({ links: [...profile.links, { label: "", url: "" }] })}>
                   + Ajouter un lien
