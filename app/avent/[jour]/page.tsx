@@ -81,7 +81,7 @@ export default async function Page({ params }: Props) {
           {d.credit && <p className="mt-3 text-xs text-base-content/70">Traduction : {d.credit}</p>}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-box bg-base-200 px-5 py-4">
             <p className="font-medium">Tout le chapitre, mot à mot, dans le lecteur</p>
-            <Link href={d.readHref} className="btn min-h-11 gap-1.5 rounded-full border-0 bg-advent px-5 text-advent-content hover:bg-advent-soft">
+            <Link href={d.readHref} className="btn min-h-11 gap-1.5 rounded-full border-0 bg-advent-gold px-5 text-advent hover:brightness-95">
               Lire le passage en entier
               <Chevron to="right" />
             </Link>

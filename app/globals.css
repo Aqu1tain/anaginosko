@@ -102,7 +102,12 @@
 }
 
 [data-theme="anaginosko-dark"] {
-  --color-advent-ink: #e2b04a;
+  --color-advent: #251a35;
+  --color-advent-soft: #2f2342;
+  --color-advent-content: #ece4d6;
+  --color-advent-gold: #d3a54a;
+  --color-advent-rose: #5e3349;
+  --color-advent-ink: #d3a54a;
 }
 
 html {
