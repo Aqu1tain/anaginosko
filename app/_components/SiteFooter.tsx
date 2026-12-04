@@ -24,6 +24,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["Articles", "/articles"],
       ["À propos", "/a-propos"],
       ["Contributeurs", "/contributeurs"],
+      ["Contact", "mailto:team@anaginosko.fr"],
     ],
   },
 ];

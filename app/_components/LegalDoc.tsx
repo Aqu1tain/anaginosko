@@ -8,12 +8,15 @@ const DOCS = [
   { href: "/conditions", label: "Conditions" },
 ];
 
-export const CONTACT = "contact@corentinrenard.com";
+export const CONTACT = "team@anaginosko.fr";
+// Réservée aux questions techniques sur le site.
+export const WEB_CONTACT = "contact@corentinrenard.com";
 
-export function Mail() {
+export function Mail({ web = false }: { web?: boolean }) {
+  const address = web ? WEB_CONTACT : CONTACT;
   return (
-    <a className="link" href={`mailto:${CONTACT}`}>
-      {CONTACT}
+    <a className="link" href={`mailto:${address}`}>
+      {address}
     </a>
   );
 }

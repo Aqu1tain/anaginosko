@@ -147,7 +147,8 @@ const SECTIONS: LegalSection[] = [
       <p>
         © 2026 Corentin Renard, tous droits réservés, sous réserve des composants tiers. Voir la{" "}
         <Ext href={`${GITHUB}/LICENSE`}>licence</Ext> et le{" "}
-        <Ext href={`${GITHUB}/DATA-LICENSES.md`}>registre des données</Ext>.
+        <Ext href={`${GITHUB}/DATA-LICENSES.md`}>registre des données</Ext>. Question technique sur le site :{" "}
+        <Mail web />.
       </p>
     ),
   },

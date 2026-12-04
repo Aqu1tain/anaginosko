@@ -68,7 +68,7 @@ signifie pas « domaine public ».
   réservés.
 - Toute reproduction, adaptation, publication ou réutilisation, intégrale ou
   partielle, nécessite une autorisation écrite préalable :
-  **contact@corentinrenard.com**.
+  **team@anaginosko.fr**.
 - Ce régime ne s’applique ni aux traductions néo-Crampon, ni à Giguet/Wikisource,
   ni aux textes grecs ou analyses morphologiques.
 
@@ -102,4 +102,4 @@ ci-dessus.
 ## Contact
 
 Question, autorisation, correction d’attribution ou retrait :
-contact@corentinrenard.com.
+team@anaginosko.fr.

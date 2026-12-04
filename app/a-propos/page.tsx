@@ -192,6 +192,12 @@ export default async function AboutPage() {
           </a>
           <span className="text-sm text-base-content/70">Le site vit des dons.</span>
         </div>
+        <p className="mt-6">
+          Contact :{" "}
+          <a className="link" href="mailto:team@anaginosko.fr">
+            team@anaginosko.fr
+          </a>
+        </p>
       </Section>
     </div>
   );
