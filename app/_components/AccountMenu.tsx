@@ -22,6 +22,7 @@ function Icon({ d }: { d: string }) {
 
 const SETTINGS = "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z";
 const DASHBOARD = "M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z";
+const PROFILE = "M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z";
 const LOGOUT = "M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4";
 
 // Avatar de la barre du haut : connexion, ou menu du compte (tableau de bord et
@@ -83,6 +84,12 @@ export default function AccountMenu() {
             <Link role="menuitem" href="/admin/arbitrage" className={item}>
               <Icon d={ICON.workshop} />
               Atelier de traduction
+            </Link>
+          )}
+          {!isLearner(user) && (
+            <Link role="menuitem" href="/mon-profil" className={item}>
+              <Icon d={PROFILE} />
+              Mon profil
             </Link>
           )}
           <Link role="menuitem" href="/mon-compte" className={item}>

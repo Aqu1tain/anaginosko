@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { can, deleteMe, fetchMe, isLearner, setAdvent, updateMe } from "../../lib/api";
 import AssistantSettings from "../workshop/assistant/AssistantSettings";
+import Avatar from "../profile/Avatar";
 import { useProgress } from "../../hooks/useProgress";
 
 // Compte d'un apprenant : nom, adresse de connexion, progression, déconnexion et
 // suppression. Les comptes de l'équipe gèrent le leur depuis le tableau de bord.
 export default function AccountView() {
-  const { user, ready, signIn, logout } = useAuth();
+  const { user, photo, ready, signIn, logout } = useAuth();
   const { done } = useProgress();
   const router = useRouter();
   const [name, setName] = useState("");
@@ -125,6 +126,12 @@ export default function AccountView() {
 
           <form id="identite" onSubmit={rename} className="scroll-mt-20">
             <h2 className="text-lg font-semibold">Identité</h2>
+            {!isLearner(user) && (
+              <div className="mt-4 flex items-center gap-4">
+                <Avatar name={user.displayName} photo={photo} size={56} />
+                <Link href="/mon-profil" className="btn btn-outline btn-sm">Modifier le profil</Link>
+              </div>
+            )}
             <label className="mt-4 block max-w-md">
               <span className="text-sm font-medium">Nom affiché</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="input input-bordered mt-1 w-full" required />
