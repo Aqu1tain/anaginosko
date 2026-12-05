@@ -2004,7 +2004,7 @@ lemme	glose	origine	lot	doute
 Αρσαιος	Arsès	statistique	noms	0
 Ἀρσάκης	Arsace	statistique	noms	0
 ἀρσενικός	masculin	haiku	lot-02	0
-ἀρσενοκοίτης	qui couche avec un homme	lecteur	lot-15	1
+ἀρσενοκοίτης	qui couche avec un homme	lecteur	lot-15	0
 ἄρσην	mâle	haiku	lot-02	0
 Ἀρσινόη	Arsinoé	opus-seul	noms-01	0
 ἄρσις	charge, corvée	lecteur	lot-07	0
@@ -3223,7 +3223,7 @@ lemme	glose	origine	lot	doute
 Γαραβεθθι	Garabeth	statistique	noms	0
 Γαραγαθα	Garagatha	opus-seul	noms-01	0
 Γαργασι	Gessari	opus-seul	noms-01	0
-γαρεμ	à même	lecteur	lot-20	1
+γαρεμ	à même	lecteur	lot-20	0
 Γαρηβ	Gareb	opus-seul	noms-01	0
 Γαριζει	Garizin	opus-seul	noms-03	0
 Γαριζιν	Garizin	statistique	noms	0
@@ -3575,7 +3575,7 @@ lemme	glose	origine	lot	doute
 δασύς	velu, touffu	opus-seul	lot-07	0
 Δαυίδ	David	opus-seul	noms-03	0
 Δάφνη	Daphné	statistique	noms	0
-δαψιλεύω	être très inquiet	lecteur	lot-20	1
+δαψιλεύω	donner en abondance	lecteur	lot-20	0
 δαψιλής	abondant	opus-seul	lot-11	0
 δέ	et, mais	haiku	pilote	0
 Δεββα	Debba	statistique	noms	0
@@ -5685,7 +5685,7 @@ lemme	glose	origine	lot	doute
 ἐπιορκέω	se parjurer	opus-seul	lot-13	0
 ἐπιορκία	parjure	opus-seul	lot-22	0
 ἐπίορκος	parjure	opus-seul	lot-16	0
-ἐπιούσιος	nécessaire, de demain	opus-seul	lot-16	1
+ἐπιούσιος	nécessaire, quotidien	lecteur	lot-16	0
 ἐπιπαραγίνομαι	arriver soudain	opus-seul	lot-22	0
 ἐπίπεμπτος	cinquième en sus	opus-seul	lot-08	0
 ἐπιπέμπω	envoyer sur	opus-seul	lot-13	0
@@ -6871,7 +6871,7 @@ lemme	glose	origine	lot	doute
 θορυβέω	faire du tumulte	opus-seul	lot-08	0
 θόρυβος	tumulte	haiku	lot-05	0
 Θουλαδ	Tholad	statistique	noms	0
-θραελ	thraël	lecteur	lot-22	1
+θραελ	thraël	lecteur	lot-22	0
 Θράξ	Thrace	opus-seul	noms-02	0
 θράσος	audace	opus-seul	lot-09	0
 θρασυκάρδιος	au cœur audacieux	opus-seul	lot-16	0
@@ -7723,7 +7723,7 @@ lemme	glose	origine	lot	doute
 κάλυξ	bouton de fleur	opus-seul	lot-23	0
 καλυπτήρ	couvercle	opus-seul	lot-14	0
 καλύπτω	couvrir, cacher	haiku	lot-02	0
-κάλυψις	révélation	lecteur	lot-23	1
+κάλυψις	dissimulation	lecteur	lot-23	0
 καλώδιον	cordelette	opus-seul	lot-12	0
 καλώς	bien	opus-seul	lot-23	0
 καλῶς	bien	haiku	lot-02	0
@@ -15094,7 +15094,7 @@ lemme	glose	origine	lot	doute
 χαμαί	à terre	opus-seul	lot-10	0
 χαμαιλέων	caméléon	opus-seul	lot-18	0
 χαμαιπετής	tombé à terre	opus-seul	lot-28	0
-χαμανιμ	chamanim	lecteur	lot-28	1
+χαμανιμ	chamanim	lecteur	lot-28	0
 Χαμωθ	Chamoth	opus-seul	noms-03	0
 Χαμως	Chamos	statistique	noms	0
 Χαναάν	Chanaan	statistique	noms	0
@@ -15238,7 +15238,7 @@ lemme	glose	origine	lot	doute
 Χετταῖος	Hettéen	statistique	noms	0
 Χεττι	Hettéen	opus-seul	noms-01	0
 Χεττιιμ	Chettim	opus-seul	noms-01	0
-χεττιιν	tenture	lecteur	lot-28	1
+χεττιιν	tuniques	lecteur	lot-28	0
 Χεττιιν	Hettéen	opus-seul	noms-01	0
 Χεττουρα	Cettura	opus-seul	noms-01	0
 χέω	verser	opus-seul	lot-08	0
