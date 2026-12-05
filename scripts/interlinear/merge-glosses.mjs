@@ -3,7 +3,11 @@
 // Usage : node scripts/interlinear/merge-glosses.mjs <dossier de travail>
 // Lit <travail>/lots, /sorties, /revue et /reference, puis
 // data/interlinear/corrections.tsv (décisions humaines, toujours prioritaires).
-// Écrit data/interlinear/gloses.tsv : lemme, glose, origine, lot.
+// Écrit data/interlinear/gloses.tsv : lemme, glose, origine, lot. L'origine dit
+// qui a eu le dernier mot : haiku (relu sans changement), opus (corrigé),
+// opus-seul (rédigé sans relecture), statistique (nom propre tiré des
+// traductions), variante (alignée sur l'autre graphie du même mot), lecteur
+// (décision humaine ou finale).
 // Affiche les gloses au format fautif et les lemmes fréquents de même premier sens.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -26,14 +30,17 @@ const rows = (path) =>
 const key = (lemma) => lemma.normalize("NFC");
 const typeset = (gloss) => gloss.replace(/'/g, "’").replace(/\s*\.\.\.\s*|\s*…\s*/g, " … ").replace(/\s+/g, " ").trim();
 
-function formatProblems(gloss) {
+const isProperName = (lemma) => /^\p{Lu}/u.test(lemma.normalize("NFD").replace(/\p{M}/gu, ""));
+
+function formatProblems(gloss, lemma) {
   const found = [];
   const role = /^\([^()]+\)$/.test(gloss);
   if (!gloss) return ["vide"];
   if (gloss.length > MAX_LENGTH) found.push("trop longue");
   if (/[Ͱ-Ͽἀ-῿]/.test(gloss)) found.push("grec");
   if (/[.;:«»"]/.test(gloss) || (/[()]/.test(gloss) && !role)) found.push("ponctuation");
-  if (gloss.replace(/\b(Dieu|Seigneur)\b/g, "") !== gloss.replace(/\b(Dieu|Seigneur)\b/g, "").toLowerCase()) found.push("majuscule");
+  const lowered = gloss.replace(/\b(Dieu|Seigneur)\b/g, "");
+  if (!isProperName(lemma) && lowered !== lowered.toLowerCase()) found.push("majuscule");
   if (gloss.split(",").length > 2) found.push("plus de deux sens");
   return found;
 }
@@ -45,8 +52,17 @@ for (const [, lemma, gloss, origin] of rows(join(work, "reference/pilote.tsv")))
   set(lemma, gloss, origin === "haiku" ? "haiku" : origin === "opus" ? "opus" : "lecteur", "pilote");
 }
 
+// Lots rédigés directement par un autre modèle que Haiku, sans relecture.
+const writersPath = join(work, "redacteurs.json");
+const writers = existsSync(writersPath) ? JSON.parse(readFileSync(writersPath, "utf8")) : {};
+
+// Noms propres dont la forme française se lit sans ambiguïté dans les traductions.
+for (const [lemma, name, sure] of rows(join(work, "noms-gloses.tsv")).slice(1)) {
+  if (sure === "1") set(lemma, name, "statistique", "noms");
+}
+
 const lots = readdirSync(join(work, "lots"))
-  .filter((file) => /^lot-\d+\.tsv$/.test(file))
+  .filter((file) => /^(lot|noms)-\d+\.tsv$/.test(file))
   .map((file) => file.slice(0, -4))
   .sort();
 const pending = [];
@@ -57,7 +73,8 @@ for (const lot of lots) {
     continue;
   }
   const expected = new Set(rows(join(work, "lots", `${lot}.tsv`)).slice(1).map((cells) => key(cells[1])));
-  for (const [, lemma, gloss] of written) if (expected.has(key(lemma))) set(lemma, gloss, "haiku", lot);
+  const writer = writers[lot] ? `${writers[lot]}-seul` : "haiku";
+  for (const [, lemma, gloss] of written) if (expected.has(key(lemma))) set(lemma, gloss, writer, lot);
   for (const [, lemma, gloss] of rows(join(work, "revue", `${lot}.tsv`))) if (expected.has(key(lemma))) set(lemma, gloss, "opus", lot);
   const missing = [...expected].filter((lemma) => !glosses.has(lemma));
   if (missing.length > 0) console.log(`${lot} : ${missing.length} lemmes sans glose (${missing.slice(0, 5).join(", ")})`);
@@ -69,11 +86,25 @@ for (const [lemma, gloss] of rows(corrections)) {
   set(lemma, gloss, "lecteur", known?.lot ?? "");
 }
 
-const invalid = [...glosses.values()].map((g) => [g, formatProblems(g.gloss)]).filter(([, found]) => found.length > 0);
+const frequency = new Map(rows(join(work, "lemmes.tsv")).slice(1).map((cells) => [key(cells[1]), Number(cells[3]) + Number(cells[4])]));
+
+// Le même mot est parfois rangé sous deux graphies selon le corpus (σῴζω et
+// σώζω, οὕτω(ς) et οὕτως) : la graphie la plus fréquente donne sa glose à l'autre.
+const spelling = (lemma) => key(lemma).normalize("NFD").replace(/\u0345/g, "").normalize("NFC").replace("(ς)", "ς");
+const bySpelling = new Map();
+for (const g of glosses.values()) bySpelling.set(spelling(g.lemma), [...(bySpelling.get(spelling(g.lemma)) ?? []), g]);
+for (const group of bySpelling.values()) {
+  if (group.length < 2) continue;
+  group.sort((a, b) => (frequency.get(key(b.lemma)) ?? 0) - (frequency.get(key(a.lemma)) ?? 0));
+  for (const g of group.slice(1)) {
+    if (g.origin !== "lecteur" && g.gloss !== group[0].gloss) Object.assign(g, { gloss: group[0].gloss, origin: "variante" });
+  }
+}
+
+const invalid = [...glosses.values()].map((g) => [g, formatProblems(g.gloss, g.lemma)]).filter(([, found]) => found.length > 0);
 for (const [g, found] of invalid) console.log(`format\t${g.lemma}\t${g.gloss}\t${found.join(", ")}`);
 
 // Deux lemmes fréquents ne devraient pas porter le même premier sens.
-const frequency = new Map(rows(join(work, "lemmes.tsv")).slice(1).map((cells) => [key(cells[1]), Number(cells[3]) + Number(cells[4])]));
 const bySense = new Map();
 for (const g of glosses.values()) {
   if ((frequency.get(key(g.lemma)) ?? 0) < COLLISION_MIN) continue;
@@ -89,6 +120,8 @@ writeFileSync(target, "lemme\tglose\torigine\tlot\n" + sorted.map((g) => [g.lemm
 
 const count = (origin) => sorted.filter((g) => g.origin === origin).length;
 console.error(
-  `${sorted.length} gloses (${count("haiku")} Haiku, ${count("opus")} Opus, ${count("lecteur")} lecteur), ` +
+  `${sorted.length} gloses (${count("haiku")} Haiku relues, ${count("opus")} corrigées par Opus, ` +
+    `${count("opus-seul")} Opus seul, ${count("statistique")} noms par calcul, ${count("variante")} variantes alignées, ` +
+    `${count("lecteur")} lecteur), ` +
     `${invalid.length} au format fautif, ${collisions.length} sens partagés, ${pending.length} lots en attente`,
 );

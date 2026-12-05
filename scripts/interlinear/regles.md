@@ -67,6 +67,33 @@ corrections : on ne peut pas choisir d'avance quoi relire.
 | Mot rare : un mot à 100 % dans les preuves peut traduire un voisin | ψίθυρος : « fourbe » rendait δίγλωσσος | consigne (préambule du lot) |
 | Deux lemmes avec le même premier sens sont signalés avant livraison | θυμός et ὀργή « colère », ἔτος et ἐνιαυτός « année » | contrôle (à la fusion) |
 
+## Production : lots 02 à 05 (fréquents) et 06 à 15 (rares)
+
+| | Lots 02 à 05 | Lots 06 à 15 |
+| --- | --- | --- |
+| Méthode | Haiku, puis Opus relit tout | Opus rédige seul, lots de 800 |
+| Lemmes | 1 600 | 4 000 |
+| Corrigées par Opus | 347 (22 %) | sans objet |
+| Premier sens faux ou trompeur | 65 (4 %) | non mesuré |
+| Tokens | 1,1 million (690 par lemme) | 1,0 million (250 par lemme) |
+
+| Règle | Exemple | Où |
+| --- | --- | --- |
+| Dans la Septante, un mot qui rend un terme hébreu technique en prend le sens | τραυματίας « blessé à mort », σκῆπτρον « sceptre, tribu », λῆμμα « oracle » | consigne 18 |
+| Une translittération de l'hébreu au sens établi reçoit ce sens | ἐλωΐ « mon Dieu », εργαβ « coffret » | consigne 18 |
+| Verbe surtout passif : le sens du passif | αἰσχύνω « avoir honte », ἐκλύω « défaillir » | consigne 19 |
+| Chaque sens d'une glose verbale est un infinitif complet | ἀσθενέω « être malade, être faible » | consigne 19 |
+| L'actif et le pronominal d'un verbe ne font pas deux sens | παροργίζω « irriter » | consigne 19 |
+| Un mot français ambigu seul reçoit un complément | πολιορκία « siège d’une ville », ἅλων « aire de battage » | consigne 20 |
+| Mesure ou objet du culte : le terme français usuel | σπιθαμή « empan », οἰφί « épha » | consigne 20 |
+| Composé ou synonyme rare : une glose un peu différente du mot courant | δακρύω « verser des larmes », ἐκζητέω « rechercher » | consigne 21 |
+| Variante graphique, attique ou poétique : la glose du mot connu | νεώς « temple », γαῖα « terre » | consigne 21, contrôle (variantes alignées à la fusion) |
+| Un mot de valeur neutre garde une glose neutre | ἀνταπόδομα « rétribution », pas « récompense » | consigne 22 |
+| Exemple qui montre un autre mot : gloser le lemme, doute 1 | προσθέω illustré par προστίθημι | consigne 23 |
+| Le rédacteur doit connaître les gloses déjà validées | καθάπερ « de même que », ὡς ayant « comme » | lexique des 800 mots fréquents fourni à chaque lot |
+| Un mot à fort pourcentage peut venir d'un voisin habituel, même pour un mot fréquent | αἴξ « chèvre », « bouc » étant τράγος | consigne (préambule du lot), relecture |
+| Garder la même racine française dans une famille | προνομεύω « faire du butin » comme προνομή « butin » | consigne (lexique validé) |
+
 ## Gloses par forme
 
 Quand un lemme regroupe des formes que le français ne peut pas rendre par un

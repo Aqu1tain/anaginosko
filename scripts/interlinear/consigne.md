@@ -64,7 +64,34 @@ Appuie-toi alors sur `sens` et vérifie dans l'exemple.
     ἱερός « temple, sacré » (τὸ ἱερόν).
 17. Un sens du Nouveau Testament ne doit pas manquer, même rare, quand la
     Septante en a un autre : ὄρνις « oiseau, poule ».
-18. Jamais de sens rare hors de la Bible, jamais d'explication, jamais de renvoi.
+18. Dans la Septante, un mot grec qui rend un terme hébreu technique prend le
+    sens de ce terme : προσήλυτος « étranger, prosélyte », σκῆπτρον « sceptre,
+    tribu ». Une translittération de l'hébreu au sens établi reçoit ce sens :
+    ἐλωΐ « mon Dieu », θααλα « rigole ».
+19. Verbe surtout passif : le sens du passif (αἰσχύνω « avoir honte », ἐξίστημι
+    « être stupéfait »). Dans une glose verbale à deux sens, chacun est un
+    infinitif complet (« être malade, être faible »), et l'actif et le
+    pronominal d'un même verbe ne font pas deux sens.
+20. Un mot français ambigu seul reçoit un complément : « siège d’une ville »,
+    « aire de battage », « sonner de la trompette ». Une mesure ou un objet du
+    culte prend son terme français usuel : « empan », « épha », « métrète ».
+21. Le composé, le doublet ou le synonyme rare d'un mot courant reçoit une glose
+    un peu différente de la sienne : δακρύω « verser des larmes » face à κλαίω
+    « pleurer ». Mais la variante graphique, attique ou poétique d'un mot connu
+    reçoit exactement sa glose : νεώς « temple », γαῖα « terre ».
+22. Un mot de valeur neutre garde une glose neutre : ἀνταπόδομα « rétribution »,
+    pas « récompense ».
+23. Si l'exemple montre un autre mot que le lemme (lemmatisation fautive),
+    glose le lemme d'après `sens` et mets le doute à 1.
+24. Jamais de sens rare hors de la Bible, jamais d'explication, jamais de renvoi.
+
+## Le lexique déjà validé
+
+Quand on te fournit `lexique-valide.tsv` (lemme, glose des mots les plus
+fréquents), sers-t'en pour deux choses : ne donne pas à un mot du lot le premier
+sens déjà porté par un mot fréquent d'une autre famille, et garde la même racine
+française à l'intérieur d'une famille (οἰκτείρω « avoir compassion » comme
+οἰκτιρμός « compassion »).
 
 ## Les noms propres
 
