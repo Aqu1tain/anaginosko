@@ -2,11 +2,13 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { type Text } from "../data/texts";
 import { corpusById, parseRef } from "../data/corpus";
 import { usePersistentState } from "../hooks/usePersistentState";
 import { useInterlinear } from "../hooks/useInterlinear";
-import { useAccountSettings } from "../hooks/useAccountSettings";
+import { settingsStore, useAccountSettings } from "../hooks/useAccountSettings";
 import {
   DEFAULT_LAYERS,
   GREEK_FONTS,
@@ -243,21 +245,21 @@ export default function Reader({ text }: { text: Text }) {
   // Clés de préférence distinctes par mode, pour que chaque mode garde son réglage.
   // Traduction affichée par défaut, en colonnes si l'écran le permet
   // (effectiveTranslation retombe sur « verses » sur mobile).
-  const [manuscript, setManuscript] = usePersistentState<boolean>("anaginosko:manuscript", false);
-  const [boldVerbs, setBoldVerbs] = usePersistentState<boolean>("anaginosko:bold-verbs", false);
-  const [showGlosses, setShowGlosses] = usePersistentState<boolean>("anaginosko:interlinear", false);
-  const [senses, setSenses] = usePersistentState<"first" | "all">("anaginosko:interlinear-senses", "first");
-  const [glossArticle, setGlossArticle] = usePersistentState<boolean>("anaginosko:interlinear-article", false);
-  const [showAnalysis, setShowAnalysis] = usePersistentState<boolean>("anaginosko:analysis", false);
-  const [layerSpec, setLayerSpec] = usePersistentState<string>("anaginosko:layers", DEFAULT_LAYERS);
-  const [separators, setSeparators] = usePersistentState<boolean>("anaginosko:separators", false);
-  const [font, setFont] = usePersistentState<string>("anaginosko:greek-font", "gentium");
+  const [manuscript, setManuscript] = usePersistentState<boolean>("anaginosko:manuscript", false, settingsStore);
+  const [boldVerbs, setBoldVerbs] = usePersistentState<boolean>("anaginosko:bold-verbs", false, settingsStore);
+  const [showGlosses, setShowGlosses] = usePersistentState<boolean>("anaginosko:interlinear", false, settingsStore);
+  const [senses, setSenses] = usePersistentState<"first" | "all">("anaginosko:interlinear-senses", "first", settingsStore);
+  const [glossArticle, setGlossArticle] = usePersistentState<boolean>("anaginosko:interlinear-article", false, settingsStore);
+  const [showAnalysis, setShowAnalysis] = usePersistentState<boolean>("anaginosko:analysis", false, settingsStore);
+  const [layerSpec, setLayerSpec] = usePersistentState<string>("anaginosko:layers", DEFAULT_LAYERS, settingsStore);
+  const [separators, setSeparators] = usePersistentState<boolean>("anaginosko:separators", false, settingsStore);
+  const [font, setFont] = usePersistentState<string>("anaginosko:greek-font", "gentium", settingsStore);
   const [customizing, setCustomizing] = useState(false);
   const layers = useMemo(() => parseLayers(layerSpec), [layerSpec]);
-  const [mode, setMode] = usePersistentState<TranslitMode>("anaginosko:translit", "off");
-  const [translation, setTranslation] = usePersistentState<"off" | "verses" | "columns">("anaginosko:translation", "columns");
-  const [showAnnotations, setShowAnnotations] = usePersistentState<boolean>("anaginosko:annotations", true);
-  const [textScale, setTextScale] = usePersistentState<number>("anaginosko:textScale", 1);
+  const [mode, setMode] = usePersistentState<TranslitMode>("anaginosko:translit", "off", settingsStore);
+  const [translation, setTranslation] = usePersistentState<"off" | "verses" | "columns">("anaginosko:translation", "columns", settingsStore);
+  const [showAnnotations, setShowAnnotations] = usePersistentState<boolean>("anaginosko:annotations", true, settingsStore);
+  const [textScale, setTextScale] = usePersistentState<number>("anaginosko:textScale", 1, settingsStore);
   const adjustScale = (d: number) =>
     setTextScale((s) => Math.min(1.6, Math.max(0.8, Math.round((s + d) * 100) / 100)));
 
@@ -331,7 +333,8 @@ export default function Reader({ text }: { text: Text }) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const { user } = useAuth();
+  const { user, ready } = useAuth();
+  const pathname = usePathname();
   const canAnnotate = can(user, "annotations");
   const [annotateMode, setAnnotateMode] = useState(false);
   const [sel, setSel] = useState<Sel | null>(null);
@@ -719,6 +722,17 @@ export default function Reader({ text }: { text: Text }) {
           </div>
 
           <div className="@container flex flex-col gap-3">
+            {ready && !user && (
+              <Link
+                href={`/login?next=${encodeURIComponent(pathname)}`}
+                className="flex min-h-11 items-center justify-between gap-2 rounded-field bg-base-200 px-3 text-sm font-medium hover:bg-base-300 wide:min-h-10"
+              >
+                Créer un compte pour garder ces réglages
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </Link>
+            )}
             <div className="grid grid-cols-2 gap-1.5 @xs:grid-cols-4" role="group" aria-label="Préréglages">
               {PRESETS.map((preset) => {
                 const active = matchesPreset(settings, preset);

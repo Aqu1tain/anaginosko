@@ -1,21 +1,32 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { fetchMe, updateMe } from "../lib/api";
+import { useEffect, useRef, useState } from "react";
+import { fetchMe, getToken, updateMe } from "../lib/api";
 import { readSettings, type ReaderSettings } from "../lib/readerSettings";
 import { useAuth } from "./useAuth";
+import type { Store } from "./usePersistentState";
 
 const SAVE_DELAY = 1200;
 
+// Sans compte, les réglages tiennent le temps de l'onglet. Avec un compte, le
+// navigateur en garde une copie pour les afficher avant la réponse du serveur.
+export const settingsStore: Store = {
+  read: (key) => sessionStorage.getItem(key) ?? (getToken() ? localStorage.getItem(key) : null),
+  write: (key, value) => {
+    sessionStorage.setItem(key, value);
+    if (getToken()) localStorage.setItem(key, value);
+  },
+};
+
 /**
  * Réglages du lecteur gardés sur le compte : à la connexion, ceux du compte
- * remplacent ceux du navigateur ; ensuite chaque changement y est enregistré.
- * Sans compte, seul le navigateur les garde.
+ * remplacent ceux de la visite ; ensuite chaque changement y est enregistré.
+ * Un compte encore sans réglages reçoit ceux de la visite en cours.
  */
 export function useAccountSettings(settings: ReaderSettings, apply: (settings: Partial<ReaderSettings>) => void) {
   const { user } = useAuth();
   const userId = user?.id ?? null;
-  const loaded = useRef<number | null>(null);
+  const [loaded, setLoaded] = useState<number | null>(null);
   const saved = useRef("");
   const applyRef = useRef(apply);
   applyRef.current = apply;
@@ -23,16 +34,17 @@ export function useAccountSettings(settings: ReaderSettings, apply: (settings: P
   settingsRef.current = settings;
 
   useEffect(() => {
-    loaded.current = null;
+    setLoaded(null);
     if (userId === null) return;
     let alive = true;
     fetchMe()
       .then((me) => {
         if (!alive) return;
         const stored = readSettings(me.preferences?.reader);
-        saved.current = JSON.stringify({ ...settingsRef.current, ...stored });
-        if (Object.keys(stored).length > 0) applyRef.current(stored);
-        loaded.current = userId;
+        const known = Object.keys(stored).length > 0;
+        saved.current = known ? JSON.stringify({ ...settingsRef.current, ...stored }) : "";
+        if (known) applyRef.current(stored);
+        setLoaded(userId);
       })
       .catch(() => {});
     return () => {
@@ -43,11 +55,11 @@ export function useAccountSettings(settings: ReaderSettings, apply: (settings: P
   const snapshot = JSON.stringify(settings);
 
   useEffect(() => {
-    if (userId === null || loaded.current !== userId || snapshot === saved.current) return;
+    if (userId === null || loaded !== userId || snapshot === saved.current) return;
     const timer = setTimeout(() => {
       saved.current = snapshot;
       updateMe({ preferences: { reader: JSON.parse(snapshot) } }).catch(() => {});
     }, SAVE_DELAY);
     return () => clearTimeout(timer);
-  }, [snapshot, userId]);
+  }, [snapshot, userId, loaded]);
 }
