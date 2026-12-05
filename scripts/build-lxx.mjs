@@ -13,6 +13,7 @@ import { grecToErasmien, grecToRestituee } from "./translit.mjs";
 import { decodeMorphCcat } from "./morph.mjs";
 import { BOOKS, resolveBook } from "./lib/lxx-books.mjs";
 import { loadLemmaOverrides, correctLemma } from "./lib/lemma-overrides.mjs";
+import { applyMorphOverrides } from "./apply-morph-overrides.mjs";
 import { ESTHER_CHAPTER_ORDER, ESTHER_RAHLFS_LABELS, estherTarget, rahlfsLabel } from "../lib/esther-additions.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -189,6 +190,7 @@ const lemmaIndex = sorted.map(([lemma, v], oid) => {
   return { lemma, nature: v.nature, count: v.count, translit: grecToErasmien(lemma).toLowerCase(), translitR: grecToRestituee(lemma).toLowerCase(), oid };
 });
 writeFileSync(resolve(outDir, "lemmas.json"), JSON.stringify(lemmaIndex));
+applyMorphOverrides("lxx", outDir);
 
 const skipTotal = [...skipped.values()].reduce((a, b) => a + b, 0);
 console.log(`\n\n${manifest.length} livres, ${mapped} mots, ${lemmaIndex.length} lemmes distincts.`);
