@@ -585,7 +585,7 @@ export default function Reader({ text }: { text: Text }) {
           aria-haspopup="dialog"
           aria-expanded={settingsOpen}
           aria-controls="reader-settings"
-          className="btn btn-sm fixed right-3 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 gap-1.5 rounded-full border-base-300 bg-base-100/95 shadow-md backdrop-blur-md wide:top-20 wide:right-[calc(1rem+var(--study-panel-w))] wide:transition-[right] wide:bottom-auto"
+          className="btn btn-sm fixed right-3 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 gap-1.5 rounded-full border-base-300 bg-base-100/95 shadow-md backdrop-blur-md wide:top-[calc(5rem+var(--banner-h,0px))] wide:right-[calc(1rem+var(--study-panel-w))] wide:transition-[right] wide:bottom-auto"
         >
           <SlidersIcon />
           <span className="font-medium">Affichage</span>
@@ -604,7 +604,7 @@ export default function Reader({ text }: { text: Text }) {
           onClick={() => setSettingsOpen(false)}
           aria-hidden="true"
         />
-        <div className="absolute inset-x-0 bottom-0 max-h-[82dvh] overflow-y-auto rounded-t-2xl border-t border-base-300 bg-base-100 p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl wide:inset-x-auto wide:top-20 wide:right-[calc(1rem+var(--study-panel-w))] wide:transition-[right] wide:bottom-auto wide:max-h-[calc(100dvh-7rem)] wide:w-80 wide:rounded-2xl wide:border wide:border-base-300 wide:p-3">
+        <div className="absolute inset-x-0 bottom-0 max-h-[82dvh] overflow-y-auto rounded-t-2xl border-t border-base-300 bg-base-100 p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl wide:inset-x-auto wide:top-[calc(5rem+var(--banner-h,0px))] wide:right-[calc(1rem+var(--study-panel-w))] wide:transition-[right] wide:bottom-auto wide:max-h-[calc(100dvh-7rem-var(--banner-h,0px))] wide:w-80 wide:rounded-2xl wide:border wide:border-base-300 wide:p-3">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-semibold">Affichage</h2>
             <button
@@ -618,8 +618,8 @@ export default function Reader({ text }: { text: Text }) {
             </button>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="Préréglages">
+          <div className="@container flex flex-col gap-3">
+            <div className="grid grid-cols-2 gap-1.5 @xs:grid-cols-4" role="group" aria-label="Préréglages">
               {PRESETS.map((preset) => {
                 const active = matchesPreset(settings, preset);
                 return (
@@ -629,7 +629,7 @@ export default function Reader({ text }: { text: Text }) {
                     onClick={() => applySettings(preset.settings)}
                     aria-pressed={active}
                     title={preset.hint}
-                    className={`min-h-11 rounded-field border px-1 text-[0.8125rem] font-medium transition-colors wide:min-h-10 ${active ? "border-primary bg-primary/10 text-primary" : "border-base-300 hover:bg-base-200"}`}
+                    className={`min-h-11 rounded-field border px-2 text-sm font-medium transition-colors wide:min-h-10 @xs:px-1 @xs:text-[0.8125rem] ${active ? "border-primary bg-primary/10 text-primary" : "border-base-300 hover:bg-base-200"}`}
                   >
                     {preset.label}
                   </button>
