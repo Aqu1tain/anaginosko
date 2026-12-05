@@ -52,12 +52,14 @@ export default async function LessonPage({ params }: Params) {
           { label: v.lesson.title },
         ]}
       />
+      <div className="mx-auto w-full max-w-5xl">
       <LessonBody
         view={v}
         hrefOf={(l) => lessonPath(v.course, l)}
         courseHref={`/apprendre/${v.course.slug}`}
         locked={session.ok ? undefined : <Wall path={path} />}
       />
+      </div>
     </article>
   );
 }

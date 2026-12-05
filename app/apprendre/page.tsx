@@ -39,6 +39,7 @@ export default function LearnPage() {
   return (
     <div className="pb-12">
       <Breadcrumb items={[{ label: "Accueil", href: "/", home: true }, { label: "Apprendre" }]} />
+      <div className="mx-auto w-full max-w-5xl">
       <h1 className="text-3xl font-bold tracking-tight">Apprendre le grec biblique</h1>
       <p className="mt-3 max-w-[42rem] text-lg leading-relaxed text-base-content/80">
         De l’alphabet à la lecture du Nouveau Testament et de la Septante.
@@ -107,6 +108,7 @@ export default function LearnPage() {
 
       <div className="mt-12">
         <SignupCta />
+      </div>
       </div>
     </div>
   );

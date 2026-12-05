@@ -42,7 +42,9 @@ export default async function CoursePage({ params }: Params) {
       />
       <BreadcrumbJsonLd items={[{ name: "Accueil", path: "/" }, { name: "Apprendre", path: "/apprendre" }, { name: c.title }]} />
       <Breadcrumb items={[{ label: "Accueil", href: "/", home: true }, { label: "Apprendre", href: "/apprendre" }, { label: c.title }]} />
+      <div className="mx-auto w-full max-w-5xl">
       <CourseOverview course={c} hrefOf={(l) => lessonPath(c, l)} />
+      </div>
     </div>
   );
 }

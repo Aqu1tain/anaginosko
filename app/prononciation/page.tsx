@@ -23,8 +23,9 @@ export default function PrononciationPage() {
   const differing = letters.filter((l) => l.erasmien !== l.restituee);
 
   return (
-    <article className="mx-auto max-w-2xl pb-12">
+    <>
       <Breadcrumb items={[{ label: "Accueil", href: "/", home: true }, { label: "Prononciation" }]} />
+      <article className="mx-auto max-w-2xl pb-12">
       <h1 className="text-3xl font-bold tracking-tight">Prononciation du grec biblique : érasmienne ou restituée ?</h1>
 
       <div className="mt-4 space-y-3 text-[0.95rem] leading-relaxed">
@@ -123,6 +124,7 @@ export default function PrononciationPage() {
           et touchez un mot pour entendre ses deux prononciations.
         </p>
       </section>
-    </article>
+      </article>
+    </>
   );
 }

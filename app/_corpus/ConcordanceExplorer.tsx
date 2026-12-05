@@ -139,7 +139,7 @@ export async function ConcordanceExplorer({
   ];
 
   return (
-    <div className="pb-12 pt-6">
+    <div className="pb-12">
       <Breadcrumb items={[{ label: "Accueil", href: "/", home: true }, { label: title }]} />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h1 className="text-3xl font-bold tracking-tight">{title}</h1>

@@ -304,7 +304,7 @@ export default function LemmaDetail({
   const filtered = book ? bookCounts.find((b) => b.id === book) : null;
 
   return (
-    <div className="pb-12 pt-6">
+    <div className="pb-12">
       <Breadcrumb
         items={[
           { label: "Accueil", href: "/", home: true },

@@ -95,7 +95,7 @@ export async function chapterMetadata(
 export async function TocScreen({ corpus }: { corpus: CorpusConfig }) {
   const books = await loadBooksFs(corpus);
   return (
-    <div className="pb-12 pt-6">
+    <div className="pb-12">
       <BreadcrumbJsonLd items={[{ name: "Accueil", path: "/" }, { name: corpus.label, path: corpus.routePrefix }]} />
       <Breadcrumb items={[{ label: "Accueil", href: "/", home: true }, { label: corpus.label }]} />
       <h1 className="text-3xl font-bold tracking-tight">{corpus.label}</h1>
@@ -152,7 +152,7 @@ export async function BookScreen({ corpus, params }: { corpus: CorpusConfig; par
   };
 
   return (
-    <div className="pb-12 pt-6">
+    <div className="pb-12">
       <JsonLd data={bookJsonLd} />
       <BreadcrumbJsonLd
         items={[
@@ -287,8 +287,8 @@ export async function ChapterScreen({
         ))}
         {frenchBlock ? <p lang="fr">{frenchBlock}</p> : null}
       </section>
-      {/* Largeur fixe, indépendante du mode de lecture : la barre ne bouge pas quand le texte s'élargit. */}
-      <div className="mx-auto flex max-w-[42rem] flex-wrap items-center gap-x-4 gap-y-1 wide:justify-center">
+      {/* Hors de la colonne de lecture : la barre garde sa place quand le texte s'élargit. */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <Breadcrumb
           items={[
             { label: "Accueil", href: "/", home: true },
