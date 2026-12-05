@@ -1,5 +1,6 @@
 // Génère les gloses servies au lecteur, une par corpus :
 // public/interlinear/<corpus>.json = { gloses: { lemme: glose }, formes: { lemme: { critère: glose } } }
+// et public/interlinear/doutes.json, la liste des gloses à vérifier,
 // à partir de data/interlinear/gloses.tsv et formes.tsv. Hors de public/nt et
 // public/lxx : ces dossiers sont servis par nginx et ne suivent pas le déploiement.
 // Usage : node scripts/interlinear/build-public.mjs
@@ -14,9 +15,13 @@ const rows = (path) =>
     .filter((line) => line.trim() && !line.startsWith("#"))
     .map((line) => line.split("\t").map((cell) => cell.trim()));
 
-const glosses = new Map(rows("data/interlinear/gloses.tsv").slice(1).map(([lemma, gloss]) => [lemma.normalize("NFC"), gloss]));
+const all = rows("data/interlinear/gloses.tsv").slice(1);
+const glosses = new Map(all.map(([lemma, gloss]) => [lemma.normalize("NFC"), gloss]));
 const forms = {};
-for (const [lemma, rule, gloss] of rows("data/interlinear/formes.tsv")) (forms[lemma] ??= {})[rule.normalize("NFC")] = gloss;
+// Une forme grecque est rangée sous sa graphie comparable (accent grave ramené à
+// l'aigu), comme la calcule le lecteur.
+const rule = (text) => (/[\u0370-\u03ff\u1f00-\u1fff]/.test(text) ? text.toLowerCase().normalize("NFD").replace(/\u0300/g, "\u0301") : text).normalize("NFC");
+for (const [lemma, criterion, gloss] of rows("data/interlinear/formes.tsv")) (forms[lemma] ??= {})[rule(criterion)] = gloss;
 
 mkdirSync(join(root, "public/interlinear"), { recursive: true });
 for (const corpus of ["nt", "lxx"]) {
@@ -29,3 +34,8 @@ for (const corpus of ["nt", "lxx"]) {
   writeFileSync(join(root, "public/interlinear", `${corpus}.json`), JSON.stringify(data));
   console.log(`${corpus} : ${known.length} gloses sur ${lemmas.length} lemmes`);
 }
+
+// Gloses laissées avec un doute par la rédaction : la liste de travail de la page de suivi.
+const doubts = all.filter((cells) => cells[4] === "1").map(([lemme, glose]) => ({ lemme, glose }));
+writeFileSync(join(root, "public/interlinear/doutes.json"), JSON.stringify(doubts));
+console.log(`${doubts.length} gloses à vérifier`);
