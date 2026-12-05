@@ -1,12 +1,14 @@
-// Le Bailly 2020 (api.bailly.app, champ htmlDefinition) est balisé uniquement
-// en <span class="…"> et <div class="…"> : vedette, grec, repères de sens
-// (A/B, I/II, 1/2), auteurs, références, étymologie. On le convertit en arbre
-// pour le rendre en React sans injecter de HTML.
+// Le Bailly 2020 (api.bailly.app, champ htmlDefinition) est balisé en <span> et
+// <div> : vedette, grec, repères de sens (A/B, I/II, 1/2), auteurs, références,
+// étymologie. La classe porte le rôle ; les autres attributs (data-linked-self
+// sur les formes renvoyées) sont ignorés. On le convertit en arbre pour le
+// rendre en React sans injecter de HTML.
 
 export type BaillyElement = { tag: "span" | "div"; cls: string; children: BaillyNode[] };
 export type BaillyNode = string | BaillyElement;
 
-const TAG = /<(\/?)(span|div)(?:\s+class="([^"]*)")?\s*>/g;
+const TAG = /<(\/?)(span|div)\b([^>]*)>/g;
+const CLASS = /\bclass="([^"]*)"/;
 const OTHER_TAGS = /<(?!\/?(?:span|div)\b)[^>]*>/g;
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
@@ -30,7 +32,7 @@ export function parseBaillyHtml(html: string): BaillyNode[] {
       if (stack.length > 1) stack.pop();
       continue;
     }
-    const node: BaillyElement = { tag: m[2] as "span" | "div", cls: m[3] ?? "", children: [] };
+    const node: BaillyElement = { tag: m[2] as "span" | "div", cls: m[3].match(CLASS)?.[1] ?? "", children: [] };
     stack[stack.length - 1].children.push(node);
     stack.push(node);
   }
