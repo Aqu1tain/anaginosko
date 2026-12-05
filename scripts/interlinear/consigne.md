@@ -66,6 +66,21 @@ Appuie-toi alors sur `sens` et vérifie dans l'exemple.
     Septante en a un autre : ὄρνις « oiseau, poule ».
 18. Jamais de sens rare hors de la Bible, jamais d'explication, jamais de renvoi.
 
+## Les noms propres
+
+Leurs lots ont d'autres colonnes : `n` · `lemme` · `translittération` ·
+`candidats` · `occurrences`. Les candidats sont les noms français les plus liés
+aux versets du lemme, le plus probable d'abord.
+
+- La glose est la forme française du nom, avec sa majuscule : celle des
+  candidats quand l'un d'eux désigne bien cette personne, ce lieu ou ce peuple,
+  sinon la forme française usuelle.
+- Un nom de peuple est au singulier : « Lévite », « Égyptien », « Grec ».
+- Un seul nom, sans second sens, sauf quand le lemme désigne deux réalités
+  courantes : « Judas, Juda ».
+- `doute` vaut `1` quand aucun candidat ne convient et que tu ne connais pas la
+  forme française.
+
 ## Le doute
 
 `doute` vaut `1` quand ni `sens` ni `traductions` ne confirment ta glose, ou
