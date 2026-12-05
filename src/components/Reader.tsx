@@ -687,7 +687,7 @@ export default function Reader({ text }: { text: Text }) {
                     onClick={() => adjustScale(-0.1)}
                     disabled={textScale <= 0.8}
                     aria-label="Réduire le texte"
-                    className="btn btn-ghost btn-sm btn-square text-xs font-semibold"
+                    className="btn btn-ghost btn-sm btn-square h-11 w-11 text-xs font-semibold wide:h-8 wide:w-8"
                   >
                     A
                   </button>
@@ -695,7 +695,7 @@ export default function Reader({ text }: { text: Text }) {
                     type="button"
                     onClick={() => setTextScale(1)}
                     aria-label="Taille par défaut"
-                    className="btn btn-ghost btn-sm w-14 px-0 text-xs tabular-nums"
+                    className="btn btn-ghost btn-sm h-11 w-14 px-0 text-xs tabular-nums wide:h-8"
                   >
                     {Math.round(textScale * 100)} %
                   </button>
@@ -704,7 +704,7 @@ export default function Reader({ text }: { text: Text }) {
                     onClick={() => adjustScale(0.1)}
                     disabled={textScale >= 1.6}
                     aria-label="Agrandir le texte"
-                    className="btn btn-ghost btn-sm btn-square text-lg font-semibold"
+                    className="btn btn-ghost btn-sm btn-square h-11 w-11 text-lg font-semibold wide:h-8 wide:w-8"
                   >
                     A
                   </button>
@@ -719,7 +719,7 @@ export default function Reader({ text }: { text: Text }) {
                   type="button"
                   onClick={() => setAnnotateMode((v) => !v)}
                   aria-pressed={annotateMode}
-                  className={`btn btn-sm mt-1 w-full ${annotateMode ? "btn-accent" : "btn-outline border-base-300"}`}
+                  className={`btn btn-sm mt-1 h-11 w-full wide:h-8 ${annotateMode ? "btn-accent" : "btn-outline border-base-300"}`}
                 >
                   {annotateMode ? "Quitter l’annotation" : "Annoter"}
                 </button>
