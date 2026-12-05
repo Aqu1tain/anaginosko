@@ -150,6 +150,20 @@ body {
   font-weight: 700;
 }
 
+/* Police du grec choisie par le lecteur (réglage Affichage). */
+[data-greek-font="didot"] {
+  --font-greek: var(--font-didot), var(--font-gentium), serif;
+  --font-gentium-accents: var(--font-didot);
+}
+[data-greek-font="neohellenic"] {
+  --font-greek: var(--font-neohellenic), var(--font-gentium), sans-serif;
+  --font-gentium-accents: var(--font-neohellenic);
+}
+[data-greek-font="noto"] {
+  --font-greek: var(--font-noto-sans), var(--font-gentium), sans-serif;
+  --font-gentium-accents: var(--font-noto-sans);
+}
+
 /* Bascule jour/nuit animée : le soleil se réduit, ses rayons se rétractent et
    tournent, un croissant se creuse via le masque. */
 .theme-icon {

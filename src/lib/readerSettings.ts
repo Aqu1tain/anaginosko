@@ -7,11 +7,44 @@ export type ReaderSettings = {
   senses: "first" | "all";
   article: boolean;
   analysis: boolean;
+  layers: string;
+  separators: boolean;
+  font: string;
   translit: "off" | "erasmien" | "restituee";
   translation: "off" | "verses" | "columns";
   annotations: boolean;
   textScale: number;
 };
+
+// Les lignes affichées sous chaque mot, dans l'ordre choisi, avec leur style.
+export type LayerId = "translit" | "gloss" | "analysis";
+export type LayerSize = "s" | "m" | "l";
+export type Layer = { id: LayerId; size: LayerSize; bold: boolean; italic: boolean };
+
+export const LAYER_LABEL: Record<LayerId, string> = { translit: "Prononciation", gloss: "Glose française", analysis: "Analyse grammaticale" };
+export const DEFAULT_LAYERS = "translit:m,gloss:m,analysis:s";
+
+/** « gloss:mb,translit:s » : l'ordre des lignes, leur taille, gras (b) et italique (i). */
+export function parseLayers(value: string): Layer[] {
+  const read = (text: string) =>
+    text.split(",").flatMap((part): Layer[] => {
+      const match = part.match(/^(translit|gloss|analysis):([sml])(b?)(i?)$/);
+      return match ? [{ id: match[1] as LayerId, size: match[2] as LayerSize, bold: !!match[3], italic: !!match[4] }] : [];
+    });
+  const layers = read(value).filter((layer, index, all) => all.findIndex((other) => other.id === layer.id) === index);
+  return [...layers, ...read(DEFAULT_LAYERS).filter((fallback) => !layers.some((layer) => layer.id === fallback.id))];
+}
+
+export const formatLayers = (layers: Layer[]) =>
+  layers.map((l) => `${l.id}:${l.size}${l.bold ? "b" : ""}${l.italic ? "i" : ""}`).join(",");
+
+export const GREEK_FONTS = [
+  { id: "gentium", label: "Classique" },
+  { id: "didot", label: "Didot" },
+  { id: "neohellenic", label: "Ronde" },
+  { id: "noto", label: "Linéale" },
+] as const;
+export type GreekFont = (typeof GREEK_FONTS)[number]["id"];
 
 export const DEFAULT_SETTINGS: ReaderSettings = {
   manuscript: false,
@@ -20,6 +53,9 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   senses: "first",
   article: false,
   analysis: false,
+  layers: DEFAULT_LAYERS,
+  separators: false,
+  font: "gentium",
   translit: "off",
   translation: "columns",
   annotations: true,
@@ -40,13 +76,13 @@ export const PRESETS: Preset[] = [
     id: "debutant",
     label: "Débutant",
     hint: "Glose et prononciation sous chaque mot",
-    settings: { interlinear: true, senses: "first", article: false, analysis: false, boldVerbs: false, translit: "erasmien", translation: "verses", annotations: true },
+    settings: { interlinear: true, senses: "first", article: false, analysis: false, separators: false, boldVerbs: false, translit: "erasmien", translation: "verses", annotations: true },
   },
   {
     id: "etude",
     label: "Étude",
     hint: "Tous les sens, l’analyse, les verbes en gras",
-    settings: { interlinear: true, senses: "all", article: true, analysis: true, boldVerbs: true, translit: "off", translation: "columns", annotations: true },
+    settings: { interlinear: true, senses: "all", article: true, analysis: true, separators: true, boldVerbs: true, translit: "off", translation: "columns", annotations: true },
   },
   {
     id: "immersion",

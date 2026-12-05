@@ -7,7 +7,19 @@ import { corpusById, parseRef } from "../data/corpus";
 import { usePersistentState } from "../hooks/usePersistentState";
 import { useInterlinear } from "../hooks/useInterlinear";
 import { useAccountSettings } from "../hooks/useAccountSettings";
-import { PRESETS, matchesPreset, type ReaderSettings } from "../lib/readerSettings";
+import {
+  DEFAULT_LAYERS,
+  GREEK_FONTS,
+  LAYER_LABEL,
+  PRESETS,
+  formatLayers,
+  matchesPreset,
+  parseLayers,
+  type Layer,
+  type LayerId,
+  type LayerSize,
+  type ReaderSettings,
+} from "../lib/readerSettings";
 import { useAnnotationMaps } from "../hooks/useAnnotationMaps";
 import { setLastRead } from "../lib/lastRead";
 import { useAuth } from "../hooks/useAuth";
@@ -106,12 +118,73 @@ const SCOPES: { id: AnnoScope; label: string }[] = [
 ];
 
 // Groupe de contrôle avec un mini label au-dessus.
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="border-t border-base-300/70 pt-3">
-      <h3 className="mb-1 text-xs font-medium text-base-content/70">{title}</h3>
+      <div className="mb-1 flex items-center justify-between gap-2">
+        <h3 className="text-xs font-medium text-base-content/70">{title}</h3>
+        {action}
+      </div>
       {children}
     </section>
+  );
+}
+
+const SIZES: [LayerSize, string, string][] = [
+  ["s", "Petite", "text-xs"],
+  ["m", "Moyenne", "text-sm"],
+  ["l", "Grande", "text-base"],
+];
+
+// Ordre et style d'une ligne affichée sous le mot.
+function LayerControls({
+  layer,
+  first,
+  last,
+  onMove,
+  onChange,
+}: {
+  layer: Layer;
+  first: boolean;
+  last: boolean;
+  onMove: (delta: number) => void;
+  onChange: (patch: Partial<Layer>) => void;
+}) {
+  const button = "grid h-10 w-10 place-items-center rounded-field text-sm transition-colors hover:bg-base-200 disabled:opacity-30 wide:h-8 wide:w-8";
+  const pressed = "bg-primary/10 text-primary";
+  return (
+    <div className="mb-1 flex items-center gap-0.5 pl-3" role="group" aria-label={`Style de la ligne ${LAYER_LABEL[layer.id]}`}>
+      <button type="button" onClick={() => onMove(-1)} disabled={first} aria-label="Monter" className={button}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </button>
+      <button type="button" onClick={() => onMove(1)} disabled={last} aria-label="Descendre" className={button}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <span className="mx-1 h-5 w-px bg-base-300" aria-hidden="true" />
+      {SIZES.map(([size, label, text]) => (
+        <button
+          key={size}
+          type="button"
+          onClick={() => onChange({ size })}
+          aria-pressed={layer.size === size}
+          aria-label={`Taille ${label.toLowerCase()}`}
+          className={`${button} ${text} ${layer.size === size ? pressed : ""}`}
+        >
+          A
+        </button>
+      ))}
+      <span className="mx-1 h-5 w-px bg-base-300" aria-hidden="true" />
+      <button type="button" onClick={() => onChange({ bold: !layer.bold })} aria-pressed={layer.bold} aria-label="Gras" className={`${button} font-bold ${layer.bold ? pressed : ""}`}>
+        G
+      </button>
+      <button type="button" onClick={() => onChange({ italic: !layer.italic })} aria-pressed={layer.italic} aria-label="Italique" className={`${button} font-serif italic ${layer.italic ? pressed : ""}`}>
+        I
+      </button>
+    </div>
   );
 }
 
@@ -176,6 +249,11 @@ export default function Reader({ text }: { text: Text }) {
   const [senses, setSenses] = usePersistentState<"first" | "all">("anaginosko:interlinear-senses", "first");
   const [glossArticle, setGlossArticle] = usePersistentState<boolean>("anaginosko:interlinear-article", false);
   const [showAnalysis, setShowAnalysis] = usePersistentState<boolean>("anaginosko:analysis", false);
+  const [layerSpec, setLayerSpec] = usePersistentState<string>("anaginosko:layers", DEFAULT_LAYERS);
+  const [separators, setSeparators] = usePersistentState<boolean>("anaginosko:separators", false);
+  const [font, setFont] = usePersistentState<string>("anaginosko:greek-font", "gentium");
+  const [customizing, setCustomizing] = useState(false);
+  const layers = useMemo(() => parseLayers(layerSpec), [layerSpec]);
   const [mode, setMode] = usePersistentState<TranslitMode>("anaginosko:translit", "off");
   const [translation, setTranslation] = usePersistentState<"off" | "verses" | "columns">("anaginosko:translation", "columns");
   const [showAnnotations, setShowAnnotations] = usePersistentState<boolean>("anaginosko:annotations", true);
@@ -190,6 +268,9 @@ export default function Reader({ text }: { text: Text }) {
     senses,
     article: glossArticle,
     analysis: showAnalysis,
+    layers: layerSpec,
+    separators,
+    font,
     translit: mode,
     translation,
     annotations: showAnnotations,
@@ -203,12 +284,28 @@ export default function Reader({ text }: { text: Text }) {
     if (next.senses !== undefined) setSenses(next.senses);
     if (next.article !== undefined) setGlossArticle(next.article);
     if (next.analysis !== undefined) setShowAnalysis(next.analysis);
+    if (next.layers !== undefined) setLayerSpec(next.layers);
+    if (next.separators !== undefined) setSeparators(next.separators);
+    if (next.font !== undefined) setFont(next.font);
     if (next.translit !== undefined) setMode(next.translit);
     if (next.translation !== undefined) setTranslation(next.translation);
     if (next.annotations !== undefined) setShowAnnotations(next.annotations);
     if (next.textScale !== undefined) setTextScale(next.textScale);
   };
   useAccountSettings(settings, applySettings);
+
+  const layerOn: Record<LayerId, boolean> = { translit: mode !== "off", gloss: showGlosses, analysis: showAnalysis };
+  const toggleLayer = (id: LayerId, on: boolean) => {
+    if (id === "gloss") setShowGlosses(on);
+    else if (id === "analysis") setShowAnalysis(on);
+    else setMode(!on ? "off" : text.translitErasmien || text.mots?.[0]?.erasmien ? "erasmien" : "restituee");
+  };
+  const updateLayers = (next: Layer[]) => setLayerSpec(formatLayers(next));
+  const moveLayer = (index: number, delta: number) => {
+    const next = [...layers];
+    next.splice(index + delta, 0, ...next.splice(index, 1));
+    updateLayers(next);
+  };
 
   // Panneau de réglages d'affichage, replié par défaut (US-1).
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -538,6 +635,9 @@ export default function Reader({ text }: { text: Text }) {
     boldVerbs,
     glossFor,
     showAnalysis,
+    layers,
+    separators,
+    font: font === "gentium" ? undefined : font,
     spanWords: maps?.spanWords,
     charSpots: maps?.charSpots,
     markers: maps?.markers,
@@ -637,27 +737,55 @@ export default function Reader({ text }: { text: Text }) {
               })}
             </div>
 
-            <Group title="Sous chaque mot">
-              <Toggle label="Glose française" checked={showGlosses} onChange={setShowGlosses} />
-              {showGlosses && (
-                <>
-                  <Toggle label="Tous les sens" checked={senses === "all"} onChange={(on) => setSenses(on ? "all" : "first")} nested />
-                  <Toggle label="Article glosé" checked={glossArticle} onChange={setGlossArticle} nested />
-                </>
-              )}
-              <Toggle label="Analyse grammaticale" checked={showAnalysis} onChange={setShowAnalysis} />
-              {(hasErasmien || hasRestituee) && (
-                <Choice
-                  label="Prononciation"
-                  value={mode}
-                  onChange={setMode}
-                  options={[
-                    ["off", "Aucune"],
-                    ...(hasErasmien ? ([["erasmien", "Érasmien"]] as [TranslitMode, string][]) : []),
-                    ...(hasRestituee ? ([["restituee", "Restituée"]] as [TranslitMode, string][]) : []),
-                  ]}
-                />
-              )}
+            <Group
+              title="Sous chaque mot"
+              action={
+                <button
+                  type="button"
+                  onClick={() => setCustomizing((on) => !on)}
+                  aria-pressed={customizing}
+                  className="-my-2 inline-flex min-h-11 items-center px-1 text-xs font-medium text-primary wide:min-h-8"
+                >
+                  {customizing ? "Terminer" : "Personnaliser"}
+                </button>
+              }
+            >
+              {layers.map((layer, index) => {
+                if (layer.id === "translit" && !hasErasmien && !hasRestituee) return null;
+                return (
+                  <div key={layer.id}>
+                    <Toggle label={LAYER_LABEL[layer.id]} checked={layerOn[layer.id]} onChange={(on) => toggleLayer(layer.id, on)} />
+                    {customizing && (
+                      <LayerControls
+                        layer={layer}
+                        first={index === 0}
+                        last={index === layers.length - 1}
+                        onMove={(delta) => moveLayer(index, delta)}
+                        onChange={(patch) => updateLayers(layers.map((l) => (l.id === layer.id ? { ...l, ...patch } : l)))}
+                      />
+                    )}
+                    {!customizing && layer.id === "gloss" && showGlosses && (
+                      <>
+                        <Toggle label="Tous les sens" checked={senses === "all"} onChange={(on) => setSenses(on ? "all" : "first")} nested />
+                        <Toggle label="Article glosé" checked={glossArticle} onChange={setGlossArticle} nested />
+                      </>
+                    )}
+                    {!customizing && layer.id === "translit" && mode !== "off" && hasErasmien && hasRestituee && (
+                      <Choice
+                        label="Système de prononciation"
+                        hideLabel
+                        value={mode}
+                        onChange={setMode}
+                        options={[
+                          ["erasmien", "Érasmien"],
+                          ["restituee", "Restituée"],
+                        ]}
+                      />
+                    )}
+                  </div>
+                );
+              })}
+              <Toggle label="Séparateurs entre les mots" checked={separators} onChange={setSeparators} />
             </Group>
 
             {hasFrench && (
@@ -677,6 +805,22 @@ export default function Reader({ text }: { text: Text }) {
             )}
 
             <Group title="Texte">
+              <div className="grid grid-cols-4 gap-1.5 py-1" role="group" aria-label="Police du grec">
+                {GREEK_FONTS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setFont(option.id)}
+                    aria-pressed={font === option.id}
+                    className={`flex min-h-14 flex-col items-center justify-center rounded-field border px-1 transition-colors ${font === option.id ? "border-primary bg-primary/10 text-primary" : "border-base-300 hover:bg-base-200"}`}
+                  >
+                    <span lang="grc" data-greek-font={option.id} className="font-greek text-xl leading-none">
+                      αω
+                    </span>
+                    <span className="mt-1 max-w-full truncate text-[0.6875rem]">{option.label}</span>
+                  </button>
+                ))}
+              </div>
               <Toggle label="Écriture manuscrite" checked={manuscript} onChange={setManuscript} />
               <Toggle label="Verbes en gras" checked={boldVerbs} onChange={setBoldVerbs} />
               <div className="flex min-h-11 items-center justify-between gap-3 text-sm wide:min-h-10">

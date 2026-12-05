@@ -10,6 +10,11 @@ import AnnotationMarker from "./AnnotationMarker";
 import Translit from "./Translit";
 import type { GlossLookup } from "../hooks/useInterlinear";
 import { caseOf, shortAnalysis } from "../lib/interlinear";
+import { DEFAULT_LAYERS, parseLayers, type Layer, type LayerId } from "../lib/readerSettings";
+
+const BASE_LAYERS = parseLayers(DEFAULT_LAYERS);
+const LAYER_SIZE = { s: "text-[0.4em]", m: "text-[0.5em]", l: "text-[0.6em]" };
+const LAYER_TONE: Record<LayerId, string> = { translit: "text-base-content/80", gloss: "text-base-content/75", analysis: "text-base-content/60" };
 
 export type TranslitMode = "off" | "erasmien" | "restituee";
 export type AnnoScope = "char" | "word" | "phrase";
@@ -24,6 +29,9 @@ function GreekText({
   boldVerbs = false,
   glossFor,
   showAnalysis = false,
+  layers = BASE_LAYERS,
+  separators = false,
+  font,
   verseOnly = null,
   verseLabel,
   highlightWord = null,
@@ -51,6 +59,12 @@ function GreekText({
   glossFor?: GlossLookup;
   /** Analyse grammaticale abrégée sous chaque mot. */
   showAnalysis?: boolean;
+  /** Ordre et style des lignes affichées sous le mot. */
+  layers?: Layer[];
+  /** Filet entre les mots, pour voir ce qui se rapporte à quoi. */
+  separators?: boolean;
+  /** Police du grec. */
+  font?: string;
   /** Ne rendre que les mots de ce verset (mode étude). */
   verseOnly?: number | null;
   /** Numéro affiché d'un verset quand il diffère du numéro interne (additions d'Esther). */
@@ -80,6 +94,9 @@ function GreekText({
   const tokens = useMemo(() => tokenizeText(text), [text]);
   // Interlinéaire = prononciation ou glose sous chaque mot (moderne ET manuscrit).
   const interlinear = translit !== "off" || !!glossFor || showAnalysis;
+  const shownLayers = layers.filter((layer) =>
+    layer.id === "translit" ? translit !== "off" : layer.id === "gloss" ? !!glossFor : showAnalysis,
+  );
 
   // Mots avec leur index de jeton d'origine (stable pour data-w / activate).
   const words = useMemo(() => {
@@ -300,6 +317,7 @@ function GreekText({
       onMouseDown={onMouseDown}
       onKeyDown={onKeyDown}
       style={{ fontSize }}
+      data-greek-font={font}
       className={`font-greek ${containerSpacing}`}
     >
       {shown.map(([w, token], idx) => {
@@ -334,31 +352,30 @@ function GreekText({
           const ov = pronOverrides.get(`${ctx.grec}:${translit}`);
           if (ov) tr = ov;
         }
+        const values: Record<LayerId, React.ReactNode> = {
+          translit: tr ? <Translit value={tr} stressedClass="text-accent" /> : null,
+          gloss,
+          analysis: parse || null,
+        };
+        const spacing = separators ? "border-l border-base-300 px-2" : manuscript ? "mr-1.5" : "mr-2.5";
         return (
-          <span
-            key={w}
-            className={`mb-2 inline-flex flex-col items-center align-top ${manuscript ? "mr-1.5" : "mr-2.5"}`}
-          >
+          <span key={w} className={`mb-2 inline-flex flex-col items-center align-top ${spacing}`}>
             <span className={wordCls}>
               {verseMark(w)}
               {glyphs}
               {markerFor(w)}
             </span>
-            {tr && (
-              <span className="mt-0.5 font-sans text-[0.5em] leading-tight text-base-content/80">
-                <Translit value={tr} stressedClass="text-accent" />
+            {/* Chaque ligne active garde sa place, même vide : les lignes restent alignées d'un mot à l'autre. */}
+            {shownLayers.map((layer) => (
+              <span
+                key={layer.id}
+                lang={layer.id === "translit" ? undefined : "fr"}
+                aria-hidden={layer.id === "translit" ? undefined : "true"}
+                className={`mt-0.5 whitespace-nowrap font-sans leading-tight ${LAYER_SIZE[layer.size]} ${LAYER_TONE[layer.id]}${layer.bold ? " font-semibold" : ""}${layer.italic ? " italic" : ""}`}
+              >
+                {values[layer.id] ?? "\u00a0"}
               </span>
-            )}
-            {gloss && (
-              <span lang="fr" aria-hidden="true" className="mt-0.5 whitespace-nowrap font-sans text-[0.5em] leading-tight text-base-content/75">
-                {gloss}
-              </span>
-            )}
-            {parse && (
-              <span lang="fr" aria-hidden="true" className="mt-0.5 whitespace-nowrap font-sans text-[0.4em] leading-tight text-base-content/60">
-                {parse}
-              </span>
-            )}
+            ))}
           </span>
         );
       })}
