@@ -1,6 +1,7 @@
 // Génère les gloses servies au lecteur, une par corpus :
 // public/interlinear/<corpus>.json = { gloses: { lemme: glose }, formes: { lemme: { critère: glose } } }
-// et public/interlinear/doutes.json, la liste des gloses à vérifier,
+// et public/interlinear/doutes.json, la liste des gloses à vérifier avec la
+// question posée au relecteur (data/interlinear/questions.tsv),
 // à partir de data/interlinear/gloses.tsv et formes.tsv. Hors de public/nt et
 // public/lxx : ces dossiers sont servis par nginx et ne suivent pas le déploiement.
 // Usage : node scripts/interlinear/build-public.mjs
@@ -36,6 +37,9 @@ for (const corpus of ["nt", "lxx"]) {
 }
 
 // Gloses laissées avec un doute par la rédaction : la liste de travail de la page de suivi.
-const doubts = all.filter((cells) => cells[4] === "1").map(([lemme, glose]) => ({ lemme, glose }));
+const questions = new Map(rows("data/interlinear/questions.tsv").map(([lemma, question]) => [lemma.normalize("NFC"), question]));
+const doubts = all
+  .filter((cells) => cells[4] === "1")
+  .map(([lemme, glose]) => ({ lemme, glose, question: questions.get(lemme.normalize("NFC")) }));
 writeFileSync(join(root, "public/interlinear/doutes.json"), JSON.stringify(doubts));
 console.log(`${doubts.length} gloses à vérifier`);

@@ -9,11 +9,23 @@ import { can, fetchRecentGlosses, saveGlossOverride, type RecentGloss } from "..
 const MAX_LENGTH = 24;
 const PAGE = 100;
 type Filter = "doubts" | "corrected" | "all";
-type Doubt = { lemme: string; glose: string };
+type Doubt = { lemme: string; glose: string; question?: string };
 
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-function Row({ lemma, gloss, corrected, onSaved }: { lemma: string; gloss: string; corrected: RecentGloss | null; onSaved: () => void }) {
+function Row({
+  lemma,
+  gloss,
+  question,
+  corrected,
+  onSaved,
+}: {
+  lemma: string;
+  gloss: string;
+  question?: string;
+  corrected: RecentGloss | null;
+  onSaved: () => void;
+}) {
   const [value, setValue] = useState(gloss);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,6 +72,7 @@ function Row({ lemma, gloss, corrected, onSaved }: { lemma: string; gloss: strin
           Rétablir
         </button>
       )}
+      {question && !corrected && <p className="w-full text-xs text-base-content/70">{question}</p>}
       {(corrected || error) && (
         <p className={`w-full text-xs ${error ? "text-error" : "text-base-content/70"}`}>
           {error ?? `Corrigée par ${corrected!.by} le ${new Date(corrected!.at).toLocaleDateString("fr-FR")}`}
@@ -94,6 +107,7 @@ export default function GlossAdmin() {
 
   const glosses = useMemo(() => ({ ...lxx?.gloses, ...nt?.gloses }), [nt, lxx]);
   const corrected = useMemo(() => new Map(recent.filter((r) => !r.form).map((r) => [r.lemma, r])), [recent]);
+  const questions = useMemo(() => new Map(doubts.map((d) => [d.lemme, d.question])), [doubts]);
 
   const rows = useMemo(() => {
     const needle = plain(query.trim());
@@ -147,7 +161,7 @@ export default function GlossAdmin() {
         <>
           <ul className="mt-4">
             {rows.slice(0, PAGE).map((lemma) => (
-              <Row key={lemma} lemma={lemma} gloss={glosses[lemma]} corrected={corrected.get(lemma) ?? null} onSaved={reload} />
+              <Row key={lemma} lemma={lemma} gloss={glosses[lemma]} question={questions.get(lemma)} corrected={corrected.get(lemma) ?? null} onSaved={reload} />
             ))}
           </ul>
           {rows.length > PAGE && (

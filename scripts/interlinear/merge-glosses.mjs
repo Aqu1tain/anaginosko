@@ -2,7 +2,10 @@
 // lecteur final en un seul fichier versionné.
 // Usage : node scripts/interlinear/merge-glosses.mjs <dossier de travail>
 // Lit <travail>/lots, /sorties, /revue et /reference, puis
-// data/interlinear/corrections.tsv (décisions humaines, toujours prioritaires).
+// data/interlinear/corrections.tsv (décisions humaines, toujours prioritaires)
+// data/interlinear/relus.tsv (gloses douteuses relues et confirmées : le doute
+// tombe, la glose et son origine restent) et data/interlinear/questions.tsv
+// (gloses qui attendent un arbitrage : le doute reste, avec la question posée).
 // Écrit data/interlinear/gloses.tsv : lemme, glose, origine, lot, doute (1 quand
 // le rédacteur n'était pas sûr et que personne n'a tranché depuis). L'origine dit
 // qui a eu le dernier mot : haiku (relu sans changement), opus (corrigé),
@@ -89,6 +92,15 @@ for (const [lemma, gloss] of rows(corrections)) {
   const known = glosses.get(key(lemma));
   set(lemma, gloss, "lecteur", known?.lot ?? "");
 }
+
+const mark = (file, doubt) => {
+  for (const [lemma] of rows(join(root, "data/interlinear", file))) {
+    const known = glosses.get(key(lemma));
+    if (known && !lemma.startsWith("#")) known.doubt = doubt;
+  }
+};
+mark("relus.tsv", "0");
+mark("questions.tsv", "1");
 
 const frequency = new Map(rows(join(work, "lemmes.tsv")).slice(1).map((cells) => [key(cells[1]), Number(cells[3]) + Number(cells[4])]));
 
