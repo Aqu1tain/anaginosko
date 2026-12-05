@@ -420,9 +420,46 @@ body {
   animation: view-in 0.28s ease both;
 }
 
+/* Texte en pleine largeur : il s'arrête avant le bouton Affichage, fixé à droite,
+   tant que ce bouton recouvre la zone de lecture. */
+@media (min-width: 75rem) {
+  .reader-spread {
+    padding-right: clamp(0px, 51rem - 50vw, 6.5rem);
+  }
+}
+
+/* Panneau Affichage : feuille montante sur mobile, apparition courte en grand
+   écran ; ses sous-pages entrent par le côté d'où elles viennent. */
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--page-from, 8px));
+  }
+}
+.animate-settings {
+  animation: sheet-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 75rem) {
+  .animate-settings {
+    transform-origin: top right;
+    animation: popover-in 0.14s ease-out;
+  }
+}
+.animate-page {
+  animation: page-in 0.16s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-sheet,
-  .animate-view {
+  .animate-view,
+  .animate-settings,
+  .animate-page {
     animation: none;
   }
 }

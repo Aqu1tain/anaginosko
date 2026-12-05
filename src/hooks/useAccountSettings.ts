@@ -27,6 +27,7 @@ export function useAccountSettings(settings: ReaderSettings, apply: (settings: P
   const { user } = useAuth();
   const userId = user?.id ?? null;
   const [loaded, setLoaded] = useState<number | null>(null);
+  const [state, setState] = useState<"saving" | "saved" | "error">("saved");
   const saved = useRef("");
   const applyRef = useRef(apply);
   applyRef.current = apply;
@@ -56,10 +57,18 @@ export function useAccountSettings(settings: ReaderSettings, apply: (settings: P
 
   useEffect(() => {
     if (userId === null || loaded !== userId || snapshot === saved.current) return;
+    setState("saving");
     const timer = setTimeout(() => {
       saved.current = snapshot;
-      updateMe({ preferences: { reader: JSON.parse(snapshot) } }).catch(() => {});
+      updateMe({ preferences: { reader: JSON.parse(snapshot) } })
+        .then(() => setState("saved"))
+        .catch(() => {
+          saved.current = "";
+          setState("error");
+        });
     }, SAVE_DELAY);
     return () => clearTimeout(timer);
   }, [snapshot, userId, loaded]);
+
+  return state;
 }

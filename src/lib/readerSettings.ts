@@ -14,6 +14,8 @@ export type ReaderSettings = {
   translation: "off" | "verses" | "columns";
   annotations: boolean;
   textScale: number;
+  // Largeur du texte en grand écran : « auto » s'élargit dès qu'une ligne s'affiche sous les mots.
+  width: "auto" | "column" | "full";
 };
 
 // Les lignes affichées sous chaque mot, dans l'ordre choisi, avec leur style.
@@ -60,6 +62,7 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   translation: "columns",
   annotations: true,
   textScale: 1,
+  width: "auto",
 };
 
 // Un préréglage fixe la façon de lire, pas l'écriture ni la taille du texte.
