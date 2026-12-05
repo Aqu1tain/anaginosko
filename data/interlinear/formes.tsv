@@ -1,0 +1,103 @@
+# Gloses par forme : lemme, critère, glose. Le critère est une forme grecque
+# exacte, le cas régi par une préposition (« +génitif »), ou des traits d'analyse
+# (« génitif pluriel »). Le plus précis l'emporte ; sans critère rempli, la glose
+# du lemme s'applique.
+ἐγώ	singulier	je, moi
+ἐγώ	nominatif singulier	je, moi
+ἐγώ	génitif singulier	de moi, mon
+ἐγώ	datif singulier	à moi
+ἐγώ	accusatif singulier	me, moi
+ἐγώ	pluriel	nous
+ἐγώ	génitif pluriel	de nous, notre
+ἐγώ	datif pluriel	à nous
+σύ	singulier	tu, toi
+σύ	nominatif singulier	tu, toi
+σύ	génitif singulier	de toi, ton
+σύ	datif singulier	à toi
+σύ	accusatif singulier	te, toi
+σύ	pluriel	vous
+σύ	génitif pluriel	de vous, votre
+σύ	datif pluriel	à vous
+αὐτός	nominatif masculin singulier	lui, lui-même
+αὐτός	nominatif féminin singulier	elle, elle-même
+αὐτός	nominatif neutre singulier	cela même
+αὐτός	génitif masculin singulier	de lui, son
+αὐτός	génitif féminin singulier	d’elle, son
+αὐτός	génitif neutre singulier	de cela, son
+αὐτός	datif masculin singulier	à lui
+αὐτός	datif féminin singulier	à elle
+αὐτός	datif neutre singulier	à cela
+αὐτός	accusatif masculin singulier	le, lui
+αὐτός	accusatif féminin singulier	la, elle
+αὐτός	accusatif neutre singulier	le, cela
+αὐτός	nominatif pluriel	eux, ils
+αὐτός	nominatif féminin pluriel	elles
+αὐτός	génitif pluriel	d’eux, leur
+αὐτός	datif pluriel	à eux
+αὐτός	accusatif pluriel	les, eux
+ὅς	nominatif	qui
+ὅς	accusatif	que
+ὅς	génitif	dont, de qui
+ὅς	datif	à qui
+οὗτος	masculin singulier	celui-ci, ce
+οὗτος	féminin singulier	celle-ci, cette
+οὗτος	neutre singulier	ceci, ce
+οὗτος	masculin pluriel	ceux-ci, ces
+οὗτος	féminin pluriel	celles-ci, ces
+οὗτος	neutre pluriel	ces choses, ces
+ἐκεῖνος	masculin singulier	celui-là, ce
+ἐκεῖνος	féminin singulier	celle-là, cette
+ἐκεῖνος	neutre singulier	cela
+ἐκεῖνος	pluriel	ceux-là, ces
+οὐδείς	neutre	rien
+μηδείς	neutre	rien
+πᾶς	singulier	tout, chaque
+πᾶς	pluriel	tous
+διά	+génitif	par, à travers
+διά	+accusatif	à cause de
+κατά	+génitif	contre
+κατά	+accusatif	selon
+μετά	+génitif	avec
+μετά	+accusatif	après
+ὑπό	+génitif	par
+ὑπό	+accusatif	sous
+περί	+génitif	au sujet de
+περί	+accusatif	autour de
+ὑπέρ	+génitif	pour
+ὑπέρ	+accusatif	au-dessus de
+παρά	+génitif	de la part de
+παρά	+datif	auprès de
+παρά	+accusatif	le long de, contre
+ἐπί	+génitif	sur
+ἐπί	+datif	sur, à cause de
+ἐπί	+accusatif	sur, vers
+πρός	+génitif	pour
+πρός	+datif	près de
+πρός	+accusatif	vers, auprès de
+εἰμί	εἰμί	suis
+εἰμί	εἰμι	suis
+εἰμί	εἶ	es
+εἰμί	ἐστίν	est
+εἰμί	ἐστιν	est
+εἰμί	ἐστί	est
+εἰμί	ἐστι	est
+εἰμί	ἔστιν	est
+εἰμί	ἐσμέν	sommes
+εἰμί	ἐσμεν	sommes
+εἰμί	ἐστέ	êtes
+εἰμί	ἐστε	êtes
+εἰμί	εἰσίν	sont
+εἰμί	εἰσιν	sont
+εἰμί	εἰσί	sont
+εἰμί	ἦν	était
+εἰμί	ἦσαν	étaient
+εἰμί	ἤμην	étais
+εἰμί	ἔσται	sera
+εἰμί	ἔσονται	seront
+εἰμί	εἶναι	être
+εἰμί	ὤν	étant
+δέω	δεῖ	il faut
+δέω	ἔδει	il fallait
+δέω	δέον	il faut
+δέω	δέῃ	il faut
+δέω	δεῖν	falloir

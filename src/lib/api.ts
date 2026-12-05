@@ -18,6 +18,8 @@ export type AuthUser = {
   email?: string;
   newsletter?: boolean;
   advent?: boolean;
+  /** Réglages gardés sur le compte (lecteur : `reader`). */
+  preferences?: Record<string, unknown> | null;
 };
 
 // Un compte a-t-il une permission ? Les comptes racine les ont toutes.
@@ -128,7 +130,7 @@ export async function logout(): Promise<void> {
 export const fetchMe = () => apiFetch<{ user: AuthUser }>("/me").then((d) => d.user);
 
 // Nom affiché du compte. L'e-mail ne se change pas ici : il sert à se connecter.
-export const updateMe = (patch: { displayName?: string; newsletter?: boolean }) =>
+export const updateMe = (patch: { displayName?: string; newsletter?: boolean; preferences?: Record<string, unknown> | null }) =>
   apiFetch<{ user: AuthUser }>("/me", { method: "PUT", body: JSON.stringify(patch) }).then((d) => d.user);
 
 // Suppression de son propre compte d'apprenant (refusée aux comptes de l'équipe).
@@ -371,7 +373,8 @@ export type ReportCategory =
   | "commentaire"
   | "definition"
   | "demande_note"
-  | "lecture";
+  | "lecture"
+  | "interlineaire";
 export type ReportStatus = "pending" | "in_progress" | "resolved" | "rejected";
 
 export type ReportInput = {
@@ -477,3 +480,19 @@ export const replyToMessage = (id: number, markdown: string) =>
   apiFetch<InboxMessage>(`/messages/inbox/${id}/reply`, { method: "POST", body: JSON.stringify({ markdown }) });
 export const setMessageRead = (id: number, read: boolean) =>
   apiFetch<InboxMessage>(`/messages/inbox/${id}`, { method: "PATCH", body: JSON.stringify({ read }) });
+
+// Interlinéaire : corrections de gloses faites sur le site. `form` vide = glose du
+// lemme ; sinon une forme grecque ou un critère d'analyse.
+export type GlossOverride = { lemma: string; form: string; gloss: string };
+export type GlossRevision = { gloss: string | null; by: string; at: string };
+export type RecentGloss = GlossOverride & { by: string; at: string };
+
+export const fetchGlossOverrides = () => apiFetch<{ glosses: GlossOverride[] }>("/glosses").then((r) => r.glosses);
+
+export const saveGlossOverride = (lemma: string, form: string, gloss: string | null) =>
+  apiFetch<{ ok: boolean; changed: boolean }>("/glosses", { method: "PUT", body: JSON.stringify({ lemma, form, gloss }) });
+
+export const fetchGlossHistory = (lemma: string, form = "") =>
+  apiFetch<{ revisions: GlossRevision[] }>(`/glosses/history?lemma=${encodeURIComponent(lemma)}&form=${encodeURIComponent(form)}`).then((r) => r.revisions);
+
+export const fetchRecentGlosses = () => apiFetch<{ glosses: RecentGloss[] }>("/glosses/recent").then((r) => r.glosses);

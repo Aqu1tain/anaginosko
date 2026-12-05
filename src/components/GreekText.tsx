@@ -8,6 +8,8 @@ import { useSheet } from "./SheetContext";
 import type { Annotation } from "../lib/api";
 import AnnotationMarker from "./AnnotationMarker";
 import Translit from "./Translit";
+import type { GlossLookup } from "../hooks/useInterlinear";
+import { caseOf, shortAnalysis } from "../lib/interlinear";
 
 export type TranslitMode = "off" | "erasmien" | "restituee";
 export type AnnoScope = "char" | "word" | "phrase";
@@ -20,6 +22,8 @@ function GreekText({
   translit = "off",
   manuscript = false,
   boldVerbs = false,
+  glossFor,
+  showAnalysis = false,
   verseOnly = null,
   verseLabel,
   highlightWord = null,
@@ -43,6 +47,10 @@ function GreekText({
   manuscript?: boolean;
   /** Verbes en gras, pour repérer la structure de la phrase. */
   boldVerbs?: boolean;
+  /** Glose française affichée sous chaque mot (interlinéaire). */
+  glossFor?: GlossLookup;
+  /** Analyse grammaticale abrégée sous chaque mot. */
+  showAnalysis?: boolean;
   /** Ne rendre que les mots de ce verset (mode étude). */
   verseOnly?: number | null;
   /** Numéro affiché d'un verset quand il diffère du numéro interne (additions d'Esther). */
@@ -70,8 +78,8 @@ function GreekText({
   const containerRef = useRef<HTMLDivElement>(null);
   const [flashW, setFlashW] = useState<number | null>(null);
   const tokens = useMemo(() => tokenizeText(text), [text]);
-  // Interlinéaire = prononciation sous chaque mot (moderne ET manuscrit).
-  const interlinear = translit !== "off";
+  // Interlinéaire = prononciation ou glose sous chaque mot (moderne ET manuscrit).
+  const interlinear = translit !== "off" || !!glossFor || showAnalysis;
 
   // Mots avec leur index de jeton d'origine (stable pour data-w / activate).
   const words = useMemo(() => {
@@ -314,7 +322,14 @@ function GreekText({
         }
 
         const ctx = token.word.context;
-        let tr = ctx ? (translit === "restituee" ? ctx.restituee : ctx.erasmien) : null;
+        let tr = ctx && translit !== "off" ? (translit === "restituee" ? ctx.restituee : ctx.erasmien) : null;
+        // Une préposition se glose d'après le cas du premier nom qui la suit.
+        const governed =
+          ctx?.nature === "Préposition" && glossFor
+            ? (shown.slice(idx + 1, idx + 5).map(([, next]) => caseOf(next.word.context)).find(Boolean) ?? null)
+            : null;
+        const gloss = ctx && glossFor ? glossFor(ctx, governed) : null;
+        const parse = ctx && showAnalysis ? shortAnalysis(ctx.morph) : "";
         if (ctx && pronOverrides) {
           const ov = pronOverrides.get(`${ctx.grec}:${translit}`);
           if (ov) tr = ov;
@@ -332,6 +347,16 @@ function GreekText({
             {tr && (
               <span className="mt-0.5 font-sans text-[0.5em] leading-tight text-base-content/80">
                 <Translit value={tr} stressedClass="text-accent" />
+              </span>
+            )}
+            {gloss && (
+              <span lang="fr" aria-hidden="true" className="mt-0.5 whitespace-nowrap font-sans text-[0.5em] leading-tight text-base-content/75">
+                {gloss}
+              </span>
+            )}
+            {parse && (
+              <span lang="fr" aria-hidden="true" className="mt-0.5 whitespace-nowrap font-sans text-[0.4em] leading-tight text-base-content/60">
+                {parse}
               </span>
             )}
           </span>

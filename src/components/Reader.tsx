@@ -5,6 +5,9 @@ import { createPortal } from "react-dom";
 import { type Text } from "../data/texts";
 import { corpusById, parseRef } from "../data/corpus";
 import { usePersistentState } from "../hooks/usePersistentState";
+import { useInterlinear } from "../hooks/useInterlinear";
+import { useAccountSettings } from "../hooks/useAccountSettings";
+import { PRESETS, matchesPreset, type ReaderSettings } from "../lib/readerSettings";
 import { useAnnotationMaps } from "../hooks/useAnnotationMaps";
 import { setLastRead } from "../lib/lastRead";
 import { useAuth } from "../hooks/useAuth";
@@ -103,34 +106,55 @@ const SCOPES: { id: AnnoScope; label: string }[] = [
 ];
 
 // Groupe de contrôle avec un mini label au-dessus.
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex w-full flex-col gap-1">
-      <span className="px-0.5 text-xs font-semibold uppercase tracking-wider text-base-content/70">
-        {label}
-      </span>
+    <section className="border-t border-base-300/70 pt-3">
+      <h3 className="mb-1 text-xs font-medium text-base-content/70">{title}</h3>
       {children}
-    </div>
+    </section>
   );
 }
 
-function Seg({
-  active,
-  onClick,
-  children,
+function Toggle({ label, checked, onChange, nested = false }: { label: string; checked: boolean; onChange: (on: boolean) => void; nested?: boolean }) {
+  return (
+    <label className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm wide:min-h-10 ${nested ? "pl-4 text-base-content/80" : ""}`}>
+      <span>{label}</span>
+      <input type="checkbox" className="toggle toggle-sm toggle-primary" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  );
+}
+
+// Choix entre deux ou trois valeurs : une barre discrète, l'option active en relief.
+function Choice<T extends string>({
+  label,
+  hideLabel = false,
+  value,
+  onChange,
+  options,
 }: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
+  label: string;
+  hideLabel?: boolean;
+  value: T;
+  onChange: (value: T) => void;
+  options: [T, string][];
 }) {
   return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={`btn join-item btn-sm sm:btn-md flex-1 whitespace-nowrap px-2 ${active ? "btn-primary" : "btn-outline border-base-300"}`}
-    >
-      {children}
-    </button>
+    <div className="py-1">
+      {!hideLabel && <div className="mb-1 text-sm">{label}</div>}
+      <div className="flex rounded-field bg-base-200 p-0.5" role="group" aria-label={label}>
+        {options.map(([id, text]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => onChange(id)}
+            aria-pressed={value === id}
+            className={`min-h-10 flex-1 rounded-[calc(var(--radius-field)-2px)] px-2 text-sm transition-colors ${value === id ? "bg-base-100 font-medium shadow-sm" : "text-base-content/70 hover:text-base-content"}`}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -148,12 +172,43 @@ export default function Reader({ text }: { text: Text }) {
   // (effectiveTranslation retombe sur « verses » sur mobile).
   const [manuscript, setManuscript] = usePersistentState<boolean>("anaginosko:manuscript", false);
   const [boldVerbs, setBoldVerbs] = usePersistentState<boolean>("anaginosko:bold-verbs", false);
+  const [showGlosses, setShowGlosses] = usePersistentState<boolean>("anaginosko:interlinear", false);
+  const [senses, setSenses] = usePersistentState<"first" | "all">("anaginosko:interlinear-senses", "first");
+  const [glossArticle, setGlossArticle] = usePersistentState<boolean>("anaginosko:interlinear-article", false);
+  const [showAnalysis, setShowAnalysis] = usePersistentState<boolean>("anaginosko:analysis", false);
   const [mode, setMode] = usePersistentState<TranslitMode>("anaginosko:translit", "off");
   const [translation, setTranslation] = usePersistentState<"off" | "verses" | "columns">("anaginosko:translation", "columns");
   const [showAnnotations, setShowAnnotations] = usePersistentState<boolean>("anaginosko:annotations", true);
   const [textScale, setTextScale] = usePersistentState<number>("anaginosko:textScale", 1);
   const adjustScale = (d: number) =>
     setTextScale((s) => Math.min(1.6, Math.max(0.8, Math.round((s + d) * 100) / 100)));
+
+  const settings: ReaderSettings = {
+    manuscript,
+    boldVerbs,
+    interlinear: showGlosses,
+    senses,
+    article: glossArticle,
+    analysis: showAnalysis,
+    translit: mode,
+    translation,
+    annotations: showAnnotations,
+    textScale,
+  };
+  // Applique un préréglage ou les réglages du compte : seuls les champs fournis changent.
+  const applySettings = (next: Partial<ReaderSettings>) => {
+    if (next.manuscript !== undefined) setManuscript(next.manuscript);
+    if (next.boldVerbs !== undefined) setBoldVerbs(next.boldVerbs);
+    if (next.interlinear !== undefined) setShowGlosses(next.interlinear);
+    if (next.senses !== undefined) setSenses(next.senses);
+    if (next.article !== undefined) setGlossArticle(next.article);
+    if (next.analysis !== undefined) setShowAnalysis(next.analysis);
+    if (next.translit !== undefined) setMode(next.translit);
+    if (next.translation !== undefined) setTranslation(next.translation);
+    if (next.annotations !== undefined) setShowAnnotations(next.annotations);
+    if (next.textScale !== undefined) setTextScale(next.textScale);
+  };
+  useAccountSettings(settings, applySettings);
 
   // Panneau de réglages d'affichage, replié par défaut (US-1).
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -323,6 +378,7 @@ export default function Reader({ text }: { text: Text }) {
   const parsedRef = useMemo(() => parseRef(text.id), [text.id]);
   const corpus = parsedRef ? corpusById(parsedRef.corpus) : null;
   const isLxx = corpus?.id === "lxx";
+  const glossFor = useInterlinear(corpus?.dataPrefix, showGlosses, { senses, article: glossArticle });
   const greekVerses = useMemo(
     () =>
       [...new Set((text.mots ?? []).map((m) => m.verse).filter((v): v is number => v != null))].sort(
@@ -480,6 +536,8 @@ export default function Reader({ text }: { text: Text }) {
 
   const greekProps = {
     boldVerbs,
+    glossFor,
+    showAnalysis,
     spanWords: maps?.spanWords,
     charSpots: maps?.charSpots,
     markers: maps?.markers,
@@ -561,120 +619,112 @@ export default function Reader({ text }: { text: Text }) {
           </div>
 
           <div className="flex flex-col gap-3">
-        <Field label="Écriture">
-          <div className="join w-full">
-            <Seg active={!manuscript} onClick={() => setManuscript(false)}>
-              Minuscules
-            </Seg>
-            <Seg active={manuscript} onClick={() => setManuscript(true)}>
-              Manuscrit
-            </Seg>
-          </div>
-        </Field>
+            <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="Préréglages">
+              {PRESETS.map((preset) => {
+                const active = matchesPreset(settings, preset);
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => applySettings(preset.settings)}
+                    aria-pressed={active}
+                    title={preset.hint}
+                    className={`min-h-11 rounded-field border px-1 text-[0.8125rem] font-medium transition-colors wide:min-h-10 ${active ? "border-primary bg-primary/10 text-primary" : "border-base-300 hover:bg-base-200"}`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
 
-        <Field label="Verbes">
-          <div className="join w-full">
-            <Seg active={!boldVerbs} onClick={() => setBoldVerbs(false)}>
-              Normaux
-            </Seg>
-            <Seg active={boldVerbs} onClick={() => setBoldVerbs(true)}>
-              En gras
-            </Seg>
-          </div>
-        </Field>
-
-        {(hasErasmien || hasRestituee) && (
-          <Field label="Prononciation">
-            <div className="join w-full">
-              <Seg active={mode === "off"} onClick={() => setMode("off")}>
-                Aucune
-              </Seg>
-              {hasErasmien && (
-                <Seg active={mode === "erasmien"} onClick={() => setMode("erasmien")}>
-                  Érasmien
-                </Seg>
+            <Group title="Sous chaque mot">
+              <Toggle label="Glose française" checked={showGlosses} onChange={setShowGlosses} />
+              {showGlosses && (
+                <>
+                  <Toggle label="Tous les sens" checked={senses === "all"} onChange={(on) => setSenses(on ? "all" : "first")} nested />
+                  <Toggle label="Article glosé" checked={glossArticle} onChange={setGlossArticle} nested />
+                </>
               )}
-              {hasRestituee && (
-                <Seg active={mode === "restituee"} onClick={() => setMode("restituee")}>
-                  Restituée
-                </Seg>
+              <Toggle label="Analyse grammaticale" checked={showAnalysis} onChange={setShowAnalysis} />
+              {(hasErasmien || hasRestituee) && (
+                <Choice
+                  label="Prononciation"
+                  value={mode}
+                  onChange={setMode}
+                  options={[
+                    ["off", "Aucune"],
+                    ...(hasErasmien ? ([["erasmien", "Érasmien"]] as [TranslitMode, string][]) : []),
+                    ...(hasRestituee ? ([["restituee", "Restituée"]] as [TranslitMode, string][]) : []),
+                  ]}
+                />
               )}
-            </div>
-          </Field>
-        )}
+            </Group>
 
-        {hasFrench && (
-          <Field label="Traduction">
-            <div className="join w-full" role="group" aria-label="Traduction">
-              {(
-                [
-                  ["off", "Aucune"],
-                  ["verses", "Versets"],
-                  ...(colsAvailable ? [["columns", "Colonnes"]] : []),
-                ] as ["off" | "verses" | "columns", string][]
-              ).map(([val, label]) => (
-                <button
-                  key={val}
-                  onClick={() => setTranslation(val)}
-                  aria-pressed={effectiveTranslation === val}
-                  className={`btn join-item btn-sm sm:btn-md flex-1 whitespace-nowrap px-2 ${effectiveTranslation === val ? "btn-primary" : "btn-outline border-base-300"}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </Field>
-        )}
-
-        <Field label="Annotations">
-          <div className="flex flex-col gap-2">
-            <div className="join w-full">
-              <Seg active={!showAnnotations} onClick={() => setShowAnnotations(false)}>
-                Cacher
-              </Seg>
-              <Seg active={showAnnotations} onClick={() => setShowAnnotations(true)}>
-                Afficher
-              </Seg>
-            </div>
-            {canAnnotate && (
-              <button
-                onClick={() => setAnnotateMode((v) => !v)}
-                aria-pressed={annotateMode}
-                className={`btn btn-sm sm:btn-md w-full ${annotateMode ? "btn-accent" : "btn-outline border-base-300"}`}
-              >
-                {annotateMode ? "Quitter l’annotation" : "Annoter"}
-              </button>
+            {hasFrench && (
+              <Group title="Traduction">
+                <Choice
+                  label="Traduction"
+                  hideLabel
+                  value={effectiveTranslation}
+                  onChange={setTranslation}
+                  options={[
+                    ["off", "Aucune"],
+                    ["verses", "Versets"],
+                    ...(colsAvailable ? ([["columns", "Colonnes"]] as ["columns", string][]) : []),
+                  ]}
+                />
+              </Group>
             )}
-          </div>
-        </Field>
 
-        <Field label="Taille">
-          <div className="join w-full" role="group" aria-label="Taille du texte">
-            <button
-              onClick={() => adjustScale(-0.1)}
-              disabled={textScale <= 0.8}
-              aria-label="Réduire le texte"
-              className="btn join-item btn-sm sm:btn-md btn-outline border-base-300 flex-1"
-            >
-              <span className="text-xs font-semibold">A</span>
-            </button>
-            <button
-              onClick={() => setTextScale(1)}
-              aria-label="Taille par défaut"
-              className="btn join-item btn-sm sm:btn-md btn-outline border-base-300 tabular-nums text-xs flex-1"
-            >
-              {Math.round(textScale * 100)}%
-            </button>
-            <button
-              onClick={() => adjustScale(0.1)}
-              disabled={textScale >= 1.6}
-              aria-label="Agrandir le texte"
-              className="btn join-item btn-sm sm:btn-md btn-outline border-base-300 flex-1"
-            >
-              <span className="text-lg font-semibold">A</span>
-            </button>
-          </div>
-        </Field>
+            <Group title="Texte">
+              <Toggle label="Écriture manuscrite" checked={manuscript} onChange={setManuscript} />
+              <Toggle label="Verbes en gras" checked={boldVerbs} onChange={setBoldVerbs} />
+              <div className="flex min-h-11 items-center justify-between gap-3 text-sm wide:min-h-10">
+                <span>Taille</span>
+                <div className="flex items-center gap-1" role="group" aria-label="Taille du texte">
+                  <button
+                    type="button"
+                    onClick={() => adjustScale(-0.1)}
+                    disabled={textScale <= 0.8}
+                    aria-label="Réduire le texte"
+                    className="btn btn-ghost btn-sm btn-square h-11 w-11 text-xs font-semibold wide:h-8 wide:w-8"
+                  >
+                    A
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTextScale(1)}
+                    aria-label="Taille par défaut"
+                    className="btn btn-ghost btn-sm h-11 w-14 px-0 text-xs tabular-nums wide:h-8"
+                  >
+                    {Math.round(textScale * 100)} %
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => adjustScale(0.1)}
+                    disabled={textScale >= 1.6}
+                    aria-label="Agrandir le texte"
+                    className="btn btn-ghost btn-sm btn-square h-11 w-11 text-lg font-semibold wide:h-8 wide:w-8"
+                  >
+                    A
+                  </button>
+                </div>
+              </div>
+            </Group>
+
+            <Group title="Annotations">
+              <Toggle label="Afficher les annotations" checked={showAnnotations} onChange={setShowAnnotations} />
+              {canAnnotate && (
+                <button
+                  type="button"
+                  onClick={() => setAnnotateMode((v) => !v)}
+                  aria-pressed={annotateMode}
+                  className={`btn btn-sm mt-1 h-11 w-full wide:h-8 ${annotateMode ? "btn-accent" : "btn-outline border-base-300"}`}
+                >
+                  {annotateMode ? "Quitter l’annotation" : "Annoter"}
+                </button>
+              )}
+            </Group>
 
             <button
               type="button"
@@ -682,7 +732,7 @@ export default function Reader({ text }: { text: Text }) {
                 setTipSeen(false);
                 setSettingsOpen(false);
               }}
-              className="mt-1 self-start text-xs font-medium text-base-content/80 underline-offset-2 hover:underline"
+              className="inline-flex min-h-11 items-center self-start text-xs font-medium text-base-content/80 underline-offset-2 hover:underline wide:min-h-8"
             >
               Revoir le tutoriel
             </button>
