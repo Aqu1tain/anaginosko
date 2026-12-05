@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { type Text } from "../data/texts";
 import { corpusById, parseRef } from "../data/corpus";
 import { usePersistentState } from "../hooks/usePersistentState";
+import { useInterlinear } from "../hooks/useInterlinear";
 import { useAnnotationMaps } from "../hooks/useAnnotationMaps";
 import { setLastRead } from "../lib/lastRead";
 import { useAuth } from "../hooks/useAuth";
@@ -148,6 +149,7 @@ export default function Reader({ text }: { text: Text }) {
   // (effectiveTranslation retombe sur « verses » sur mobile).
   const [manuscript, setManuscript] = usePersistentState<boolean>("anaginosko:manuscript", false);
   const [boldVerbs, setBoldVerbs] = usePersistentState<boolean>("anaginosko:bold-verbs", false);
+  const [showGlosses, setShowGlosses] = usePersistentState<boolean>("anaginosko:interlinear", false);
   const [mode, setMode] = usePersistentState<TranslitMode>("anaginosko:translit", "off");
   const [translation, setTranslation] = usePersistentState<"off" | "verses" | "columns">("anaginosko:translation", "columns");
   const [showAnnotations, setShowAnnotations] = usePersistentState<boolean>("anaginosko:annotations", true);
@@ -323,6 +325,7 @@ export default function Reader({ text }: { text: Text }) {
   const parsedRef = useMemo(() => parseRef(text.id), [text.id]);
   const corpus = parsedRef ? corpusById(parsedRef.corpus) : null;
   const isLxx = corpus?.id === "lxx";
+  const glossFor = useInterlinear(corpus?.dataPrefix, showGlosses);
   const greekVerses = useMemo(
     () =>
       [...new Set((text.mots ?? []).map((m) => m.verse).filter((v): v is number => v != null))].sort(
@@ -480,6 +483,7 @@ export default function Reader({ text }: { text: Text }) {
 
   const greekProps = {
     boldVerbs,
+    glossFor,
     spanWords: maps?.spanWords,
     charSpots: maps?.charSpots,
     markers: maps?.markers,
@@ -579,6 +583,17 @@ export default function Reader({ text }: { text: Text }) {
             </Seg>
             <Seg active={boldVerbs} onClick={() => setBoldVerbs(true)}>
               En gras
+            </Seg>
+          </div>
+        </Field>
+
+        <Field label="Interlinéaire">
+          <div className="join w-full">
+            <Seg active={!showGlosses} onClick={() => setShowGlosses(false)}>
+              Cacher
+            </Seg>
+            <Seg active={showGlosses} onClick={() => setShowGlosses(true)}>
+              Afficher
             </Seg>
           </div>
         </Field>
