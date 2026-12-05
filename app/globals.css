@@ -308,7 +308,8 @@ body {
 
 /* Colonne de lecture : centrée, étroite (42rem) en lecture simple, élargie
    (64rem) en mode colonnes. Le lecteur pose data-cols sur .reading-page ; ainsi
-   le fil d'Ariane et la nav (rendus hors du lecteur) suivent la même largeur. */
+   la nav du bas (rendue hors du lecteur) suit la même largeur. Le fil d'Ariane
+   et le sélecteur de chapitre gardent une place fixe, hors de cette colonne. */
 .reading-col {
   margin-inline: auto;
   max-width: 42rem;

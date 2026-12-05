@@ -287,7 +287,8 @@ export async function ChapterScreen({
         ))}
         {frenchBlock ? <p lang="fr">{frenchBlock}</p> : null}
       </section>
-      <div className="reading-col flex flex-wrap items-center gap-x-4 gap-y-1">
+      {/* Largeur fixe, indépendante du mode de lecture : la barre ne bouge pas quand le texte s'élargit. */}
+      <div className="mx-auto flex max-w-[42rem] flex-wrap items-center gap-x-4 gap-y-1 wide:justify-center">
         <Breadcrumb
           items={[
             { label: "Accueil", href: "/", home: true },
