@@ -1,0 +1,204 @@
+{
+  "note": "Analyses morphologiques de la Septante corrigées à la main : la morphologie automatique (CCAT) se trompe sur des temps, des voix et des accords que seul le contexte tranche. Appliqué à chaque build par scripts/apply-morph-overrides.mjs.",
+  "rules": [
+    {
+      "ref": "isa:1:6",
+      "form": "καταδέσμους",
+      "morph": "accusatif masculin pluriel",
+      "note": "κατάδεσμος est masculin",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:7",
+      "form": "ἠρήμωται",
+      "morph": "3ᵉ pers. singulier, parfait indicatif passif",
+      "note": "parfait de ἐρημόω, donné comme aoriste moyen",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:7",
+      "form": "πυρίκαυστοι",
+      "morph": "nominatif féminin pluriel",
+      "note": "s'accorde avec πόλεις",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:9",
+      "form": "Σοδομα",
+      "morph": "nominatif neutre pluriel",
+      "note": "τὰ Σόδομα, attribut de ἐγενήθημεν",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:9",
+      "form": "Γομορρα",
+      "morph": "nominatif féminin singulier",
+      "note": "comparaison au nominatif",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:10",
+      "form": "Σοδομων",
+      "morph": "génitif neutre pluriel",
+      "note": "génitif de τὰ Σόδομα",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:11",
+      "form": "πλῆθος",
+      "morph": "nominatif neutre singulier",
+      "note": "τὸ πλῆθος est neutre",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:11",
+      "form": "πλήρης",
+      "morph": "nominatif masculin singulier",
+      "note": "c'est le Seigneur qui parle",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:13",
+      "form": "θυμίαμα",
+      "morph": "nominatif neutre singulier",
+      "note": "sujet de ἐστιν",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:13",
+      "form": "σάββατα",
+      "morph": "accusatif neutre pluriel",
+      "note": "complément de ἀνέχομαι",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:15",
+      "form": "πλήρεις",
+      "morph": "nominatif féminin pluriel",
+      "note": "s'accorde avec χεῖρες",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:17",
+      "form": "ῥύσασθε",
+      "morph": "2ᵉ pers. pluriel, aoriste impératif moyen",
+      "note": "aoriste moyen de ῥύομαι, donné comme passif",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:17",
+      "form": "καλὸν",
+      "morph": "accusatif neutre singulier",
+      "note": "neutre substantivé : faire le bien",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:18",
+      "form": "διελεγχθῶμεν",
+      "morph": "1ʳᵉ pers. pluriel, aoriste subjonctif passif",
+      "note": "aoriste passif, donné comme actif",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:18",
+      "form": "ὦσιν",
+      "morph": "3ᵉ pers. pluriel, présent subjonctif actif",
+      "note": "εἰμί n'a pas d'aoriste",
+      "by": "Anaginosko",
+      "occurrence": 1
+    },
+    {
+      "ref": "isa:1:18",
+      "form": "κόκκινον",
+      "morph": "nominatif neutre singulier",
+      "note": "neutre substantivé : l'écarlate",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:21",
+      "form": "πλήρης",
+      "morph": "nominatif féminin singulier",
+      "note": "s'accorde avec πόλις",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:22",
+      "form": "ἀδόκιμον",
+      "morph": "nominatif neutre singulier",
+      "note": "s'accorde avec ἀργύριον",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:25",
+      "form": "ἀπολέσω",
+      "morph": "1ʳᵉ pers. singulier, futur indicatif actif",
+      "note": "futur dans une suite de futurs, donné comme subjonctif aoriste",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:25",
+      "form": "καθαρόν",
+      "morph": "accusatif neutre singulier",
+      "note": "neutre substantivé après εἰς",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:26",
+      "form": "πρότερον",
+      "morph": "accusatif neutre singulier",
+      "note": "τὸ πρότερον, emploi adverbial",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:26",
+      "form": "Σιων",
+      "morph": "nominatif féminin singulier",
+      "note": "apposition à μητρόπολις",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:29",
+      "form": "ἠβούλοντο",
+      "morph": "3ᵉ pers. pluriel, imparfait indicatif moyen",
+      "note": "imparfait de βούλομαι, donné comme aoriste",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:30",
+      "form": "ὕδωρ",
+      "morph": "accusatif neutre singulier",
+      "note": "complément de ἔχων",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:31",
+      "form": "σβέσων",
+      "morph": "participe futur actif, nominatif masculin singulier",
+      "note": "participe futur de σβέννυμι, donné comme présent",
+      "by": "Anaginosko"
+    },
+    {
+      "ref": "isa:1:31",
+      "form": "αὐτῶν",
+      "morph": "génitif masculin pluriel",
+      "note": "renvoie aux impies",
+      "by": "Anaginosko",
+      "occurrence": 1
+    },
+    {
+      "ref": "isa:1:31",
+      "form": "αὐτῶν",
+      "morph": "génitif masculin pluriel",
+      "note": "renvoie aux impies",
+      "by": "Anaginosko",
+      "occurrence": 2
+    },
+    {
+      "ref": "isa:1:31",
+      "form": "σπινθῆρες",
+      "morph": "nominatif masculin pluriel",
+      "note": "σπινθήρ est masculin, attribut après ὡς",
+      "by": "Anaginosko"
+    }
+  ]
+}
