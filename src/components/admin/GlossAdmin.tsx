@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { LXX, NT } from "../../data/corpus";
 import { useAuth } from "../../hooks/useAuth";
 import { applyGlossOverride, useInterlinearData } from "../../hooks/useInterlinear";
 import { can, fetchRecentGlosses, saveGlossOverride, type RecentGloss } from "../../lib/api";
@@ -16,12 +17,16 @@ const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toL
 function Row({
   lemma,
   gloss,
+  concordance,
   question,
   corrected,
   onSaved,
 }: {
   lemma: string;
   gloss: string;
+  // Concordance où le lemme a sa fiche : un mot propre à la Septante n'en a pas
+  // dans celle du Nouveau Testament.
+  concordance: string;
   question?: string;
   corrected: RecentGloss | null;
   onSaved: () => void;
@@ -49,7 +54,7 @@ function Row({
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-base-300/70 py-2.5">
       <Link
-        href={`/concordance/${encodeURIComponent(lemma)}`}
+        href={`${concordance}/${encodeURIComponent(lemma)}`}
         target="_blank"
         lang="grc"
         title="Voir les occurrences"
@@ -161,7 +166,15 @@ export default function GlossAdmin() {
         <>
           <ul className="mt-4">
             {rows.slice(0, PAGE).map((lemma) => (
-              <Row key={lemma} lemma={lemma} gloss={glosses[lemma]} question={questions.get(lemma)} corrected={corrected.get(lemma) ?? null} onSaved={reload} />
+              <Row
+                key={lemma}
+                lemma={lemma}
+                gloss={glosses[lemma]}
+                concordance={(nt?.gloses[lemma] === undefined ? LXX : NT).concordanceBase}
+                question={questions.get(lemma)}
+                corrected={corrected.get(lemma) ?? null}
+                onSaved={reload}
+              />
             ))}
           </ul>
           {rows.length > PAGE && (
