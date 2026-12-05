@@ -127,6 +127,8 @@ export default function TopBar({ dark, onToggleTheme }: { dark: boolean; onToggl
         </div>
 
         <div className="flex items-center gap-1">
+          {/* Outils de la page en cours (bouton Affichage du lecteur), en grand écran. */}
+          <div id="topbar-tools" className="contents" />
           <a
             href="https://fr.tipeee.com/anaginosko"
             target="_blank"

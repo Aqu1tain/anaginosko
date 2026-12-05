@@ -136,7 +136,7 @@ export default function Reader({ text }: { text: Text }) {
   const [width, setWidth] = usePersistentState<ReaderSettings["width"]>("anaginosko:width", "auto", settingsStore);
   // En grand écran, le texte quitte sa colonne quand des lignes s'affichent sous les mots.
   const spread = width === "full" || (width !== "column" && (mode !== "off" || showGlosses || showAnalysis));
-  const column = spread ? "reader-spread" : "max-w-2xl";
+  const column = spread ? "" : "max-w-2xl";
   const settings: ReaderSettings = {
     manuscript,
     boldVerbs,
@@ -175,6 +175,16 @@ export default function Reader({ text }: { text: Text }) {
   // Panneau de réglages d'affichage, replié par défaut (US-1).
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
+  // En grand écran, le bouton Affichage se range dans la barre du haut : il ne
+  // recouvre jamais le texte. Ailleurs (mobile, page intégrée) il flotte en bas.
+  const [toolSlot, setToolSlot] = useState<HTMLElement | null | undefined>(undefined);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 75rem)");
+    const update = () => setToolSlot(wide.matches ? document.getElementById("topbar-tools") : null);
+    update();
+    wide.addEventListener("change", update);
+    return () => wide.removeEventListener("change", update);
+  }, []);
   // À la fermeture, le focus revient sur le bouton qui a ouvert le panneau.
   const settingsTrigger = useRef<HTMLButtonElement>(null);
   const settingsWereOpen = useRef(false);
@@ -547,22 +557,29 @@ export default function Reader({ text }: { text: Text }) {
     : "";
   const phraseNeedsEnd = sel?.scope === "phrase" && sel.anchorW === sel.headW;
 
+  const settingsButton = (className: string) => (
+    <button
+      ref={settingsTrigger}
+      type="button"
+      onClick={() => setSettingsOpen(true)}
+      aria-haspopup="dialog"
+      aria-expanded={settingsOpen}
+      aria-controls="reader-settings"
+      className={className}
+    >
+      <SlidersIcon />
+      <span className="font-medium">Affichage</span>
+    </button>
+  );
+
   return (
     <article ref={rootRef}>
-      {!settingsOpen && !annotateMode && (
-        <button
-          ref={settingsTrigger}
-          type="button"
-          onClick={() => setSettingsOpen(true)}
-          aria-haspopup="dialog"
-          aria-expanded={settingsOpen}
-          aria-controls="reader-settings"
-          className="btn btn-sm fixed right-3 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 gap-1.5 rounded-full border-base-300 bg-base-100/95 shadow-md backdrop-blur-md wide:top-[calc(5rem+var(--banner-h,0px))] wide:right-[calc(1rem+var(--study-panel-w))] wide:transition-[right] wide:bottom-auto"
-        >
-          <SlidersIcon />
-          <span className="font-medium">Affichage</span>
-        </button>
-      )}
+      {toolSlot
+        ? !annotateMode && createPortal(settingsButton("btn btn-ghost btn-sm gap-1.5 px-2"), toolSlot)
+        : toolSlot === null &&
+          !settingsOpen &&
+          !annotateMode &&
+          settingsButton("btn btn-sm fixed right-3 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 gap-1.5 rounded-full border-base-300 bg-base-100/95 shadow-md backdrop-blur-md")}
 
       <DisplayPanel
         open={settingsOpen}
@@ -662,7 +679,7 @@ export default function Reader({ text }: { text: Text }) {
         // Côte à côte : grec | français, alignés par verset. Sous 640px, dégrade
         // en colonne unique empilée (interligne) pour rester lisible (US-6). Sur
         // desktop, profite de la largeur (les deux colonnes respirent).
-        <div className={`mt-5 mx-auto ${spread ? "reader-spread" : "wide:max-w-5xl"}`}>
+        <div className={`mt-5 mx-auto ${spread ? "" : "wide:max-w-5xl"}`}>
           {chapterLead}
           {verses.map((v) =>
             verseRow(

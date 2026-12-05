@@ -420,14 +420,6 @@ body {
   animation: view-in 0.28s ease both;
 }
 
-/* Texte en pleine largeur : il s'arrête avant le bouton Affichage, fixé à droite,
-   tant que ce bouton recouvre la zone de lecture. */
-@media (min-width: 75rem) {
-  .reader-spread {
-    padding-right: clamp(0px, 51rem - 50vw, 6.5rem);
-  }
-}
-
 /* Panneau Affichage : feuille montante sur mobile, apparition courte en grand
    écran ; ses sous-pages entrent par le côté d'où elles viennent. */
 @keyframes popover-in {
