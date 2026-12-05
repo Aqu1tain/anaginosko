@@ -40,6 +40,33 @@ Six passes Haiku : un lot de 200, le même mélangé, quatre lots de 50.
 | Une expression coupée par une virgule devient deux faux sens | « soi, même », « ne, pas » | consigne 10 |
 | Un mot translittéré garde sa forme française | ἀμήν « amen » | consigne 11 |
 
+## Lot 01 (400 lemmes fréquents) et échantillon de 200 mots rares
+
+Rédaction Haiku, relecture Opus de toutes les gloses.
+
+| | Fréquents | Rares |
+| --- | --- | --- |
+| Gloses corrigées | 79 sur 400 | 40 sur 200 |
+| Premier sens faux ou trompeur | 9 (2 %) | 18 (9 %) |
+| Corrections signalées d'avance (doute ou contrôle) | 7 sur 79 | 16 sur 40 |
+
+Les mots rares sont plus souvent faux que les fréquents : leurs preuves tiennent
+à un ou deux versets. Le doute déclaré et le contrôle ne prédisent pas les
+corrections : on ne peut pas choisir d'avance quoi relire.
+
+| Règle | Exemple | Où |
+| --- | --- | --- |
+| Un mot ne prend pas le sens d'une locution où il figure | πρόσωπον « face », pas « devant » ; μέσος « milieu » | consigne 12 |
+| Le sens du mot, pas une traduction vieillie ou interprétative | σπέρμα « descendance, semence » ; ᾅδης « séjour des morts » | consigne 13 |
+| Pas de mot français devenu ambigu | ἐναγκαλίζομαι : « embrasser » se lit « donner un baiser » | consigne 13 |
+| Verbe intransitif ou moyen : forme pronominale | καθίζω « s’asseoir », ἀφίστημι « s’éloigner » | consigne 14 |
+| Un composé a son sens propre | ἐπιγινώσκω « reconnaître », ἀμπελών « vignoble » | consigne 15 |
+| Une forme figée très fréquente donne son sens | ἱερός « temple, sacré », χαίρω « se réjouir, salut » | consigne 16 |
+| Un sens du NT ne doit pas manquer, même rare | βασκαίνω « envier, ensorceler », ὄρνις « oiseau, poule » | consigne 17 |
+| Un nom propre que le mot désigne ne suffit pas seul | ἀλλόφυλος « philistin, d’autre race » | relecture |
+| Mot rare : un mot à 100 % dans les preuves peut traduire un voisin | ψίθυρος : « fourbe » rendait δίγλωσσος | consigne (préambule du lot) |
+| Deux lemmes avec le même premier sens sont signalés avant livraison | θυμός et ὀργή « colère », ἔτος et ἐνιαυτός « année » | contrôle (à la fusion) |
+
 ## Gloses par forme
 
 Quand un lemme regroupe des formes que le français ne peut pas rendre par un
@@ -80,3 +107,15 @@ Choix tranchés, à respecter dans toute la famille du mot.
   serviteur du roi dans la Septante). À faire trancher par Biblion.
 - νεκρός et θάνατος portent tous deux « mort » : le français distingue l'adjectif
   du nom par le contexte.
+- Synonymes sans distinction française nette, laissés avec la même glose :
+  ἐνώπιον, ἐναντίον, ἔναντι et ἔμπροσθεν « devant » ; πύλη et θύρα « porte » ;
+  κρίσις et κρίμα « jugement » ; βοάω et κράζω « crier » ; βούλομαι et θέλω
+  « vouloir » ; προσφέρω et ἀναφέρω « offrir ».
+- δεξιός « droit » et εὐθύς « droit, aussitôt » : faut-il « de droite » ?
+- πείθω : « persuader » (NT) ou « se fier » (Septante) en premier ?
+- ἐπιστρέφω « revenir, se convertir » : « se tourner » serait moins théologique.
+- ὑπάρχω « être, avoir » : signaler τὰ ὑπάρχοντα « biens » ?
+- Translittérations sans sens établi : ισανα, χεττιιν ; μύλν, peut-être une
+  forme corrompue de μύλος.
+- σπερματίζω : « monter en graine » (Ex 9, 31) et « concevoir » (Lv 12, 2) ne
+  tiennent pas ensemble en 24 caractères.

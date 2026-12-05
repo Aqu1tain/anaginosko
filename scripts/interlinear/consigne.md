@@ -21,7 +21,10 @@ Un fichier TSV, une ligne par lemme :
   Quelques mots n'y sont que des voisins fréquents (« dans », « tout ») : écarte-les.
 - `exemple` : un verset où le mot apparaît, pour les mots rares seulement.
 
-Quand `sens` et `traductions` se contredisent, `traductions` l'emporte.
+Pour un mot fréquent, `traductions` l'emporte sur `sens` quand ils se
+contredisent. Pour un mot rare (celui qui a un `exemple`), c'est l'inverse : ses
+`traductions` reposent sur un ou deux versets et peuvent venir d'un mot voisin.
+Appuie-toi alors sur `sens` et vérifie dans l'exemple.
 
 ## La glose
 
@@ -47,7 +50,21 @@ Quand `sens` et `traductions` se contredisent, `traductions` l'emporte.
 10. La virgule ne sépare que deux sens. Une expression reste entière :
     « ne … pas », « soi-même », « grand prêtre », « les uns les autres ».
 11. Un mot passé tel quel en français se glose par ce mot : « amen », « sabbat ».
-12. Jamais de sens rare, jamais d'explication, jamais de renvoi.
+12. Un mot ne prend pas le sens d'une locution où il figure : πρόσωπον est
+    « face », pas « devant » (πρὸ προσώπου).
+13. Glose le sens du mot, pas une traduction vieillie ou interprétative des
+    Bibles françaises : σπέρμα « descendance, semence », pas « race » ; ᾅδης
+    « séjour des morts », pas « enfer ». Évite aussi un mot français devenu
+    ambigu (« embrasser », « violer »).
+14. Verbe surtout intransitif ou moyen : forme pronominale (καθίζω
+    « s’asseoir », κραταιόομαι « se fortifier »).
+15. Un composé ou un dérivé a son sens propre, pas celui de son simple :
+    ἐπιγινώσκω « reconnaître », χιλιάς « millier ».
+16. Une forme figée ou substantivée très fréquente donne son sens au lemme :
+    ἱερός « temple, sacré » (τὸ ἱερόν).
+17. Un sens du Nouveau Testament ne doit pas manquer, même rare, quand la
+    Septante en a un autre : ὄρνις « oiseau, poule ».
+18. Jamais de sens rare hors de la Bible, jamais d'explication, jamais de renvoi.
 
 ## Le doute
 
