@@ -94,6 +94,40 @@ corrections : on ne peut pas choisir d'avance quoi relire.
 | Un mot à fort pourcentage peut venir d'un voisin habituel, même pour un mot fréquent | αἴξ « chèvre », « bouc » étant τράγος | consigne (préambule du lot), relecture |
 | Garder la même racine française dans une famille | προνομεύω « faire du butin » comme προνομή « butin » | consigne (lexique validé) |
 
+## Dernière vague : lots 16 à 28 et noms propres
+
+Opus rédige seul, avec le lexique des 800 mots fréquents déjà validés.
+4 951 mots rares et 1 722 noms propres, 1,7 million de tokens.
+
+| Règle | Exemple | Où |
+| --- | --- | --- |
+| Une forme fléchie rangée comme lemme prend la glose de son lemme de dictionnaire | ἤμην « être », ἐλέφαντας « éléphant » | rédaction ; données à corriger en amont |
+| Une coquille dans le lemme se glose d'après le mot visé | θυαμαστόω « rendre admirable », ἐξολεθρεύω comme ἐξολοθρεύω | rédaction ; données à corriger en amont |
+| Lettre hébraïque ou numéral grec : le nom de la lettre, le nombre en toutes lettres | βηθ « beth », ιβʹ « douze » | rédaction |
+| Une crase se glose comme l'expression qu'elle contracte | κἀγώ « et moi, moi aussi » | rédaction |
+| Un animal mal identifié par les traductions anciennes reçoit son nom actuel | χοιρογρύλλιος « daman », pas « hérisson » | rédaction |
+| Plusieurs adverbes ou composés rares de même sens se répartissent des nuances | κρυπτῶς « en cachette », λαθραίως « furtivement » | consigne 21 |
+| Un nom de peuple se glose par le nom d'habitant, même si les candidats ne donnent que le lieu | Χεβρωνι « Hébronite », Γαζαῖος « Gazéen » | consigne (noms propres) |
+| Deux noms grecs qui reçoivent le même nom français : le second est suspect | Ἐφραθίτης glosé « Éphraïm », Σαῦλος glosé « Saül » | contrôle (435 noms renvoyés en relecture) |
+| Un nom propre rangé sous un lemme en minuscules garde sa majuscule | ισραηλ « Israël » | contrôle (signalé, pas fautif) |
+
+Les agents ont laissé 172 cas ouverts, rassemblés dans
+`data/interlinear/cas-ouverts.md`.
+
+## Bilan
+
+| Tranche | Méthode | Lemmes | Tokens par lemme |
+| --- | --- | --- | --- |
+| 2 200 mots les plus fréquents (95 % des mots lus) | Haiku, puis Opus relit tout | 2 200 | 690 |
+| Mots rares | Opus seul, lots de 800 | 8 951 | 250 à 290 |
+| Noms propres sans ambiguïté | calcul sur les traductions | 2 732 | 0 |
+| Noms propres incertains | Opus seul | 1 722 | 190 |
+
+Ce qui a le plus compté pour le coût : le nombre d'agents (70 000 tokens de
+coût fixe chacun), pas la taille du texte. Ce qui a le plus compté pour la
+justesse : la statistique des traductions sur tout le corpus, et la relecture
+d'Opus sur les mots fréquents.
+
 ## Gloses par forme
 
 Quand un lemme regroupe des formes que le français ne peut pas rendre par un

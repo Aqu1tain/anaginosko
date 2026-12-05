@@ -3,7 +3,8 @@
 // Usage : node scripts/interlinear/merge-glosses.mjs <dossier de travail>
 // Lit <travail>/lots, /sorties, /revue et /reference, puis
 // data/interlinear/corrections.tsv (décisions humaines, toujours prioritaires).
-// Écrit data/interlinear/gloses.tsv : lemme, glose, origine, lot. L'origine dit
+// Écrit data/interlinear/gloses.tsv : lemme, glose, origine, lot, doute (1 quand
+// le rédacteur n'était pas sûr et que personne n'a tranché depuis). L'origine dit
 // qui a eu le dernier mot : haiku (relu sans changement), opus (corrigé),
 // opus-seul (rédigé sans relecture), statistique (nom propre tiré des
 // traductions), variante (alignée sur l'autre graphie du même mot), lecteur
@@ -40,13 +41,16 @@ function formatProblems(gloss, lemma) {
   if (/[Ͱ-Ͽἀ-῿]/.test(gloss)) found.push("grec");
   if (/[.;:«»"]/.test(gloss) || (/[()]/.test(gloss) && !role)) found.push("ponctuation");
   const lowered = gloss.replace(/\b(Dieu|Seigneur)\b/g, "");
-  if (!isProperName(lemma) && lowered !== lowered.toLowerCase()) found.push("majuscule");
+  // Un nom propre rangé sous un lemme en minuscules garde sa majuscule : à
+  // vérifier à l'œil, sans que ce soit une faute.
+  if (!isProperName(lemma) && lowered !== lowered.toLowerCase()) found.push("majuscule à vérifier");
   if (gloss.split(",").length > 2) found.push("plus de deux sens");
   return found;
 }
 
 const glosses = new Map();
-const set = (lemma, gloss, origin, lot) => glosses.set(key(lemma), { lemma, gloss: typeset(gloss), origin, lot });
+const set = (lemma, gloss, origin, lot, doubt = "0") =>
+  glosses.set(key(lemma), { lemma, gloss: typeset(gloss), origin, lot, doubt: doubt === "1" ? "1" : "0" });
 
 for (const [, lemma, gloss, origin] of rows(join(work, "reference/pilote.tsv"))) {
   set(lemma, gloss, origin === "haiku" ? "haiku" : origin === "opus" ? "opus" : "lecteur", "pilote");
@@ -74,7 +78,7 @@ for (const lot of lots) {
   }
   const expected = new Set(rows(join(work, "lots", `${lot}.tsv`)).slice(1).map((cells) => key(cells[1])));
   const writer = writers[lot] ? `${writers[lot]}-seul` : "haiku";
-  for (const [, lemma, gloss] of written) if (expected.has(key(lemma))) set(lemma, gloss, writer, lot);
+  for (const [, lemma, gloss, doubt] of written) if (expected.has(key(lemma))) set(lemma, gloss, writer, lot, doubt);
   for (const [, lemma, gloss] of rows(join(work, "revue", `${lot}.tsv`))) if (expected.has(key(lemma))) set(lemma, gloss, "opus", lot);
   const missing = [...expected].filter((lemma) => !glosses.has(lemma));
   if (missing.length > 0) console.log(`${lot} : ${missing.length} lemmes sans glose (${missing.slice(0, 5).join(", ")})`);
@@ -101,8 +105,9 @@ for (const group of bySpelling.values()) {
   }
 }
 
-const invalid = [...glosses.values()].map((g) => [g, formatProblems(g.gloss, g.lemma)]).filter(([, found]) => found.length > 0);
-for (const [g, found] of invalid) console.log(`format\t${g.lemma}\t${g.gloss}\t${found.join(", ")}`);
+const checked = [...glosses.values()].map((g) => [g, formatProblems(g.gloss, g.lemma)]).filter(([, found]) => found.length > 0);
+const invalid = checked.filter(([, found]) => found.some((problem) => problem !== "majuscule à vérifier"));
+for (const [g, found] of checked) console.log(`${invalid.some(([i]) => i === g) ? "format" : "à vérifier"}\t${g.lemma}\t${g.gloss}\t${found.join(", ")}`);
 
 // Deux lemmes fréquents ne devraient pas porter le même premier sens.
 const bySense = new Map();
@@ -116,12 +121,13 @@ for (const [sense, lemmas] of collisions) console.log(`même sens\t${sense}\t${l
 
 mkdirSync(dirname(target), { recursive: true });
 const sorted = [...glosses.values()].sort((a, b) => a.lemma.localeCompare(b.lemma, "el"));
-writeFileSync(target, "lemme\tglose\torigine\tlot\n" + sorted.map((g) => [g.lemma, g.gloss, g.origin, g.lot].join("\t")).join("\n") + "\n");
+writeFileSync(target, "lemme\tglose\torigine\tlot\tdoute\n" + sorted.map((g) => [g.lemma, g.gloss, g.origin, g.lot, g.doubt].join("\t")).join("\n") + "\n");
 
 const count = (origin) => sorted.filter((g) => g.origin === origin).length;
 console.error(
   `${sorted.length} gloses (${count("haiku")} Haiku relues, ${count("opus")} corrigées par Opus, ` +
     `${count("opus-seul")} Opus seul, ${count("statistique")} noms par calcul, ${count("variante")} variantes alignées, ` +
     `${count("lecteur")} lecteur), ` +
+    `${sorted.filter((g) => g.doubt === "1").length} avec doute, ` +
     `${invalid.length} au format fautif, ${collisions.length} sens partagés, ${pending.length} lots en attente`,
 );
