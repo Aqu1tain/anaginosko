@@ -46,6 +46,7 @@ export function linkedRef(ref: string): string | null {
 export function refHref(ref: string, wordIndex: number | null): string {
   if (ref.startsWith("lemma:")) return `/concordance/${encodeURIComponent(ref.slice(6))}`;
   if (ref.startsWith("def:")) return `/concordance/${encodeURIComponent(ref.slice(4))}`;
+  if (ref.startsWith("gloss:")) return `/admin/interlineaire?q=${encodeURIComponent(ref.slice(6))}`;
   if (ref.startsWith("lect:")) return `/lectures/${ref.slice(5).replace(":", "/")}`;
   if (ref in PASSAGE_TO_NT) return refHref(linkedRef(ref)!, null);
   const w = wordIndex != null ? `?w=${wordIndex}` : "";

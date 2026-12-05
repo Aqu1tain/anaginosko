@@ -14,6 +14,8 @@ export type ReportTarget = {
   annotationId: number | null;
   grec?: string;
   scopeLabel: string;
+  /** Ce que le lecteur avait sous les yeux, placé en tête du message envoyé. */
+  context?: string;
   // Catégories proposées selon le point d'entrée ; la première est présélectionnée.
   categories: ReportCategory[];
 };
@@ -25,6 +27,7 @@ export const CATEGORY_LABEL: Record<ReportCategory, string> = {
   definition: "Définition à corriger",
   demande_note: "Demander une note",
   lecture: "Erreur sur les lectures du jour",
+  interlineaire: "Glose à corriger",
 };
 
 const emailValid = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
@@ -56,7 +59,7 @@ export default function ReportEditor({
       await createReport({
         category,
         ...(user ? {} : { email: email.trim() }),
-        message: message.trim(),
+        message: target.context ? `[${target.context}] ${message.trim()}` : message.trim(),
         ref: target.ref,
         verse: target.verse,
         wordIndex: target.wordIndex,

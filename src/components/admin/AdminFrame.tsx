@@ -23,6 +23,7 @@ const GROUPS: Group[] = [
       { href: "/admin/cours", label: "Cours", icon: ICON.courses, show: (u) => any(u, "courses") },
       { href: "/admin/annotations", label: "Annotations", icon: ICON.annotations, show: (u) => any(u, "dashboard") },
       { href: "/admin/definitions", label: "Définitions", icon: ICON.definitions, show: (u) => any(u, "dashboard") },
+      { href: "/admin/interlineaire", label: "Interlinéaire", icon: ICON.definitions, show: (u) => any(u, "glosses") },
       { href: "/admin/livres", label: "Introductions", icon: ICON.books, show: (u) => any(u, "review") },
     ],
   },

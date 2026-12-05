@@ -14,6 +14,7 @@ import ReportButton from "../ReportButton";
 import { LexiconSense, LexiconVia } from "../BaillyNotice";
 import LetterDetail from "./LetterDetail";
 import { WordPronunciation } from "./Pronunciation";
+import WordGloss from "./WordGloss";
 
 const eyebrow = "text-xs font-semibold uppercase tracking-wider text-base-content/70";
 
@@ -147,6 +148,19 @@ export default function WordDetail({
               <span className="font-semibold">{word.nature}</span>
               <span className="text-base-content/80"> · {word.morph}</span>
             </p>
+          </Section>
+        )}
+
+        {word.lemme && (
+          <Section title="Interlinéaire">
+            <WordGloss
+              word={word}
+              dataPrefix={corpus.dataPrefix}
+              place={place}
+              verse={verse ?? null}
+              wordIndex={wordIndex ?? null}
+              canEdit={can(user, "glosses")}
+            />
           </Section>
         )}
 
