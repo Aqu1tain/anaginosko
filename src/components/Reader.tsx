@@ -450,6 +450,17 @@ export default function Reader({ text }: { text: Text }) {
       {additionAfter(0)}
     </>
   );
+  // Versets que la traduction française donne mais que le texte grec critique omet
+  // (Mc 9,44, Jn 5,4…) : la place du grec le dit, au lieu de rester vide.
+  const greekSet = useMemo(() => new Set(greekVerses), [greekVerses]);
+  const absentGreek = (v: number) =>
+    !greekSet.has(v) && (
+      <p className="text-sm italic text-base-content/70">
+        <span className="verse-num not-italic">{labelOf(v)}</span>
+        Ce verset ne figure pas dans le texte grec retenu (SBLGNT).
+      </p>
+    );
+
   const verseRow = (v: number, className: string, children: React.ReactNode) => (
     <Fragment key={v}>
       {passage?.from === v && <CanonBanner passage={passage} />}
@@ -609,6 +620,7 @@ export default function Reader({ text }: { text: Text }) {
                 v,
                 "py-4 first:pt-0 last:border-0",
                 <>
+                  {absentGreek(v)}
                   <GreekText text={text} size="lg" scale={textScale} translit={mode} manuscript={manuscript} verseOnly={v} verseLabel={labelOf} highlightWord={highlight} {...greekProps} />
                   {copyLinkInline(v)}
                 </>,
@@ -651,6 +663,7 @@ export default function Reader({ text }: { text: Text }) {
               v,
               "py-4 first:pt-0 last:border-0",
               <>
+                {absentGreek(v)}
                 <GreekText
                   text={text}
                   size="lg"
@@ -687,6 +700,7 @@ export default function Reader({ text }: { text: Text }) {
               "trans-row py-3",
               <>
                 <div className="trans-grec">
+                  {absentGreek(v)}
                   <GreekText
                     text={text}
                     size="lg"
