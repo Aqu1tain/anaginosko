@@ -466,12 +466,17 @@ export type InboxItem = {
   repliedAt: string | null;
   preview: string;
 };
+// Lien de téléchargement signé par Resend, valable une heure après l'ouverture du message.
+export type InboxAttachment = { id: string; filename: string | null; contentType: string; size: number; url: string };
 export type InboxMessage = Omit<InboxItem, "preview"> & {
   to: string | null;
   text: string | null;
   html: string | null;
   error: string | null;
   replies: { markdown: string; sentAt: string; by: string | null }[];
+  // Seulement à l'ouverture du message.
+  attachments?: InboxAttachment[];
+  attachmentsError?: string | null;
 };
 
 export const fetchInbox = () => apiFetch<{ unread: number; messages: InboxItem[] }>("/messages/inbox");

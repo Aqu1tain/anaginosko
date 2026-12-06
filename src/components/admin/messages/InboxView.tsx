@@ -4,11 +4,20 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/src/hooks/useAuth";
 import Chevron from "@/src/components/Chevron";
 import Markdown from "@/src/components/ai/Markdown";
-import { can, fetchInbox, fetchInboxMessage, replyToMessage, setMessageRead, type InboxItem, type InboxMessage } from "@/src/lib/api";
+import {
+  can,
+  fetchInbox,
+  fetchInboxMessage,
+  replyToMessage,
+  setMessageRead,
+  type InboxAttachment,
+  type InboxItem,
+  type InboxMessage,
+} from "@/src/lib/api";
 import { INBOX_CHANGED } from "../AdminFrame";
 import { ICON } from "../icons";
 import dynamic from "next/dynamic";
-import { longDate, shortDate } from "./format";
+import { fileSize, longDate, shortDate } from "./format";
 
 const MarkdownEditor = dynamic(() => import("./MarkdownEditor"), { ssr: false });
 
@@ -63,6 +72,44 @@ function Body({ text, html }: { text: string | null; html: string | null }) {
   return <p className="mt-6 text-sm text-base-content/70">Message vide.</p>;
 }
 
+// Les fichiers s'ouvrent chez Resend, hors du site : une pièce jointe piégée ne
+// s'exécute jamais sur l'origine d'Anaginosko.
+function Attachments({ items, error }: { items: InboxAttachment[]; error: string | null }) {
+  if (error) return <p className="mt-6 text-sm text-error">Pièces jointes indisponibles : {error}</p>;
+  if (!items.length) return null;
+  return (
+    <section aria-label="Pièces jointes" className="mt-6 border-t border-base-300 pt-4">
+      <h3 className="text-sm font-medium text-base-content/80">{items.length > 1 ? `${items.length} pièces jointes` : "Pièce jointe"}</h3>
+      <ul className="mt-3 flex flex-wrap gap-3">
+        {items.map((item) => {
+          const name = item.filename || "Sans nom";
+          const image = item.contentType.startsWith("image/");
+          return (
+            <li key={item.id} className="min-w-0 max-w-full">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Ouvrir ${name}`}
+                className="flex max-w-xs flex-col overflow-hidden rounded-box border border-base-300 transition-colors hover:border-base-content/30 hover:bg-base-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.url} alt={name} loading="lazy" className="max-h-56 w-full bg-base-200 object-contain" />
+                )}
+                <span className="flex min-h-11 items-center gap-2 px-3 py-2 text-sm">
+                  <span className="truncate font-medium">{name}</span>
+                  <span className="shrink-0 tabular-nums text-base-content/70">{fileSize(item.size)}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 type ReaderProps = { id: number; reply: string; setReply: (text: string) => void; onBack: () => void; onRead: () => void; onUnread: () => void };
 
 function Reader({ id, reply, setReply, onBack, onRead, onUnread }: ReaderProps) {
@@ -93,7 +140,8 @@ function Reader({ id, reply, setReply, onBack, onRead, onUnread }: ReaderProps) 
     setReplyError("");
     setNotice("");
     try {
-      setMsg(await replyToMessage(id, reply));
+      const updated = await replyToMessage(id, reply);
+      setMsg((current) => ({ ...updated, attachments: current?.attachments, attachmentsError: current?.attachmentsError }));
       setReply("");
       setEditorKey((k) => k + 1);
       setNotice("Réponse envoyée.");
@@ -137,6 +185,7 @@ function Reader({ id, reply, setReply, onBack, onRead, onUnread }: ReaderProps) 
           </header>
           {msg.error && <p className="mt-4 text-sm text-error">{msg.error}</p>}
           <Body text={msg.text} html={msg.html} />
+          <Attachments items={msg.attachments ?? []} error={msg.attachmentsError ?? null} />
 
           {msg.replies.length > 0 && (
             <section aria-label="Réponses" className="mt-8 space-y-3 border-t border-base-300 pt-6">
